@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW008 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW008Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RowCnt>*</RowCnt> <!-- 총건수 -->
+      <VoiceTotFree>*</VoiceTotFree> <!-- 음성통화 -->
+      <VoiceUseFree>*</VoiceUseFree> <!-- 음성통화 -->
+      <VoiceUseRtng>*</VoiceUseRtng> <!-- 음성통화 -->
+      <DataTotFree>*</DataTotFree> <!-- 무선데이타 -->
+      <DataUseFree>*</DataUseFree> <!-- 무선데이타 -->
+      <DataUseRtng>*</DataUseRtng> <!-- 무선데이타 -->
+      <SpclAmstTotFree>*</SpclAmstTotFree> <!-- 특수행정210 -->
+      <SpclAmstUseFree>*</SpclAmstUseFree> <!-- 특수행정210 -->
+      <SpclAmstUseRtng>*</SpclAmstUseRtng> <!-- 특수행정210 -->
+      <SpclCommTotFree>*</SpclCommTotFree> <!-- 특수통신요금데이타 -->
+      <SpclCommUseFree>*</SpclCommUseFree> <!-- 특수통신요금데이타 -->
+      <SpclCommUseRtng>*</SpclCommUseRtng> <!-- 특수통신요금데이타 -->
+      <PcktTotFree>*</PcktTotFree> <!-- PACKET -->
+      <PcktUseFree>*</PcktUseFree> <!-- PACKET -->
+      <PcktUseRtng>*</PcktUseRtng> <!-- PACKET -->
+      <MveTotFree>*</MveTotFree> <!-- 영상 -->
+      <MveUseFree>*</MveUseFree> <!-- 영상 -->
+      <MveUseRtng>*</MveUseRtng> <!-- 영상 -->
+      <OtrTotFree>*</OtrTotFree> <!-- 기타 -->
+      <OtrUseFree>*</OtrUseFree> <!-- 기타 -->
+      <OtrUseRtng>*</OtrUseRtng> <!-- 기타 -->
+      <TwgTotFree>*</TwgTotFree> <!-- 2G 범국민조절 요금 -->
+      <TwgUseFree>*</TwgUseFree> <!-- 2G 범국민조절 요금 -->
+      <TwgUseRtng>*</TwgUseRtng> <!-- 2G 범국민조절 요금 -->
+      <ThgTotFree>*</ThgTotFree> <!-- 3G 범국민조절 요금 -->
+      <ThgUseFree>*</ThgUseFree> <!-- 3G 범국민조절 요금 -->
+      <ThgUseRtng>*</ThgUseRtng> <!-- 3G 범국민조절 요금 -->
+      <ShowTotFree>*</ShowTotFree> <!-- Show 맞춤조절 요금 -->
+      <ShowUseFree>*</ShowUseFree> <!-- Show 맞춤조절 요금 -->
+      <ShowUseRtng>*</ShowUseRtng> <!-- Show 맞춤조절 요금 -->
+      <VoiceSpclTotFree>*</VoiceSpclTotFree> <!-- 음성 특수통신 -->
+      <VoiceSpclUseFree>*</VoiceSpclUseFree> <!-- 음성 특수통신 -->
+    </NW008Response>
+  </soap:Body>
+</soap:Envelope>

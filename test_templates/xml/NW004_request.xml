@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW004Request>
+      <!-- 고객 수납금액 조회 -->
+      <TrmsCode>B</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <JoinCnclType> </JoinCnclType> <!-- 가입/해지 구분 -->
+      <BanNo> </BanNo> <!-- KTF 납부자 번호  2017-2-28 modify by raymond -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW004Request>
+  </soap:Body>
+</soap:Envelope>

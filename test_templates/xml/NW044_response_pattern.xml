@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW044 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW044Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <CustBan>*</CustBan> <!-- 고객청구번호 -->
+      <SchStartYm>*</SchStartYm> <!-- 조회종료년월 -->
+      <SchEndYm>*</SchEndYm> <!-- 조회종료년월 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <OverFlowYn>*</OverFlowYn> <!-- Overflow여부 -->
+      <Rows>*</Rows> <!-- 데이터 -->
+      <PymtDate>*</PymtDate> <!-- 수납일 -->
+      <PymtMthd>*</PymtMthd> <!-- 수납방법 (납부방법) -->
+    </NW044Response>
+  </soap:Body>
+</soap:Envelope>

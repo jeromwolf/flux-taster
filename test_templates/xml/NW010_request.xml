@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW010Request>
+      <!-- 아이패드 선불 충전 인증 -->
+      <TrmsCode>IP1</TrmsCode> <!-- 서비스구분코드 -->
+      <CustRnoType> </CustRnoType> <!-- 고객번호구분 -->
+      <CustRno> </CustRno> <!-- 고객번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW010Request>
+  </soap:Body>
+</soap:Envelope>

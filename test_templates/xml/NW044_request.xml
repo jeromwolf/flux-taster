@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW044Request>
+      <!-- ARS 수납내역 조회 -->
+      <TrmsCode>P</TrmsCode> <!-- 서비스구분코드 -->
+      <CustBan> </CustBan> <!-- 고객청구번호 -->
+      <SchStartYm> </SchStartYm> <!-- 조회시작년월 -->
+      <SchEndYm> </SchEndYm> <!-- 조회종료년월 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW044Request>
+  </soap:Body>
+</soap:Envelope>

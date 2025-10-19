@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW016Request>
+      <!-- 자동로밍 가능 여부 확인 -->
+      <TrmsCode>IR6</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW016Request>
+  </soap:Body>
+</soap:Envelope>

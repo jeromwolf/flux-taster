@@ -1,0 +1,65 @@
+# ============================================
+# Flux-Fly Test Platform - Docker Compose
+# ============================================
+
+version: '3.8'
+
+services:
+  # Backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: flux-test-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/test_platform.db:/app/test_platform.db
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=sqlite+aiosqlite:///./test_platform.db
+      - LOG_LEVEL=INFO
+    networks:
+      - flux-test-network
+    restart: unless-stopped
+
+  # Frontend (Vue.js + Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: flux-test-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - flux-test-network
+    restart: unless-stopped
+
+  # PostgreSQL (Optional - for production)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: flux-test-db
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     POSTGRES_USER: testplatform
+  #     POSTGRES_PASSWORD: testplatform
+  #     POSTGRES_DB: testplatform
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - flux-test-network
+  #   restart: unless-stopped
+
+networks:
+  flux-test-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

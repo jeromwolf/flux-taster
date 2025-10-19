@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW009 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW009Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <LrgItemCnt>*</LrgItemCnt> <!-- 대분류항목수 -->
+      <Rows1>*</Rows1> <!-- 항목(Array 1) -->
+      <ItemName>*</ItemName> <!-- 항목명 -->
+      <ItemAmt>*</ItemAmt> <!-- 항목요금 -->
+      <TermChrgItemCnt1>*</TermChrgItemCnt1> <!-- 단말기대금항목수1 -->
+      <Rows2>*</Rows2> <!-- 항목(Array 2) -->
+      <ItemName1>*</ItemName1> <!-- 항목명 -->
+      <TermChrgItemCnt2>*</TermChrgItemCnt2> <!-- 단말기대금(대여)항목수2 -->
+      <ItemAmt1>*</ItemAmt1> <!-- 항목요금 -->
+      <ItemName2>*</ItemName2> <!-- 항목명 -->
+    </NW009Response>
+  </soap:Body>
+</soap:Envelope>

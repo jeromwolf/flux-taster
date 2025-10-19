@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW002Request>
+      <!-- 당월청구 항목별 요금 조회 -->
+      <TrmsCode>5</TrmsCode> <!-- 서비스구분코드 -->
+      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 2017-2-28 modify by raymond -->
+      <CorpCode> </CorpCode> <!-- 회사코드 -->
+      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->
+      <CustType> </CustType> <!-- 고객구분 -->
+      <CustRno> </CustRno> <!-- 고객번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW002Request>
+  </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,1381 @@
+[
+  {
+    "suite_id": 4,
+    "name": "CGP152i - 집전화 무한요금제 사용량 조회 요청",
+    "description": "[ICIS] 집전화 무한요금제 사용량 조회 요청 / 집전화 무한요금제 사용량 조회 요청",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP152i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP152iRequest>\n      <TrmsCode>CGP152</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0088</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      </web:CGP152iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InqYm>",
+        "description": "Response should contain InqYm (조회기준년월(월(2)+일(2))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UseTime>",
+        "description": "Response should contain UseTime (사용시간)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP152i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 3,
+      "output_fields": 3
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP195 - 부가세정보 조회요청(명세서번호) 입력 전문",
+    "description": "[ICIS] 부가세정보 조회요청(명세서번호) 입력 전문 / 부가세정보 조회요청(명세서번호) 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP195"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP195Request>\n      <TrmsCode>CGP195</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0048</MsgLen>  <!-- 메세지길이 -->\n      <DocNum>{$DocNum}</DocNum>  <!-- 명세서번호 -->\n      <CustRegNum>{$CustRegNum}</CustRegNum>  <!-- 고객주민번호/사업자번호 -->\n      <InqYm>{$InqYm}</InqYm>  <!-- 조회년월(분기) -->\n      </web:CGP195Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProvRno>",
+        "description": "Response should contain ProvRno (공급자번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ChrgItem1>",
+        "description": "Response should contain ChrgItem1 (요금항목1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SplyChrg1>",
+        "description": "Response should contain SplyChrg1 (공급가액1)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP195",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 5,
+      "output_fields": 26
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "Q01000i - 고객인증(와이브로) 입출력 전문",
+    "description": "[ICIS] 고객인증(와이브로) 입출력 전문 / 고객인증(와이브로) 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "Q01000i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:Q01000iRequest>\n      <MsgLen>0062</MsgLen>  <!-- 메세지길이 -->\n      <TrmsCode>Q01</TrmsCode>  <!-- 서비스구분코드 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <TrmsDocNo>{$TrmsDocNo}</TrmsDocNo>  <!-- 전문번호 -->\n      </web:Q01000iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustType>",
+        "description": "Response should contain CustType (고객구분)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "Q01000i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 2
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP181 - 할인통화권 등록희망번호 등록가능여부 조회 입력 전문",
+    "description": "[ICIS] 할인통화권 등록희망번호 등록가능여부 조회 입력 전문 / 할인통화권 등록희망번호 등록가능여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP181"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP181Request>\n      <TrmsCode>CGP181</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <RegHopeTelNum>{$RegHopeTelNum}</RegHopeTelNum>  <!-- 등록희망전화번호 -->\n      </web:CGP181Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SvrType>",
+        "description": "Response should contain SvrType (서버구분)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP181",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP200 - 부가서비스 조회 입력 전문",
+    "description": "[ICIS] 부가서비스 조회 입력 전문 / 부가서비스 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP200"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP200Request>\n      <TrmsCode>CGP200</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0012</MsgLen>  <!-- 메세지길이 -->\n      </web:CGP200Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OptlSvcCode1>",
+        "description": "Response should contain OptlSvcCode1 (부가서비스코드(CID))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OptlSvcJoinYn1>",
+        "description": "Response should contain OptlSvcJoinYn1 (부가서비스가입여부1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OptlSvcCode2>",
+        "description": "Response should contain OptlSvcCode2 (부가서비스코드(착신전환))"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP200",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 2,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP300 - SAID,전화번호를 이용한 가입자 정보 조회 입력 전문",
+    "description": "[ICIS] SAID,전화번호를 이용한 가입자 정보 조회 입력 전문 / SAID,전화번호를 이용한 가입자 정보 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP300"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP300Request>\n      <TrmsCode>CGP300</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0021</MsgLen>  <!-- 메세지길이 -->\n      <GubunCode>{$GubunCode}</GubunCode>  <!-- 구분코드 1:전화번호, 2:명세서번호, 3:서비스 계약번호(SAID) -->\n      </web:CGP300Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCtrtId>",
+        "description": "Response should contain BillCtrtId (청구계약ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AddupYn>",
+        "description": "Response should contain AddupYn (합산여부)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP300",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 3,
+      "output_fields": 18
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP212 - 청구번호 기준 고객조회  입력 전문",
+    "description": "[ICIS] 청구번호 기준 고객조회  입력 전문 / 청구번호 기준 고객조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP212"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP212Request>\n      <TrmsCode>CGP212</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0060</MsgLen>  <!-- 메세지길이 -->\n      <SysResult>{$SysResult}</SysResult>  <!-- 시스템결과코드 -->\n      <BillAccID>{$BillAccID}</BillAccID>  <!-- 청구번호 -->\n      <ResultCD>{$ResultCD}</ResultCD>  <!-- 응답코드 -->\n      <BillCustID>{$BillCustID}</BillCustID>  <!-- 청구고객ID -->\n      <CustType>{$CustType}</CustType>  <!-- 고객타입 -->\n      <CustIdType>{$CustIdType}</CustIdType>  <!-- 고객식별번호유형코드 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 주민번호 -->\n      <PwdSetYn>{$PwdSetYn}</PwdSetYn>  <!-- 패스워드 설정여부 -->\n      <Age>{$Age}</Age>  <!-- 연령 -->\n      <BirthDate>{$BirthDate}</BirthDate>  <!-- 생년월일 -->\n      <CustGrd>{$CustGrd}</CustGrd>  <!-- 고객등급 -->\n      </web:CGP212Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysResult>",
+        "description": "Response should contain SysResult (시스템결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillAccID>",
+        "description": "Response should contain BillAccID (청구번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResultCD>",
+        "description": "Response should contain ResultCD (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCustID>",
+        "description": "Response should contain BillCustID (청구고객ID)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP212",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 13,
+      "output_fields": 13
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP154i - 가상계좌 생성 및 등록요청 입출력 전문",
+    "description": "[ICIS] 가상계좌 생성 및 등록요청 입출력 전문 / 가상계좌 생성 및 등록요청 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP154i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP154iRequest>\n      <TrmsCode>CGP154</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0204</MsgLen>  <!-- 메세지길이 -->\n      <BillAccId>{$BillAccId}</BillAccId>  <!-- 전화번호 -> 청구번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분(00) -->\n      <BankCode>{$BankCode}</BankCode>  <!-- 은행코드 -->\n      </web:CGP154iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtClsDay>",
+        "description": "Response should contain PymtClsDay (납부마갑일)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Email>",
+        "description": "Response should contain Email (등록된 Email)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP154i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP158i - 자동이체 출금동의 금용정보 확인 입출력 전문",
+    "description": "[ICIS] 자동이체 출금동의 금용정보 확인 입출력 전문 / 자동이체 출금동의 금용정보 확인 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP158i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP158iRequest>\n      <TrmsCode>CGP158</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0120</MsgLen>  <!-- 메세지길이 -->\n      </web:CGP158iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TelNum>",
+        "description": "Response should contain TelNum (전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCtrtId>",
+        "description": "Response should contain BillCtrtId (청구계약ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustRno>",
+        "description": "Response should contain CustRno (고객번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP158i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 2,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP171 - ",
+    "description": "[ICIS]  / OCP 가입 등록 요청 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP171"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP171Request>\n      <TrmsCode>CGP171</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <CID>{$CID}</CID>  <!-- 인입전화번호 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <ChrgInfoYn>{$ChrgInfoYn}</ChrgInfoYn>  <!-- 응답코드 -->\n      <SvrType>{$SvrType}</SvrType>  <!-- 서버구분 -->\n      </web:CGP171Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP171",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 9,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP161 - 부가세 영수증 정보조회 입력 전문",
+    "description": "[ICIS] 부가세 영수증 정보조회 입력 전문 / 부가세 영수증 정보조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP161"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP161Request>\n      <TrmsCode>CGP161</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0048</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <InqYm>{$InqYm}</InqYm>  <!-- 조회년월 -->\n      </web:CGP161Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProvRno>",
+        "description": "Response should contain ProvRno (공급자번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ChrgItem1>",
+        "description": "Response should contain ChrgItem1 (요금항목1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SplyChrg1>",
+        "description": "Response should contain SplyChrg1 (공급가액1)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP161",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 5,
+      "output_fields": 26
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP184 - 쿠폰 등록 입력 전문",
+    "description": "[ICIS] 쿠폰 등록 입력 전문 / 쿠폰 등록 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP184"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP184Request>\n      <TrmsCode>CGP184</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <ArsTypeNo>{$ArsTypeNo}</ArsTypeNo>  <!-- ARS구분번호 -->\n      <RegHopeTelNum>{$RegHopeTelNum}</RegHopeTelNum>  <!-- 등록희망전화번호 -->\n      <SvrType>{$SvrType}</SvrType>  <!-- 서버구분 -->\n      </web:CGP184Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP184",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 8,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP194 - 청구서재발송(명세서번호) 입력 전문",
+    "description": "[ICIS] 청구서재발송(명세서번호) 입력 전문 / 청구서재발송(명세서번호) 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP194"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP194Request>\n      <TrmsCode>CGP194</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0066</MsgLen>  <!-- 메세지길이 -->\n      <Remark>{$Remark}</Remark>  <!-- 비고 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분(00) -->\n      <CustRegNum>{$CustRegNum}</CustRegNum>  <!-- 고객주민번호/사업자번호 -->\n      <DocNum>{$DocNum}</DocNum>  <!-- 명세서번호 -->\n      <BillYm>{$BillYm}</BillYm>  <!-- 청구월 -->\n      <SendGubun>{$SendGubun}</SendGubun>  <!-- 발송구분 // 2017-3-13  추가 -->\n      </web:CGP194Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP194",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 8,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP139i - 상세 요금 내역 조회(가상계좌) 입출력 전문",
+    "description": "[ICIS] 상세 요금 내역 조회(가상계좌) 입출력 전문 / 상세 요금 내역 조회(가상계좌) 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP139i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP139iRequest>\n      <TrmsCode>CGP139</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0255</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분(00) -->\n      </web:CGP139iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BankCode>",
+        "description": "Response should contain BankCode (은행코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtClsDay>",
+        "description": "Response should contain PymtClsDay (납부마갑일)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP139i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 5,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP170 - OCP 가입 여부 조회 입력 전문",
+    "description": "[ICIS] OCP 가입 여부 조회 입력 전문 / OCP 가입 여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP170"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP170Request>\n      <TrmsCode>CGP170</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <CID>{$CID}</CID>  <!-- 인입전화번호 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      </web:CGP170Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SvrType>",
+        "description": "Response should contain SvrType (서버구분)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP170",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 7,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP183 - 등록전화번호 인증 입력 전문",
+    "description": "[ICIS] 등록전화번호 인증 입력 전문 / 등록전화번호 인증 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP183"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP183Request>\n      <TrmsCode>CGP183</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <ArsTypeNo>{$ArsTypeNo}</ArsTypeNo>  <!-- ARS구분번호 -->\n      <RegHopeTelNum>{$RegHopeTelNum}</RegHopeTelNum>  <!-- 등록희망전화번호 -->\n      </web:CGP183Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SvrType>",
+        "description": "Response should contain SvrType (서버구분)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP183",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 7,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP210 - 유선_미납고객 이용정지해제 입력 전문",
+    "description": "[ICIS] 유선_미납고객 이용정지해제 입력 전문 / 유선_미납고객 이용정지해제 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP210"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP210Request>\n      <TrmsCode>CGP210</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0022</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <RestopDate>{$RestopDate}</RestopDate>  <!-- 재정지예약일자 -->\n      </web:CGP210Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP210",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 4,
+      "output_fields": 4
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP193i - 상세요금조회(명세서번호) 입출력 전문",
+    "description": "[ICIS] 상세요금조회(명세서번호) 입출력 전문 / 상세요금조회(명세서번호) 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP193i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP193iRequest>\n      <TrmsCode>CGP193</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0255</MsgLen>  <!-- 메세지길이 -->\n      <DocNum>{$DocNum}</DocNum>  <!-- 명세서번호 -->\n      <CustRegNum>{$CustRegNum}</CustRegNum>  <!-- 고객주민번호/사업자번호 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분(00) -->\n      </web:CGP193iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProvRno>",
+        "description": "Response should contain ProvRno (금융기관코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtClsDay>",
+        "description": "Response should contain PymtClsDay (납부마갑일)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP193i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 5,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP153i - 가상계좌 생성 및 등록요청 입출력 전문",
+    "description": "[ICIS] 가상계좌 생성 및 등록요청 입출력 전문 / 가상계좌 생성 및 등록요청 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP153i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP153iRequest>\n      <TrmsCode>CGP153</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0245</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분(00) -->\n      <BankCode>{$BankCode}</BankCode>  <!-- 은행코드 -->\n      </web:CGP153iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtClsDay>",
+        "description": "Response should contain PymtClsDay (납부마갑일)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Email>",
+        "description": "Response should contain Email (등록된 Email)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP153i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP151 - 통큰 요금제 정보 조회 입력전문",
+    "description": "[ICIS] 통큰 요금제 정보 조회 입력전문 / 통큰 요금제 정보 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP151"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP151Request>\n      <TrmsCode>CGP151</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0062</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      </web:CGP151Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ChrgCode>",
+        "description": "Response should contain ChrgCode (요금코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<GroupA>",
+        "description": "Response should contain GroupA (A그룹)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AGrpUseTime>",
+        "description": "Response should contain AGrpUseTime (A그룹 사용시간)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP151",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 3,
+      "output_fields": 12
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP165i - 서비스단위 지정월 요금조회 요청 입출력 전문",
+    "description": "[ICIS] 서비스단위 지정월 요금조회 요청 입출력 전문 / 서비스단위 지정월 요금조회 요청 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP165i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP165iRequest>\n      <TrmsCode>CGP165</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0100</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <SvcTypeCode>{$SvcTypeCode}</SvcTypeCode>  <!-- 서비스유형코드 -->\n      <InqYm>{$InqYm}</InqYm>  <!-- 조회년월 -->\n      </web:CGP165iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Billchrg>",
+        "description": "Response should contain Billchrg (청구요금)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MonUpadChrg>",
+        "description": "Response should contain MonUpadChrg (월 미납요금)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP165i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 3
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP141 - 청구서 재발송 입력전문",
+    "description": "[ICIS] 청구서 재발송 입력전문 / 청구서 재발송 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP141"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP141Request>\n      <TrmsCode>CGP141</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0066</MsgLen>  <!-- 메세지길이 // 2017-3-13 45->21 추가 -->\n      <Remark>{$Remark}</Remark>  <!-- 비고 -->\n      <CmbtBillType>{$CmbtBillType}</CmbtBillType>  <!-- 통합청구구분 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <BillYm>{$BillYm}</BillYm>  <!-- 청구년월 -->\n      <SendGubun>{$SendGubun}</SendGubun>  <!-- 발송구분 // 2017-3-13  추가 -->\n      </web:CGP141Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP141",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 8,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "Q03000i - 잔여데이터(와이브로) 입출력 전문",
+    "description": "[ICIS] 잔여데이터(와이브로) 입출력 전문 / 잔여데이터(와이브로) 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "Q03000i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:Q03000iRequest>\n      <MsgLen>0122</MsgLen>  <!-- 메세지길이 -->\n      <TrmsCode>Q03</TrmsCode>  <!-- 서비스구분코드 -->\n      <BillCtrtId>{$BillCtrtId}</BillCtrtId>  <!-- 청구계약ID -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <TrmsDocNo>{$TrmsDocNo}</TrmsDocNo>  <!-- 전문번호 -->\n      </web:Q03000iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TotFreeData>",
+        "description": "Response should contain TotFreeData (총 무료데이터)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UseFreeData>",
+        "description": "Response should contain UseFreeData (사용한 무료데이터)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BalData>",
+        "description": "Response should contain BalData (잔여데이터)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "Q03000i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP180 - 할인통화권 등록번호 정상 여부 조회 입력 전문",
+    "description": "[ICIS] 할인통화권 등록번호 정상 여부 조회 입력 전문 / 할인통화권 등록번호 정상 여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP180"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP180Request>\n      <TrmsCode>CGP180</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <CallGiftRegNo>{$CallGiftRegNo}</CallGiftRegNo>  <!-- 무료통화권 등록번호 -->\n      </web:CGP180Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP180",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP163i - 자동이체 정보 조회 입출력 전문",
+    "description": "[ICIS] 자동이체 정보 조회 입출력 전문 / 자동이체 정보 조회 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP163i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP163iRequest>\n      <TrmsCode>CGP163</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0100</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      </web:CGP163iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BankCode>",
+        "description": "Response should contain BankCode (은행코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호/카드번호)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP163i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 4,
+      "output_fields": 3
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP159i - 자동이체 출금동의 등록 처리 입출력 전문",
+    "description": "[ICIS] 자동이체 출금동의 등록 처리 입출력 전문 / 자동이체 출금동의 등록 처리 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP159i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP159iRequest>\n      <TrmsCode>CGP159</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0120</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <BillCtrtId>{$BillCtrtId}</BillCtrtId>  <!-- 청구계약ID -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <BankType>{$BankType}</BankType>  <!-- 은행유형 -->\n      <BankCode>{$BankCode}</BankCode>  <!-- 은행코드 -->\n      <AcntNum>{$AcntNum}</AcntNum>  <!-- 계좌번호/카드번호 -->\n      <CardEprtDate>{$CardEprtDate}</CardEprtDate>  <!-- 카드유효기간 -->\n      <SvrType>05</SvrType>  <!-- FinanceCode -->\n      </web:CGP159iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP159i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 10,
+      "output_fields": 1
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP182 - 할인통화권 등록 요청 입력 전문",
+    "description": "[ICIS] 할인통화권 등록 요청 입력 전문 / 할인통화권 등록 요청 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP182"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP182Request>\n      <TrmsCode>CGP182</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0097</MsgLen>  <!-- 메세지길이 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <ChnlNo>{$ChnlNo}</ChnlNo>  <!-- 채널번호 -->\n      <CallGiftRegNo>{$CallGiftRegNo}</CallGiftRegNo>  <!-- 무료통화권 등록번호 -->\n      <RegHopeTelNum>{$RegHopeTelNum}</RegHopeTelNum>  <!-- 등록희망전화번호 -->\n      <SvrType>{$SvrType}</SvrType>  <!-- 서버구분 -->\n      </web:CGP182Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP182",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 8,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP201 - 부가서비스 신청해지 입력 전문",
+    "description": "[ICIS] 부가서비스 신청해지 입력 전문 / 부가서비스 신청해지 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP201"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP201Request>\n      <TrmsCode>CGP201</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0029</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <OptlSvcCode>{$OptlSvcCode}</OptlSvcCode>  <!-- 부가서비스코드 -->\n      </web:CGP201Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP201",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 5,
+      "output_fields": 2
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP211 - 유선_신용카드 결제 입력 전문",
+    "description": "[ICIS] 유선_신용카드 결제 입력 전문 / 유선_신용카드 결제 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP211"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP211Request>\n      <TrmsCode>CGP211</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0065</MsgLen>  <!-- 메세지길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <Buyer_Fg>{$Buyer_Fg}</Buyer_Fg>  <!-- 1: 개인, 2:사업자 -->\n      <Pid>{$Pid}</Pid>  <!-- 개인:주민번호 앞6자리, 사업자:사업자번호 10자리 -->\n      <CardNum>{$CardNum}</CardNum>  <!-- 카드번호 -->\n      <Pin>{$Pin}</Pin>  <!-- 비밀번호앞2자리 -->\n      <Expired_Dt>{$Expired_Dt}</Expired_Dt>  <!-- 카드유효기간 -->\n      <Inst_M>{$Inst_M}</Inst_M>  <!-- 할부(읿시불/할부) 00:일시불, 02-18개월 -->\n      <Total_Amt>{$Total_Amt}</Total_Amt>  <!-- 승인금액(총금액) -->\n      <Pay_Gubun>{$Pay_Gubun}</Pay_Gubun>  <!-- 납부금액구분 1:미납금액, 2:미납+당월금액  예)빌링전 당월금액이 없을 경우, 1또는 2값으로 사용가능 -->\n      </web:CGP211Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP211",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 11,
+      "output_fields": 11
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "Q02000i - 고객 청구요금(와이브로) 입출력 전문",
+    "description": "[ICIS] 고객 청구요금(와이브로) 입출력 전문 / 고객 청구요금(와이브로) 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "Q02000i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:Q02000iRequest>\n      <MsgLen>0089</MsgLen>  <!-- 메세지길이 -->\n      <TrmsCode>Q02</TrmsCode>  <!-- 서비스구분코드 -->\n      <BillCtrtId>{$BillCtrtId}</BillCtrtId>  <!-- 청구계약ID -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      <TrmsDttm>{$TrmsDttm}</TrmsDttm>  <!-- 전송일시 -->\n      <TrmsDocNo>{$TrmsDocNo}</TrmsDocNo>  <!-- 전문번호 -->\n      </web:Q02000iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<EistMonChrg>",
+        "description": "Response should contain EistMonChrg (댱월요금)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UpadChrg>",
+        "description": "Response should contain UpadChrg (미납요금)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TotBillChrg>",
+        "description": "Response should contain TotBillChrg (총청구요금)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "Q02000i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 6,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 4,
+    "name": "CGP157i - 자동이체 출금동의 등록여부 조회 입출력 전문",
+    "description": "[ICIS] 자동이체 출금동의 등록여부 조회 입출력 전문 / 자동이체 출금동의 등록여부 조회 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IcisService/IcisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "CGP157i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"icis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:CGP157iRequest>\n      <TrmsCode>CGP157</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0120</MsgLen>  <!-- 메세지길이 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      </web:CGP157iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TelNum>",
+        "description": "Response should contain TelNum (전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCtrtId>",
+        "description": "Response should contain BillCtrtId (청구계약ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BankType>",
+        "description": "Response should contain BankType (은행유형)"
+      }
+    ],
+    "metadata": {
+      "system": "icis",
+      "protocol": "CGP157i",
+      "package": "com.ipcc.icis.io",
+      "input_fields": 3,
+      "output_fields": 8
+    }
+  }
+]

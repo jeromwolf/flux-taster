@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW021Request>
+      <!-- 단말기 보험, 쇼킹세이프 가입 여부 조회 -->
+      <TrmsCode>O03</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW021Request>
+  </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW006 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW006Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호 -->
+      <BillSeqNo>*</BillSeqNo> <!-- 조회년월 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <RowCnt>*</RowCnt> <!-- 총건수 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <BillYm>*</BillYm> <!-- 청구년월 -->
+      <EistMonChrg>*</EistMonChrg> <!-- 당월요금 -->
+      <UpadChrg>*</UpadChrg> <!-- 미납요금 -->
+      <TotBillAmt>*</TotBillAmt> <!-- 총청구요금 -->
+    </NW006Response>
+  </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW042 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW042Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <BillAcntNo>*</BillAcntNo> <!-- 청구계정번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <WtdwEptdDt>*</WtdwEptdDt> <!-- 출금예정일 -->
+    </NW042Response>
+  </soap:Body>
+</soap:Envelope>

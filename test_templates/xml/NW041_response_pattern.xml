@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW041 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW041Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <JoinCnclType>*</JoinCnclType> <!-- 가입/해지 구분 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호(Ban 번호) -->
+      <CardType>*</CardType> <!-- 신용카드구분 -->
+      <CardNum>*</CardNum> <!-- 신용카드번호 -->
+      <CardNumRno>*</CardNumRno> <!-- 신용카드주민번호 -->
+      <CardEprtDate>*</CardEprtDate> <!-- 신용카드유효기간 -->
+      <CardIstmCnt>*</CardIstmCnt> <!-- 할부개월수 -->
+      <PymtAmt>*</PymtAmt> <!-- 납입대상액 -->
+      <DspiAmt>*</DspiAmt> <!-- 입금액 -->
+      <Password>*</Password> <!-- 비밀번호 -->
+      <ApprNum>*</ApprNum> <!-- 승인번호 -->
+    </NW041Response>
+  </soap:Body>
+</soap:Envelope>

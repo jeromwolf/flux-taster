@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW037Request>
+      <!-- 패스워드 변경 -->
+      <TrmsCode>W</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <PwdUpdType> </PwdUpdType> <!-- 패스워드변경구분 -->
+      <OldPwd> </OldPwd> <!-- OLD -->
+    </nstep:NW037Request>
+  </soap:Body>
+</soap:Envelope>

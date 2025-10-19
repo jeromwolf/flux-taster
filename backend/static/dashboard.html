@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flux-Fly Test Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .loading {
+            display: none;
+            color: #667eea;
+            font-weight: 600;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card.success .stat-value { color: #10b981; }
+        .stat-card.error .stat-value { color: #ef4444; }
+        .stat-card.total .stat-value { color: #667eea; }
+
+        .test-suites {
+            display: grid;
+            gap: 20px;
+        }
+
+        .suite-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .suite-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .suite-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .suite-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .suite-info {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .test-cases {
+            padding: 20px;
+        }
+
+        .test-case {
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .test-case:hover {
+            border-color: #667eea;
+            background: #f9fafb;
+        }
+
+        .test-case-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .test-case-info {
+            flex: 1;
+        }
+
+        .test-case-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .test-case-description {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .test-case-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .status-pending {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .status-running {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-title {
+            font-size: 1.8em;
+            color: #333;
+        }
+
+        .result-item {
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .result-item.success {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .result-item.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .result-name {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .result-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .result-details {
+            margin-top: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .result-details pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Flux-Fly Test Dashboard</h1>
+            <p class="subtitle">SOAP Protocol Testing Platform</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn-primary" onclick="runSelectedTests()">▶️ 선택한 테스트 실행</button>
+            <button class="btn-success" onclick="runAllTests()">▶️ 전체 테스트 실행</button>
+            <button class="btn-secondary" onclick="selectAll()">✓ 전체 선택</button>
+            <button class="btn-secondary" onclick="deselectAll()">✗ 전체 해제</button>
+            <button class="btn-secondary" onclick="loadTestSuites()">🔄 새로고침</button>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>실행 중...</span>
+            </div>
+        </div>
+
+        <div class="stats" id="stats">
+            <div class="stat-card total">
+                <div class="stat-value" id="totalTests">0</div>
+                <div class="stat-label">Total Tests</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value" id="passedTests">0</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card error">
+                <div class="stat-value" id="failedTests">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+        </div>
+
+        <div class="test-suites" id="testSuites">
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <h3>테스트 스위트를 불러오는 중...</h3>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2 class="results-title">📊 테스트 결과</h2>
+                <button class="btn-secondary" onclick="clearResults()">결과 지우기</button>
+            </div>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/taster';
+        let testSuites = [];
+        let testCases = [];
+        let testResults = [];
+        let executedCaseIds = [];  // 실행한 테스트 케이스 ID 추적
+
+        // 페이지 로드 시 테스트 스위트 불러오기
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadTestSuites();
+            // 페이지 로드 시에는 결과를 표시하지 않음
+        });
+
+        // 테스트 스위트 불러오기
+        async function loadTestSuites() {
+            try {
+                const [suitesRes, casesRes] = await Promise.all([
+                    fetch(`${API_BASE}/suites`),
+                    fetch(`${API_BASE}/cases?limit=1000`)
+                ]);
+
+                testSuites = await suitesRes.json();
+                testCases = await casesRes.json();
+
+                renderTestSuites();
+                updateStats();
+            } catch (error) {
+                console.error('Error loading test suites:', error);
+                alert('테스트 스위트를 불러오는데 실패했습니다.');
+            }
+        }
+
+        // 테스트 스위트 렌더링
+        function renderTestSuites() {
+            const container = document.getElementById('testSuites');
+
+            if (testSuites.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <h3>테스트 스위트가 없습니다</h3>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = testSuites.map(suite => {
+                const suiteCases = testCases.filter(tc => tc.suite_id === suite.id);
+
+                return `
+                    <div class="suite-card">
+                        <div class="suite-header">
+                            <div class="suite-title">
+                                <input type="checkbox" class="suite-checkbox" id="suite-${suite.id}"
+                                       onchange="toggleSuite(${suite.id})">
+                                <span>${suite.name}</span>
+                            </div>
+                            <div class="suite-info">
+                                <span>📋 ${suiteCases.length}개 테스트</span>
+                                <span>🏷️ ${suite.service_type}</span>
+                            </div>
+                        </div>
+                        <div class="test-cases">
+                            ${suiteCases.map(tc => `
+                                <div class="test-case">
+                                    <input type="checkbox" class="test-case-checkbox case-${suite.id}"
+                                           id="case-${tc.id}" data-suite-id="${suite.id}">
+                                    <div class="test-case-info">
+                                        <div class="test-case-name">${tc.name}</div>
+                                        <div class="test-case-description">${tc.description || ''}</div>
+                                    </div>
+                                    <span class="test-case-status status-pending" id="status-${tc.id}">대기</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 스위트 전체 선택/해제
+        function toggleSuite(suiteId) {
+            const suiteCheckbox = document.getElementById(`suite-${suiteId}`);
+            const caseCheckboxes = document.querySelectorAll(`.case-${suiteId}`);
+
+            caseCheckboxes.forEach(checkbox => {
+                checkbox.checked = suiteCheckbox.checked;
+            });
+        }
+
+        // 전체 선택
+        function selectAll() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+        }
+
+        // 전체 해제
+        function deselectAll() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        }
+
+        // 선택한 테스트 실행
+        async function runSelectedTests() {
+            const selectedCases = Array.from(document.querySelectorAll('.test-case-checkbox:checked'))
+                .map(cb => parseInt(cb.id.replace('case-', '')));
+
+            if (selectedCases.length === 0) {
+                alert('실행할 테스트를 선택해주세요.');
+                return;
+            }
+
+            await runTests(selectedCases);
+        }
+
+        // 전체 테스트 실행
+        async function runAllTests() {
+            const allCases = testCases.map(tc => tc.id);
+            await runTests(allCases);
+        }
+
+        // 테스트 실행
+        async function runTests(caseIds) {
+            const loading = document.getElementById('loading');
+            loading.classList.add('active');
+
+            // 실행한 테스트 케이스 ID 저장
+            executedCaseIds = caseIds;
+
+            // 상태 초기화
+            caseIds.forEach(id => {
+                const statusEl = document.getElementById(`status-${id}`);
+                if (statusEl) {
+                    statusEl.className = 'test-case-status status-running';
+                    statusEl.textContent = '실행 중';
+                }
+            });
+
+            // 결과 저장용 배열
+            const executionResults = [];
+
+            // 순차 실행
+            for (const caseId of caseIds) {
+                try {
+                    const response = await fetch(`${API_BASE}/execute/${caseId}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+
+                    const result = await response.json();
+                    executionResults.push(result);
+
+                    const statusEl = document.getElementById(`status-${caseId}`);
+
+                    if (result.status === 'PASS') {
+                        statusEl.className = 'test-case-status status-success';
+                        statusEl.textContent = '성공 ✓';
+                    } else {
+                        statusEl.className = 'test-case-status status-error';
+                        statusEl.textContent = '실패 ✗';
+                    }
+                } catch (error) {
+                    console.error(`Error executing test case ${caseId}:`, error);
+                    const statusEl = document.getElementById(`status-${caseId}`);
+                    if (statusEl) {
+                        statusEl.className = 'test-case-status status-error';
+                        statusEl.textContent = '오류 ✗';
+                    }
+                }
+            }
+
+            loading.classList.remove('active');
+
+            // 방금 실행한 테스트의 결과만 표시
+            testResults = executionResults;
+            renderResults();
+            updateStats();
+        }
+
+        // 최근 결과 불러오기 (사용 안함 - 실행한 결과만 표시)
+        async function loadLatestResults() {
+            // 더 이상 사용하지 않음
+        }
+
+        // 결과 렌더링
+        function renderResults() {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContainer = document.getElementById('results');
+
+            if (testResults.length === 0) {
+                resultsSection.style.display = 'none';
+                return;
+            }
+
+            resultsSection.style.display = 'block';
+
+            resultsContainer.innerHTML = testResults.map(result => {
+                const testCase = testCases.find(tc => tc.id === result.test_case_id);
+                const isSuccess = result.status === 'PASS';
+                const execTime = result.execution_time ? (result.execution_time * 1000).toFixed(0) : '0';
+
+                return `
+                    <div class="result-item ${isSuccess ? 'success' : 'error'}">
+                        <div class="result-header">
+                            <div class="result-name">
+                                ${isSuccess ? '✓' : '✗'} ${testCase ? testCase.name : `Test Case #${result.test_case_id}`}
+                            </div>
+                            <div class="result-time">
+                                ${result.status} - ${execTime}ms
+                            </div>
+                        </div>
+                        ${result.error_message ? `
+                            <div class="result-details">
+                                <strong>❌ Error:</strong>
+                                <pre>${result.error_message}</pre>
+                            </div>
+                        ` : ''}
+                        ${result.request_data ? `
+                            <div class="result-details">
+                                <strong>📤 Request:</strong>
+                                <pre>${formatRequestData(result.request_data)}</pre>
+                            </div>
+                        ` : ''}
+                        ${result.response_data ? `
+                            <div class="result-details">
+                                <strong>📨 Response (HTTP ${result.response_data.status_code}):</strong>
+                                <pre>${formatResponseData(result.response_data)}</pre>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 통계 업데이트
+        function updateStats() {
+            const totalTests = testCases.length;
+            const passed = testResults.filter(r => r.status === 'PASS').length;
+            const failed = testResults.filter(r => r.status === 'FAIL').length;
+
+            document.getElementById('totalTests').textContent = totalTests;
+            document.getElementById('passedTests').textContent = passed;
+            document.getElementById('failedTests').textContent = failed;
+        }
+
+        // Request 데이터 포맷팅
+        function formatRequestData(requestData) {
+            const endpoint = requestData.endpoint_url || '';
+            const method = requestData.method || 'POST';
+            const headers = requestData.headers || {};
+            const body = requestData.body || '';
+
+            let formatted = `${method} ${endpoint}\n\n`;
+            formatted += 'Headers:\n';
+            for (const [key, value] of Object.entries(headers)) {
+                formatted += `  ${key}: ${value}\n`;
+            }
+            formatted += '\nBody:\n';
+            formatted += body.substring(0, 800);
+            if (body.length > 800) formatted += '\n... (truncated)';
+
+            return formatted;
+        }
+
+        // Response 데이터 포맷팅
+        function formatResponseData(responseData) {
+            const statusCode = responseData.status_code || 0;
+            const body = responseData.body || responseData.content || '';
+
+            let formatted = `Status: ${statusCode}\n\n`;
+            formatted += 'Body:\n';
+            formatted += body.substring(0, 800);
+            if (body.length > 800) formatted += '\n... (truncated)';
+
+            return formatted;
+        }
+
+        // 결과 지우기
+        function clearResults() {
+            testResults = [];
+            executedCaseIds = [];
+            renderResults();
+
+            // 모든 상태를 대기로 초기화
+            document.querySelectorAll('.test-case-status').forEach(el => {
+                el.className = 'test-case-status status-pending';
+                el.textContent = '대기';
+            });
+
+            // 통계 초기화
+            document.getElementById('passedTests').textContent = '0';
+            document.getElementById('failedTests').textContent = '0';
+        }
+    </script>
+</body>
+</html>

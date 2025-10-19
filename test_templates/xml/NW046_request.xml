@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW046Request>
+      <!-- 미납고객 체크 -->
+      <TrmsCode>O34</TrmsCode> <!-- 서비스구분코드 -->
+      <BirthDate> </BirthDate> <!-- 생년월일 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <ReRegDate> </ReRegDate> <!-- 재정지일 -->
+      <ReRegYn> </ReRegYn> <!-- 재정지여부 -->
+      <PasswdNo> </PasswdNo> <!-- 패스워드 -->
+      <PasswdYn> </PasswdYn> <!-- 패스워드여부 -->
+      <WorkGubun> </WorkGubun> <!-- 업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/ -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW046Request>
+  </soap:Body>
+</soap:Envelope>

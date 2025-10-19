@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW029 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW029Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <MvnoCustYn>*</MvnoCustYn> <!-- MVNO 고객여부 -->
+      <ShocSvcJoinYn>*</ShocSvcJoinYn> <!-- 쇼킹제휴팩 가입유무 -->
+    </NW029Response>
+  </soap:Body>
+</soap:Envelope>

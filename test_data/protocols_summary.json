@@ -1,0 +1,185 @@
+{
+  "total_systems": 9,
+  "total_protocols": 134,
+  "systems": {
+    "nstepw": {
+      "count": 47,
+      "protocols": [
+        "NW029",
+        "NW037",
+        "NW046",
+        "NW025",
+        "NW013",
+        "NW011",
+        "NW001",
+        "NW027",
+        "NW045",
+        "NW008",
+        "NW018",
+        "NW026",
+        "NW036",
+        "NW044",
+        "NW019",
+        "NW009",
+        "NW039",
+        "NW048",
+        "NW035",
+        "NW003",
+        "NW010",
+        "NW034",
+        "NW024",
+        "NW015",
+        "NW007",
+        "NW031",
+        "NW002",
+        "NW023",
+        "NW040",
+        "NW005",
+        "NW017",
+        "NW042",
+        "NW021",
+        "NW033",
+        "NW047",
+        "NW030",
+        "NW020",
+        "NW016",
+        "NW006",
+        "NW028",
+        "NW038",
+        "NW043",
+        "NW041",
+        "NW022",
+        "NW014",
+        "NW032",
+        "NW004"
+      ]
+    },
+    "ktcard": {
+      "count": 8,
+      "protocols": [
+        "KA0002",
+        "KA0006",
+        "KA0008i",
+        "KA0005",
+        "KA0003",
+        "KA0001",
+        "KA0007i",
+        "KA0009i"
+      ]
+    },
+    "nstepc": {
+      "count": 16,
+      "protocols": [
+        "NC013",
+        "NC003",
+        "NC019",
+        "NC015",
+        "NC017",
+        "NC009",
+        "NC002",
+        "NC012",
+        "NC010",
+        "NC018",
+        "NC008",
+        "NC006",
+        "NC014",
+        "NC004",
+        "NC016",
+        "NC020"
+      ]
+    },
+    "icis": {
+      "count": 34,
+      "protocols": [
+        "CGP152i",
+        "CGP195",
+        "Q01000i",
+        "CGP161F",
+        "CGP195F",
+        "CGP181",
+        "CGP200",
+        "CGP300",
+        "CGP212",
+        "CGP154i",
+        "CGP158i",
+        "CGP171",
+        "CGP161",
+        "CGP184",
+        "CGP194",
+        "CGP139i",
+        "CGP170",
+        "CGP183",
+        "CGP210",
+        "CGP193i",
+        "CGP153i",
+        "CGP151",
+        "CGP165i",
+        "CGP141",
+        "Q03000i",
+        "CGP180",
+        "CGP163i",
+        "CGP138",
+        "CGP159i",
+        "CGP182",
+        "CGP201",
+        "CGP211",
+        "Q02000i",
+        "CGP157i"
+      ]
+    },
+    "kpop": {
+      "count": 4,
+      "protocols": [
+        "PAY0002",
+        "PAY0003",
+        "PAY0001",
+        "PAY0004"
+      ]
+    },
+    "mns": {
+      "count": 3,
+      "protocols": [
+        "MN0002i",
+        "MN0003",
+        "MN0001i"
+      ]
+    },
+    "ikc": {
+      "count": 1,
+      "protocols": [
+        "IK0001i"
+      ]
+    },
+    "mars": {
+      "count": 1,
+      "protocols": [
+        "MA0001"
+      ]
+    },
+    "genesis": {
+      "count": 20,
+      "protocols": [
+        "DSB3777",
+        "DSB4337",
+        "DSB6631",
+        "DSB6616",
+        "DSB6617",
+        "DSB6708",
+        "DSB3449",
+        "DSB4338",
+        "DSB1707",
+        "DSB0011",
+        "DSS7274",
+        "DSS7273",
+        "DSB3778",
+        "DSB6593",
+        "DSB6605",
+        "DSB7208",
+        "DSB6709",
+        "DSB6609",
+        "DSB6619",
+        "DSN3449"
+      ]
+    }
+  }
+}

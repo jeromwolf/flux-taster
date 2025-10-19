@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW020Request>
+      <!-- 전용 계좌 생성 -->
+      <TrmsCode>O02</TrmsCode> <!-- 서비스구분코드 -->
+      <CustRno> </CustRno> <!-- 고객번호 -->
+      <BankCode> </BankCode> <!-- 은행코드 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW020Request>
+  </soap:Body>
+</soap:Envelope>

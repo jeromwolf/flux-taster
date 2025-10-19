@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW041Request>
+      <!-- 신용카드 수납처리 -->
+      <TrmsCode>C</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <JoinCnclType> </JoinCnclType> <!-- 가입/해지 구분 -->
+      <BanNo> </BanNo> <!-- KTF 납부자 번호(Ban 번호) // 2017-2-23 modify by raymond -->
+      <CardType> </CardType> <!-- 신용카드구분 -->
+      <CardNum> </CardNum> <!-- 신용카드번호 -->
+      <CardNumRno> </CardNumRno> <!-- 신용카드주민번호 -->
+      <CardEprtDate> </CardEprtDate> <!-- 신용카드유효기간 -->
+      <CardIstmCnt> </CardIstmCnt> <!-- 할부개월수 -->
+      <PymtAmt> </PymtAmt> <!-- 납입대상액 -->
+      <DspiAmt> </DspiAmt> <!-- 입금액 -->
+      <Password> </Password> <!-- 비밀번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo> </IvrSysNo> <!-- IVR시스템번호 -->
+    </nstep:NW041Request>
+  </soap:Body>
+</soap:Envelope>

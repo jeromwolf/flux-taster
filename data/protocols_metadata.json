@@ -1,0 +1,7346 @@
+{
+  "NW001": {
+    "protocol_id": "NW001",
+    "input": {
+      "protocol": "NW001",
+      "direction": "in",
+      "description": "부가서비스 요금 내역 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 3,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구일련번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 26
+    },
+    "output": {
+      "protocol": "NW001",
+      "direction": "out",
+      "description": "부가서비스 요금 내역 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구일련번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 6,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 8,
+          "size": 3,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "OptlSvcCode",
+          "sequence": 9,
+          "size": 9,
+          "default_value": " ",
+          "description": "부가서비스코드"
+        },
+        {
+          "name": "OptlSvcName",
+          "sequence": 10,
+          "size": 30,
+          "default_value": " ",
+          "description": "부가서비스명"
+        }
+      ],
+      "total_length": 77
+    },
+    "logic": {
+      "service_name": "부가서비스 요금 내역",
+      "class_name": "IVR_NW001"
+    },
+    "service_name": "부가서비스 요금 내역"
+  },
+  "NW002": {
+    "protocol_id": "NW002",
+    "input": {
+      "protocol": "NW002",
+      "direction": "in",
+      "description": "당월청구 항목별 요금 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "5",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호 2017-2-28 modify by raymond"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구일련번호"
+        },
+        {
+          "name": "CustType",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객구분"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 6,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 7,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 41
+    },
+    "output": {
+      "protocol": "NW002",
+      "direction": "out",
+      "description": "당월청구 항목별 요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "5",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 4,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 5,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호 2017-2-28 modify by raymond"
+        },
+        {
+          "name": "CustName",
+          "sequence": 6,
+          "size": 40,
+          "default_value": " ",
+          "description": "고객명"
+        },
+        {
+          "name": "BillYm",
+          "sequence": 7,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "UseStartDate",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용시작일자(최근월)"
+        },
+        {
+          "name": "UseEndDate",
+          "sequence": 9,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용종료일자"
+        },
+        {
+          "name": "PymtMthd",
+          "sequence": 10,
+          "size": 8,
+          "default_value": " ",
+          "description": "결제수단"
+        },
+        {
+          "name": "EistMonChrg",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월요금"
+        },
+        {
+          "name": "UpadChrg",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "미납요금"
+        },
+        {
+          "name": "TotBillAmt",
+          "sequence": 13,
+          "size": 10,
+          "default_value": " ",
+          "description": "총청구요금"
+        },
+        {
+          "name": "Rows",
+          "sequence": 14,
+          "size": 90,
+          "default_value": "20",
+          "description": "Array Data(가변길이) default 20은 array갯수를 의미함."
+        },
+        {
+          "name": "Item",
+          "sequence": 14,
+          "size": 16,
+          "default_value": " ",
+          "description": "세부항목"
+        },
+        {
+          "name": "Amt",
+          "sequence": 15,
+          "size": 10,
+          "default_value": " ",
+          "description": "금액"
+        },
+        {
+          "name": "EistMonPnt",
+          "sequence": 15,
+          "size": 7,
+          "default_value": " ",
+          "description": "당월 이용요금 실적점수"
+        },
+        {
+          "name": "SpclPnt",
+          "sequence": 16,
+          "size": 7,
+          "default_value": " ",
+          "description": "특별점수"
+        },
+        {
+          "name": "AcmlCmpyPnt",
+          "sequence": 17,
+          "size": 7,
+          "default_value": " ",
+          "description": "누적 자사 점수"
+        },
+        {
+          "name": "AlncCardPymtPnt",
+          "sequence": 18,
+          "size": 7,
+          "default_value": " ",
+          "description": "당월제휴카드 결제점수"
+        },
+        {
+          "name": "AlncUseRmngPnt",
+          "sequence": 19,
+          "size": 7,
+          "default_value": " ",
+          "description": "제휴 사용 잔여점수"
+        }
+      ],
+      "total_length": 279
+    },
+    "logic": {
+      "service_name": "당월청구 항목별 요금 조회",
+      "class_name": "IVR_NW002"
+    },
+    "service_name": "당월청구 항목별 요금 조회"
+  },
+  "NW003": {
+    "protocol_id": "NW003",
+    "input": {
+      "protocol": "NW003",
+      "direction": "in",
+      "description": "해지고객청구정보조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "A",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 3,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "CustRnoType",
+          "sequence": 4,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객번호구분"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 34
+    },
+    "output": {
+      "protocol": "NW003",
+      "direction": "out",
+      "description": "당월청구 항목별 요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "A",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 4,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "CustRnoType",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객번호구분"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 7,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 8,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 10,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호(Ban 번호)"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 11,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "Rows",
+          "sequence": 12,
+          "size": 31,
+          "default_value": "6",
+          "description": "최근월 CTN수량"
+        },
+        {
+          "name": "CtnCnt",
+          "sequence": 12,
+          "size": 3,
+          "default_value": " ",
+          "description": "최근월 CTN수량"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 13,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구일련번호"
+        },
+        {
+          "name": "CustStat",
+          "sequence": 13,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객상태"
+        },
+        {
+          "name": "BillYm",
+          "sequence": 14,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "UseStartDate",
+          "sequence": 15,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용시작일자(최근월)"
+        },
+        {
+          "name": "UseEndDate",
+          "sequence": 16,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용종료일자"
+        }
+      ],
+      "total_length": 128
+    },
+    "logic": {
+      "service_name": "해지고객 청구정보 조회",
+      "class_name": "IVR_NW003"
+    },
+    "service_name": "해지고객 청구정보 조회"
+  },
+  "NW004": {
+    "protocol_id": "NW004",
+    "input": {
+      "protocol": "NW004",
+      "direction": "in",
+      "description": "고객수납금액조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "B",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "JoinCnclType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "가입/해지 구분"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호  2017-2-28 modify by raymond"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 32
+    },
+    "output": {
+      "protocol": "NW004",
+      "direction": "out",
+      "description": "고객수납금액조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0062",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "B",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "JoinCnclType",
+          "sequence": 4,
+          "size": 1,
+          "default_value": " ",
+          "description": "가입/해지 구분"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 5,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호  2017-2-28 modify by raymond"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 7,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "PymtAmt",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "납입대상금액"
+        },
+        {
+          "name": "UpadChrg",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "미납요금"
+        }
+      ],
+      "total_length": 60
+    },
+    "logic": {
+      "service_name": "고객 수납금액 조회",
+      "class_name": "IVR_NW004"
+    },
+    "service_name": "고객 수납금액 조회"
+  },
+  "NW005": {
+    "protocol_id": "NW005",
+    "input": {
+      "protocol": "NW005",
+      "direction": "in",
+      "description": "최근 6개월 청구 정보 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "E",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW005",
+      "direction": "out",
+      "description": "고객수납금액조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "E",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 8,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 9,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "Rows",
+          "sequence": 10,
+          "size": 31,
+          "default_value": "6",
+          "description": "최근월 CTN수량"
+        },
+        {
+          "name": "CtnCnt",
+          "sequence": 10,
+          "size": 3,
+          "default_value": " ",
+          "description": "최근월 CTN수량"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 11,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 11,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "BillYm",
+          "sequence": 12,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "TaxId",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "TAX ID"
+        },
+        {
+          "name": "UseStartDate",
+          "sequence": 13,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용시작일자(최근월)"
+        },
+        {
+          "name": "CorpNum",
+          "sequence": 13,
+          "size": 25,
+          "default_value": " ",
+          "description": "법인번호"
+        },
+        {
+          "name": "UseEndDate",
+          "sequence": 14,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용종료일자"
+        },
+        {
+          "name": "CustGrd",
+          "sequence": 14,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객등급"
+        },
+        {
+          "name": "AsgnCslr",
+          "sequence": 15,
+          "size": 8,
+          "default_value": " ",
+          "description": "지정상담원"
+        },
+        {
+          "name": "CustStat",
+          "sequence": 16,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객상태"
+        }
+      ],
+      "total_length": 171
+    },
+    "logic": {
+      "service_name": "최근 6개월 청구 정보 조회",
+      "class_name": "IVR_NW005"
+    },
+    "service_name": "최근 6개월 청구 정보 조회"
+  },
+  "NW006": {
+    "protocol_id": "NW006",
+    "input": {
+      "protocol": "NW006",
+      "direction": "in",
+      "description": "월별 요금 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "F",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회년월"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 27
+    },
+    "output": {
+      "protocol": "NW006",
+      "direction": "out",
+      "description": "월별 요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0091",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "F",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회년월"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 6,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 8,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "BillYm",
+          "sequence": 9,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "EistMonChrg",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월요금"
+        },
+        {
+          "name": "UpadChrg",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "미납요금"
+        },
+        {
+          "name": "TotBillAmt",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "총청구요금"
+        }
+      ],
+      "total_length": 81
+    },
+    "logic": {
+      "service_name": "월별 요금 조회",
+      "class_name": "IVR_NW006"
+    },
+    "service_name": "월별 요금 조회"
+  },
+  "NW007": {
+    "protocol_id": "NW007",
+    "input": {
+      "protocol": "NW007",
+      "direction": "in",
+      "description": "무료통화사용안내 - LTE 요금제 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "G",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW007",
+      "direction": "out",
+      "description": "월별 요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0239",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "G",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "VoiceTotFree",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성/영상(총무료)"
+        },
+        {
+          "name": "VoiceUseFree",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성/영상(사용한 무료)"
+        },
+        {
+          "name": "VoiceUseRtng",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성/망내외(과금)"
+        },
+        {
+          "name": "MveTotFree",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상(총무료)"
+        },
+        {
+          "name": "MveUseFree",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상(사용한 무료)"
+        },
+        {
+          "name": "MveUseRtng",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상/망내외(과금)"
+        },
+        {
+          "name": "InNetTotFree",
+          "sequence": 13,
+          "size": 10,
+          "default_value": " ",
+          "description": "망내(총무료)"
+        },
+        {
+          "name": "InNetUseFree",
+          "sequence": 14,
+          "size": 10,
+          "default_value": " ",
+          "description": "망내(사용한 무료)"
+        },
+        {
+          "name": "InNetUseRtng",
+          "sequence": 15,
+          "size": 10,
+          "default_value": " ",
+          "description": "망내(과금)"
+        },
+        {
+          "name": "SmsTotFree",
+          "sequence": 16,
+          "size": 10,
+          "default_value": " ",
+          "description": "문자(총무료)"
+        },
+        {
+          "name": "SmsUseFree",
+          "sequence": 17,
+          "size": 10,
+          "default_value": " ",
+          "description": "문자(사용한 무료)"
+        },
+        {
+          "name": "SmsUseRtng",
+          "sequence": 18,
+          "size": 10,
+          "default_value": " ",
+          "description": "문자(과금)"
+        },
+        {
+          "name": "PcktTotFree",
+          "sequence": 19,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET(총무료)"
+        },
+        {
+          "name": "PcktUseFree",
+          "sequence": 20,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET(사용한 무료)"
+        },
+        {
+          "name": "PcktUseRtng",
+          "sequence": 21,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET(과금대상)"
+        },
+        {
+          "name": "Remark1",
+          "sequence": 22,
+          "size": 10,
+          "default_value": " ",
+          "description": "비고1"
+        },
+        {
+          "name": "Remark2",
+          "sequence": 23,
+          "size": 10,
+          "default_value": " ",
+          "description": "비고2"
+        },
+        {
+          "name": "Remark3",
+          "sequence": 24,
+          "size": 10,
+          "default_value": " ",
+          "description": "비고3"
+        },
+        {
+          "name": "Remark4",
+          "sequence": 25,
+          "size": 10,
+          "default_value": " ",
+          "description": "비고4"
+        },
+        {
+          "name": "Remark5",
+          "sequence": 26,
+          "size": 10,
+          "default_value": " ",
+          "description": "비고5"
+        }
+      ],
+      "total_length": 229
+    },
+    "logic": {
+      "service_name": "무료통화 사용 안내 - LTE 요금제",
+      "class_name": "IVR_NW007"
+    },
+    "service_name": "무료통화 사용 안내 - LTE 요금제"
+  },
+  "NW008": {
+    "protocol_id": "NW008",
+    "input": {
+      "protocol": "NW008",
+      "direction": "in",
+      "description": "무료통화사용안내(구) 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "H",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW008",
+      "direction": "out",
+      "description": "무료통화사용안내(구) 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0369",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "H",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "VoiceTotFree",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성통화"
+        },
+        {
+          "name": "VoiceUseFree",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성통화"
+        },
+        {
+          "name": "VoiceUseRtng",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성통화"
+        },
+        {
+          "name": "DataTotFree",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "무선데이타"
+        },
+        {
+          "name": "DataUseFree",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "무선데이타"
+        },
+        {
+          "name": "DataUseRtng",
+          "sequence": 13,
+          "size": 10,
+          "default_value": " ",
+          "description": "무선데이타"
+        },
+        {
+          "name": "SpclAmstTotFree",
+          "sequence": 14,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수행정210"
+        },
+        {
+          "name": "SpclAmstUseFree",
+          "sequence": 15,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수행정210"
+        },
+        {
+          "name": "SpclAmstUseRtng",
+          "sequence": 16,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수행정210"
+        },
+        {
+          "name": "SpclCommTotFree",
+          "sequence": 17,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수통신요금데이타"
+        },
+        {
+          "name": "SpclCommUseFree",
+          "sequence": 18,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수통신요금데이타"
+        },
+        {
+          "name": "SpclCommUseRtng",
+          "sequence": 19,
+          "size": 10,
+          "default_value": " ",
+          "description": "특수통신요금데이타"
+        },
+        {
+          "name": "PcktTotFree",
+          "sequence": 20,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET"
+        },
+        {
+          "name": "PcktUseFree",
+          "sequence": 21,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET"
+        },
+        {
+          "name": "PcktUseRtng",
+          "sequence": 22,
+          "size": 10,
+          "default_value": " ",
+          "description": "PACKET"
+        },
+        {
+          "name": "MveTotFree",
+          "sequence": 23,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상"
+        },
+        {
+          "name": "MveUseFree",
+          "sequence": 24,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상"
+        },
+        {
+          "name": "MveUseRtng",
+          "sequence": 25,
+          "size": 10,
+          "default_value": " ",
+          "description": "영상"
+        },
+        {
+          "name": "OtrTotFree",
+          "sequence": 26,
+          "size": 10,
+          "default_value": " ",
+          "description": "기타"
+        },
+        {
+          "name": "OtrUseFree",
+          "sequence": 27,
+          "size": 10,
+          "default_value": " ",
+          "description": "기타"
+        },
+        {
+          "name": "OtrUseRtng",
+          "sequence": 28,
+          "size": 10,
+          "default_value": " ",
+          "description": "기타"
+        },
+        {
+          "name": "TwgTotFree",
+          "sequence": 29,
+          "size": 10,
+          "default_value": " ",
+          "description": "2G 범국민조절 요금"
+        },
+        {
+          "name": "TwgUseFree",
+          "sequence": 30,
+          "size": 10,
+          "default_value": " ",
+          "description": "2G 범국민조절 요금"
+        },
+        {
+          "name": "TwgUseRtng",
+          "sequence": 31,
+          "size": 10,
+          "default_value": " ",
+          "description": "2G 범국민조절 요금"
+        },
+        {
+          "name": "ThgTotFree",
+          "sequence": 32,
+          "size": 10,
+          "default_value": " ",
+          "description": "3G 범국민조절 요금"
+        },
+        {
+          "name": "ThgUseFree",
+          "sequence": 33,
+          "size": 10,
+          "default_value": " ",
+          "description": "3G 범국민조절 요금"
+        },
+        {
+          "name": "ThgUseRtng",
+          "sequence": 34,
+          "size": 10,
+          "default_value": " ",
+          "description": "3G 범국민조절 요금"
+        },
+        {
+          "name": "ShowTotFree",
+          "sequence": 35,
+          "size": 10,
+          "default_value": " ",
+          "description": "Show 맞춤조절 요금"
+        },
+        {
+          "name": "ShowUseFree",
+          "sequence": 36,
+          "size": 10,
+          "default_value": " ",
+          "description": "Show 맞춤조절 요금"
+        },
+        {
+          "name": "ShowUseRtng",
+          "sequence": 37,
+          "size": 10,
+          "default_value": " ",
+          "description": "Show 맞춤조절 요금"
+        },
+        {
+          "name": "VoiceSpclTotFree",
+          "sequence": 38,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성 특수통신"
+        },
+        {
+          "name": "VoiceSpclUseFree",
+          "sequence": 39,
+          "size": 10,
+          "default_value": " ",
+          "description": "음성 특수통신"
+        }
+      ],
+      "total_length": 359
+    },
+    "logic": {
+      "service_name": "무료통화 사용 안내(구)",
+      "class_name": "IVR_NW008"
+    },
+    "service_name": "무료통화 사용 안내(구)"
+  },
+  "NW009": {
+    "protocol_id": "NW009",
+    "input": {
+      "protocol": "NW009",
+      "direction": "in",
+      "description": "실시간 요금조회(Hot Bill) 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "H",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW009",
+      "direction": "out",
+      "description": "실시간 요금조회(Hot Bill) 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "H",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "LrgItemCnt",
+          "sequence": 7,
+          "size": 2,
+          "default_value": " ",
+          "description": "대분류항목수"
+        },
+        {
+          "name": "Rows1",
+          "sequence": 8,
+          "size": 40,
+          "default_value": " ",
+          "description": "항목(Array 1)"
+        },
+        {
+          "name": "ItemName",
+          "sequence": 8,
+          "size": 30,
+          "default_value": " ",
+          "description": "항목명"
+        },
+        {
+          "name": "ItemAmt",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "항목요금"
+        },
+        {
+          "name": "TermChrgItemCnt1",
+          "sequence": 9,
+          "size": 2,
+          "default_value": " ",
+          "description": "단말기대금항목수1"
+        },
+        {
+          "name": "Rows2",
+          "sequence": 10,
+          "size": 40,
+          "default_value": " ",
+          "description": "항목(Array 2)"
+        },
+        {
+          "name": "ItemName1",
+          "sequence": 11,
+          "size": 30,
+          "default_value": " ",
+          "description": "항목명"
+        },
+        {
+          "name": "TermChrgItemCnt2",
+          "sequence": 11,
+          "size": 2,
+          "default_value": " ",
+          "description": "단말기대금(대여)항목수2"
+        },
+        {
+          "name": "ItemAmt1",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "항목요금"
+        },
+        {
+          "name": "ItemName2",
+          "sequence": 14,
+          "size": 30,
+          "default_value": " ",
+          "description": "항목명"
+        }
+      ],
+      "total_length": 225
+    },
+    "logic": {
+      "service_name": "실시간 요금조회(Hot Bill)",
+      "class_name": "IVR_NW009"
+    },
+    "service_name": "실시간 요금조회(Hot Bill)"
+  },
+  "NW010": {
+    "protocol_id": "NW010",
+    "input": {
+      "protocol": "NW010",
+      "direction": "in",
+      "description": "아이패드 선불 충전 인증 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IP1",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustRnoType",
+          "sequence": 2,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객번호구분"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 3,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 25
+    },
+    "output": {
+      "protocol": "NW010",
+      "direction": "out",
+      "description": "아이패드 선불 충전 인증  출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": " ",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 6,
+          "size": 3,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 7,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 8,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        }
+      ],
+      "total_length": 47
+    },
+    "logic": {
+      "service_name": "아이패드 선불 충전 인증",
+      "class_name": "IVR_NW010"
+    },
+    "service_name": "아이패드 선불 충전 인증"
+  },
+  "NW011": {
+    "protocol_id": "NW011",
+    "input": {
+      "protocol": "NW011",
+      "direction": "in",
+      "description": "아이패드 선불 충전된 정보 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IP2",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW011",
+      "direction": "out",
+      "description": "실시간 요금조회(Hot Bill) 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0069",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "IP2",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "DataEprtDate",
+          "sequence": 7,
+          "size": 8,
+          "default_value": " ",
+          "description": "데이터 유효기간"
+        },
+        {
+          "name": "BalDataKb",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "잔여 데이터량(KB)"
+        },
+        {
+          "name": "BalDataMb",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "잔여 데이터량(MB)"
+        }
+      ],
+      "total_length": 59
+    },
+    "logic": {
+      "service_name": "아이패드 선불 충전된 정보 조회",
+      "class_name": "IVR_NW011"
+    },
+    "service_name": "아이패드 선불 충전된 정보 조회"
+  },
+  "NW013": {
+    "protocol_id": "NW013",
+    "input": {
+      "protocol": "NW013",
+      "direction": "in",
+      "description": "아이폰 아이패드 고객체크 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IP4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW013",
+      "direction": "out",
+      "description": "아이폰 아이패드 고객체크 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0040",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "IP4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "TermType",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "단말구분"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "아이폰 아이패드 고객체크",
+      "class_name": "IVR_NW013"
+    },
+    "service_name": "아이폰 아이패드 고객체크"
+  },
+  "NW014": {
+    "protocol_id": "NW014",
+    "input": {
+      "protocol": "NW014",
+      "direction": "in",
+      "description": "자동로밍 가능 여부 확인 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IR4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW014",
+      "direction": "out",
+      "description": "자동로밍 가능 여부 확인 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0033",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "IR4",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "RoamingYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "로밍가능 여부"
+        }
+      ],
+      "total_length": 31
+    },
+    "logic": {
+      "service_name": "자동로밍 가능 여부 확인",
+      "class_name": "IVR_NW014"
+    },
+    "service_name": "자동로밍 가능 여부 확인"
+  },
+  "NW015": {
+    "protocol_id": "NW015",
+    "input": {
+      "protocol": "NW015",
+      "direction": "in",
+      "description": "로밍 청구요금 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IR5",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "BillSeqNo",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구일련번호"
+        },
+        {
+          "name": "UseYm",
+          "sequence": 5,
+          "size": 6,
+          "default_value": " ",
+          "description": "사용년월"
+        },
+        {
+          "name": "UseStartDate",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용시작일자"
+        },
+        {
+          "name": "UseEndDate",
+          "sequence": 7,
+          "size": 8,
+          "default_value": " ",
+          "description": "사용종료일자"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 61
+    },
+    "output": {
+      "protocol": "NW015",
+      "direction": "out",
+      "description": "로밍 청구요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0055",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "IR5",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "InqDttm",
+          "sequence": 7,
+          "size": 14,
+          "default_value": " ",
+          "description": "조회일시"
+        }
+      ],
+      "total_length": 45
+    },
+    "logic": {
+      "service_name": "로밍 청구요금 조회",
+      "class_name": "IVR_NW015"
+    },
+    "service_name": "로밍 청구요금 조회"
+  },
+  "NW016": {
+    "protocol_id": "NW016",
+    "input": {
+      "protocol": "NW016",
+      "direction": "in",
+      "description": "실시간 로밍 사용요금 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "IR6",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 33
+    },
+    "output": {
+      "protocol": "NW016",
+      "direction": "out",
+      "description": "실시간 로밍 사용요금 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0055",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "IR6",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "결과코드"
+        },
+        {
+          "name": "InqDttm",
+          "sequence": 7,
+          "size": 14,
+          "default_value": " ",
+          "description": "조회일시"
+        }
+      ],
+      "total_length": 45
+    },
+    "logic": {
+      "service_name": "자동로밍 가능 여부 확인",
+      "class_name": "IVR_NW016"
+    },
+    "service_name": "자동로밍 가능 여부 확인"
+  },
+  "NW017": {
+    "protocol_id": "NW017",
+    "input": {
+      "protocol": "NW017",
+      "direction": "in",
+      "description": "음성무료상세내역조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "J",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "ProdType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "상품유형"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 21
+    },
+    "output": {
+      "protocol": "NW017",
+      "direction": "out",
+      "description": "음성무료상세내역조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "1339",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "J",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "UnpadProdCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "무료상품건수"
+        },
+        {
+          "name": "ProdCode1",
+          "sequence": 8,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드1"
+        },
+        {
+          "name": "ProdCode2",
+          "sequence": 9,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드2"
+        },
+        {
+          "name": "ProdCode3",
+          "sequence": 10,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드3"
+        },
+        {
+          "name": "ProdCode4",
+          "sequence": 11,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드4"
+        },
+        {
+          "name": "ProdCode5",
+          "sequence": 12,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드5"
+        },
+        {
+          "name": "ProdCode6",
+          "sequence": 13,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드6"
+        },
+        {
+          "name": "ProdCode7",
+          "sequence": 14,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드7"
+        },
+        {
+          "name": "ProdCode8",
+          "sequence": 15,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드8"
+        },
+        {
+          "name": "ProdCode9",
+          "sequence": 16,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드9"
+        },
+        {
+          "name": "ProdCode10",
+          "sequence": 17,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드10"
+        },
+        {
+          "name": "ProdName1",
+          "sequence": 18,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명1  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName2",
+          "sequence": 19,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명2  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName3",
+          "sequence": 20,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명3  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName4",
+          "sequence": 21,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명4  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName5",
+          "sequence": 22,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명5  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName6",
+          "sequence": 23,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명6  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName7",
+          "sequence": 24,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명7  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName8",
+          "sequence": 25,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명8  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName9",
+          "sequence": 26,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명9  2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "ProdName10",
+          "sequence": 27,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품명10 2016-10-12, 30 -> 80"
+        },
+        {
+          "name": "SvcType1",
+          "sequence": 28,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태1"
+        },
+        {
+          "name": "SvcType2",
+          "sequence": 29,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태2"
+        },
+        {
+          "name": "SvcType3",
+          "sequence": 30,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태3"
+        },
+        {
+          "name": "SvcType4",
+          "sequence": 31,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태4"
+        },
+        {
+          "name": "SvcType5",
+          "sequence": 32,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태5"
+        },
+        {
+          "name": "SvcType6",
+          "sequence": 33,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태6"
+        },
+        {
+          "name": "SvcType7",
+          "sequence": 34,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태7"
+        },
+        {
+          "name": "SvcType8",
+          "sequence": 35,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태8"
+        },
+        {
+          "name": "SvcType9",
+          "sequence": 36,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태9"
+        },
+        {
+          "name": "SvcType10",
+          "sequence": 37,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스형태10"
+        },
+        {
+          "name": "EistMonFree1",
+          "sequence": 38,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료1"
+        },
+        {
+          "name": "EistMonFree2",
+          "sequence": 39,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료2"
+        },
+        {
+          "name": "EistMonFree3",
+          "sequence": 40,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료3"
+        },
+        {
+          "name": "EistMonFree4",
+          "sequence": 41,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료4"
+        },
+        {
+          "name": "EistMonFree5",
+          "sequence": 42,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료5"
+        },
+        {
+          "name": "EistMonFree6",
+          "sequence": 43,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료6"
+        },
+        {
+          "name": "EistMonFree7",
+          "sequence": 44,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료7"
+        },
+        {
+          "name": "EistMonFree8",
+          "sequence": 45,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료8"
+        },
+        {
+          "name": "EistMonFree9",
+          "sequence": 46,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료9"
+        },
+        {
+          "name": "EistMonFree10",
+          "sequence": 47,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월무료10"
+        },
+        {
+          "name": "OcrdFree1",
+          "sequence": 48,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료1"
+        },
+        {
+          "name": "OcrdFree2",
+          "sequence": 49,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료2"
+        },
+        {
+          "name": "OcrdFree3",
+          "sequence": 50,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료3"
+        },
+        {
+          "name": "OcrdFree4",
+          "sequence": 51,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료4"
+        },
+        {
+          "name": "OcrdFree5",
+          "sequence": 52,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료5"
+        },
+        {
+          "name": "OcrdFree6",
+          "sequence": 53,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료6"
+        },
+        {
+          "name": "OcrdFree7",
+          "sequence": 54,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료7"
+        },
+        {
+          "name": "OcrdFree8",
+          "sequence": 55,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료8"
+        },
+        {
+          "name": "OcrdFree9",
+          "sequence": 56,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료9"
+        },
+        {
+          "name": "OcrdFree10",
+          "sequence": 57,
+          "size": 10,
+          "default_value": " ",
+          "description": "이월무료10"
+        },
+        {
+          "name": "TotFreeCall1",
+          "sequence": 58,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화1"
+        },
+        {
+          "name": "TotFreeCall2",
+          "sequence": 59,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화2"
+        },
+        {
+          "name": "TotFreeCall3",
+          "sequence": 60,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화3"
+        },
+        {
+          "name": "TotFreeCall4",
+          "sequence": 61,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화4"
+        },
+        {
+          "name": "TotFreeCall5",
+          "sequence": 62,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화5"
+        },
+        {
+          "name": "TotFreeCall6",
+          "sequence": 63,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화6"
+        },
+        {
+          "name": "TotFreeCall7",
+          "sequence": 64,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화7"
+        },
+        {
+          "name": "TotFreeCall8",
+          "sequence": 65,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화8"
+        },
+        {
+          "name": "TotFreeCall9",
+          "sequence": 66,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화9"
+        },
+        {
+          "name": "TotFreeCall10",
+          "sequence": 67,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료통화10"
+        },
+        {
+          "name": "UseFreeCall1",
+          "sequence": 68,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화1"
+        },
+        {
+          "name": "UseFreeCall2",
+          "sequence": 69,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화2"
+        },
+        {
+          "name": "UseFreeCall3",
+          "sequence": 70,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화3"
+        },
+        {
+          "name": "UseFreeCall4",
+          "sequence": 71,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화4"
+        },
+        {
+          "name": "UseFreeCall5",
+          "sequence": 72,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화5"
+        },
+        {
+          "name": "UseFreeCall6",
+          "sequence": 73,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화6"
+        },
+        {
+          "name": "UseFreeCall7",
+          "sequence": 74,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화7"
+        },
+        {
+          "name": "UseFreeCall8",
+          "sequence": 75,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화8"
+        },
+        {
+          "name": "UseFreeCall9",
+          "sequence": 76,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료통화9"
+        }
+      ],
+      "total_length": 1329
+    },
+    "logic": {
+      "service_name": "음성 무료상세내역 조회",
+      "class_name": "IVR_NW017"
+    },
+    "service_name": "음성 무료상세내역 조회"
+  },
+  "NW018": {
+    "protocol_id": "NW018",
+    "input": {
+      "protocol": "NW018",
+      "direction": "in",
+      "description": "음성무료상세내역조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "L",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "ProdCode",
+          "sequence": 3,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 29
+    },
+    "output": {
+      "protocol": "NW018",
+      "direction": "out",
+      "description": "음성무료상세내역조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0110",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "L",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "DayFlag",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "일자구분"
+        },
+        {
+          "name": "WkdyTotFreeCall",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "평일총무료통화"
+        },
+        {
+          "name": "WkdyUseFreeCall",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "평일사용한무료통화"
+        },
+        {
+          "name": "WkndTotFreeCall",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "주말(휴일)총무료통화"
+        },
+        {
+          "name": "WkndUseFreeCall",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "주말(휴일)사용한무료통화"
+        },
+        {
+          "name": "WkdyNextMonFreeCall",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "평일 이월 무료통화"
+        },
+        {
+          "name": "WkdyCrntMonFreeCall",
+          "sequence": 13,
+          "size": 10,
+          "default_value": " ",
+          "description": "평일 당월 무료통화"
+        },
+        {
+          "name": "WkndNextMonFreeCall",
+          "sequence": 14,
+          "size": 10,
+          "default_value": " ",
+          "description": "주말(휴일) 이월 무료통화"
+        }
+      ],
+      "total_length": 100
+    },
+    "logic": {
+      "service_name": "이월내역 조회(음성평일/주말상세내역)",
+      "class_name": "IVR_NW018"
+    },
+    "service_name": "이월내역 조회(음성평일/주말상세내역)"
+  },
+  "NW019": {
+    "protocol_id": "NW019",
+    "input": {
+      "protocol": "NW019",
+      "direction": "in",
+      "description": "요금상품,부가서비스조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "M",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW019",
+      "direction": "out",
+      "description": "요금상품,부가서비스조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "1633",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "3589",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "M",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "Rows",
+          "sequence": 6,
+          "size": 89,
+          "default_value": "40",
+          "description": "상품코드1"
+        },
+        {
+          "name": "Rows",
+          "sequence": 6,
+          "size": 39,
+          "default_value": "40",
+          "description": "상품코드1  반복 array field size=39, Row count=40"
+        },
+        {
+          "name": "ProdCode1",
+          "sequence": 6,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드1"
+        },
+        {
+          "name": "ProdName1",
+          "sequence": 7,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명1"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "ProdCode2",
+          "sequence": 8,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드2"
+        },
+        {
+          "name": "ProdGrp",
+          "sequence": 8,
+          "size": 2,
+          "default_value": " ",
+          "description": "요금제 상품군"
+        },
+        {
+          "name": "ProdName2",
+          "sequence": 9,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명2"
+        },
+        {
+          "name": "ProdCode3",
+          "sequence": 10,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드3"
+        },
+        {
+          "name": "ProdName3",
+          "sequence": 11,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명3"
+        },
+        {
+          "name": "ProdCode4",
+          "sequence": 12,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드4"
+        },
+        {
+          "name": "ProdName4",
+          "sequence": 13,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명4"
+        },
+        {
+          "name": "ProdCode5",
+          "sequence": 14,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드5"
+        },
+        {
+          "name": "ProdName5",
+          "sequence": 15,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명5"
+        },
+        {
+          "name": "ProdCode6",
+          "sequence": 16,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드6"
+        },
+        {
+          "name": "ProdName6",
+          "sequence": 17,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명6"
+        },
+        {
+          "name": "ProdCode7",
+          "sequence": 18,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드7"
+        },
+        {
+          "name": "ProdName7",
+          "sequence": 19,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명7"
+        },
+        {
+          "name": "ProdCode8",
+          "sequence": 20,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드8"
+        },
+        {
+          "name": "ProdName8",
+          "sequence": 21,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명8"
+        },
+        {
+          "name": "ProdCode9",
+          "sequence": 22,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드9"
+        },
+        {
+          "name": "ProdName9",
+          "sequence": 23,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명9"
+        },
+        {
+          "name": "ProdCode10",
+          "sequence": 24,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드10"
+        },
+        {
+          "name": "ProdName10",
+          "sequence": 25,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명10"
+        },
+        {
+          "name": "ProdCode11",
+          "sequence": 26,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드11"
+        },
+        {
+          "name": "ProdName11",
+          "sequence": 27,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명11"
+        },
+        {
+          "name": "ProdCode12",
+          "sequence": 28,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드12"
+        },
+        {
+          "name": "ProdName12",
+          "sequence": 29,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명12"
+        },
+        {
+          "name": "ProdCode13",
+          "sequence": 30,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드13"
+        },
+        {
+          "name": "ProdName13",
+          "sequence": 31,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명13"
+        },
+        {
+          "name": "ProdCode14",
+          "sequence": 32,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드14"
+        },
+        {
+          "name": "ProdName14",
+          "sequence": 33,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명14"
+        },
+        {
+          "name": "ProdCode15",
+          "sequence": 34,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드15"
+        },
+        {
+          "name": "ProdName15",
+          "sequence": 35,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명15"
+        },
+        {
+          "name": "ProdCode16",
+          "sequence": 36,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드16"
+        },
+        {
+          "name": "ProdName16",
+          "sequence": 37,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명16"
+        },
+        {
+          "name": "ProdCode17",
+          "sequence": 38,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드17"
+        },
+        {
+          "name": "ProdName17",
+          "sequence": 39,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명17"
+        },
+        {
+          "name": "ProdCode18",
+          "sequence": 40,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드18"
+        },
+        {
+          "name": "ProdName18",
+          "sequence": 41,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명18"
+        },
+        {
+          "name": "ProdCode19",
+          "sequence": 42,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드19"
+        },
+        {
+          "name": "ProdName19",
+          "sequence": 43,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명19"
+        },
+        {
+          "name": "ProdCode20",
+          "sequence": 44,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드20"
+        },
+        {
+          "name": "ProdName20",
+          "sequence": 45,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명20"
+        },
+        {
+          "name": "ProdCode21",
+          "sequence": 46,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드21"
+        },
+        {
+          "name": "ProdName21",
+          "sequence": 47,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명21"
+        },
+        {
+          "name": "ProdCode22",
+          "sequence": 48,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드22"
+        },
+        {
+          "name": "ProdName22",
+          "sequence": 49,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명22"
+        },
+        {
+          "name": "ProdCode23",
+          "sequence": 50,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드23"
+        },
+        {
+          "name": "ProdName23",
+          "sequence": 51,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명23"
+        },
+        {
+          "name": "ProdCode24",
+          "sequence": 52,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드24"
+        },
+        {
+          "name": "ProdName24",
+          "sequence": 53,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명24"
+        },
+        {
+          "name": "ProdCode25",
+          "sequence": 54,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드25"
+        },
+        {
+          "name": "ProdName25",
+          "sequence": 55,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명25"
+        },
+        {
+          "name": "ProdCode26",
+          "sequence": 56,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드26"
+        },
+        {
+          "name": "ProdName26",
+          "sequence": 57,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명26"
+        },
+        {
+          "name": "ProdCode27",
+          "sequence": 58,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드27"
+        },
+        {
+          "name": "ProdName27",
+          "sequence": 59,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명27"
+        },
+        {
+          "name": "ProdCode28",
+          "sequence": 60,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드28"
+        },
+        {
+          "name": "ProdName28",
+          "sequence": 61,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명28"
+        },
+        {
+          "name": "ProdCode29",
+          "sequence": 62,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드29"
+        },
+        {
+          "name": "ProdName29",
+          "sequence": 63,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명29"
+        },
+        {
+          "name": "ProdCode30",
+          "sequence": 64,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드30"
+        },
+        {
+          "name": "ProdName30",
+          "sequence": 65,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명30"
+        },
+        {
+          "name": "ProdCode31",
+          "sequence": 66,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드31"
+        },
+        {
+          "name": "ProdName31",
+          "sequence": 67,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명31"
+        },
+        {
+          "name": "ProdCode32",
+          "sequence": 68,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드32"
+        },
+        {
+          "name": "ProdName32",
+          "sequence": 69,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명32"
+        },
+        {
+          "name": "ProdCode33",
+          "sequence": 70,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드33"
+        },
+        {
+          "name": "ProdName33",
+          "sequence": 71,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명33"
+        },
+        {
+          "name": "ProdCode34",
+          "sequence": 72,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드34"
+        },
+        {
+          "name": "ProdName34",
+          "sequence": 73,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명34"
+        },
+        {
+          "name": "ProdCode35",
+          "sequence": 74,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드35"
+        },
+        {
+          "name": "ProdName35",
+          "sequence": 75,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명35"
+        },
+        {
+          "name": "ProdCode36",
+          "sequence": 76,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드36"
+        },
+        {
+          "name": "ProdName36",
+          "sequence": 77,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명36"
+        },
+        {
+          "name": "ProdCode37",
+          "sequence": 78,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드37"
+        },
+        {
+          "name": "ProdName37",
+          "sequence": 79,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명37"
+        },
+        {
+          "name": "ProdCode38",
+          "sequence": 80,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드38"
+        },
+        {
+          "name": "ProdName38",
+          "sequence": 81,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명38"
+        },
+        {
+          "name": "ProdCode39",
+          "sequence": 82,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드39"
+        },
+        {
+          "name": "ProdName39",
+          "sequence": 83,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명39"
+        },
+        {
+          "name": "ProdCode40",
+          "sequence": 84,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드4"
+        },
+        {
+          "name": "ProdName40",
+          "sequence": 85,
+          "size": 30,
+          "default_value": " ",
+          "description": "상품명40"
+        }
+      ],
+      "total_length": 1723
+    },
+    "logic": {
+      "service_name": "아이패드 선불 충전 인증",
+      "class_name": "IVR_NW019"
+    },
+    "service_name": "아이패드 선불 충전 인증"
+  },
+  "NW020": {
+    "protocol_id": "NW020",
+    "input": {
+      "protocol": "NW020",
+      "direction": "in",
+      "description": "전용 계좌 생성 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O02",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "BankCode",
+          "sequence": 3,
+          "size": 10,
+          "default_value": " ",
+          "description": "은행코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 32
+    },
+    "output": {
+      "protocol": "NW020",
+      "direction": "out",
+      "description": "전용 계좌 생성 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0061",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O02",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "BankCode",
+          "sequence": 4,
+          "size": 10,
+          "default_value": " ",
+          "description": "은행코드"
+        },
+        {
+          "name": "AcntNum",
+          "sequence": 5,
+          "size": 20,
+          "default_value": " ",
+          "description": "계좌번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 7,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 60
+    },
+    "logic": {
+      "service_name": "전용 계좌 생성",
+      "class_name": "IVR_NW020"
+    },
+    "service_name": "전용 계좌 생성"
+  },
+  "NW021": {
+    "protocol_id": "NW021",
+    "input": {
+      "protocol": "NW021",
+      "direction": "in",
+      "description": "단말기 보험, 쇼킹세이프 가입 여부 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O03",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW021",
+      "direction": "out",
+      "description": "단말기 보험, 쇼킹세이프 가입 여부 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0033",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O03",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "TermIsrcJoinYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "단말기보험가입여부"
+        },
+        {
+          "name": "ShocSafeJoinYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "쇼킹세이프가입여부"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "단말기 보험, 쇼킹세이프 가입 여부 조회",
+      "class_name": "IVR_NW021"
+    },
+    "service_name": "단말기 보험, 쇼킹세이프 가입 여부 조회"
+  },
+  "NW022": {
+    "protocol_id": "NW022",
+    "input": {
+      "protocol": "NW022",
+      "direction": "in",
+      "description": "MNP 신청 고객정보 확인 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O08",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW022",
+      "direction": "out",
+      "description": "MNP 신청 고객정보 확인 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0192",
+          "description": "메시지 길이        2018.11.26 0172->0192"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O08",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "MnpCustYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "MNP 고객여부"
+        },
+        {
+          "name": "BefoCrrCode",
+          "sequence": 7,
+          "size": 3,
+          "default_value": " ",
+          "description": "이전사업자코드"
+        },
+        {
+          "name": "AftrCrrCode",
+          "sequence": 8,
+          "size": 3,
+          "default_value": " ",
+          "description": "이후사업자코드"
+        },
+        {
+          "name": "StdbTimeExcsYn",
+          "sequence": 9,
+          "size": 1,
+          "default_value": " ",
+          "description": "대기시간초과여부"
+        },
+        {
+          "name": "AftrJoinElpsMin",
+          "sequence": 10,
+          "size": 2,
+          "default_value": " ",
+          "description": "MNP 신청후 경과시간"
+        },
+        {
+          "name": "AftrJoinElpsSec",
+          "sequence": 11,
+          "size": 2,
+          "default_value": " ",
+          "description": "MNP 신청후 경과시간"
+        },
+        {
+          "name": "CustName",
+          "sequence": 12,
+          "size": 60,
+          "default_value": " ",
+          "description": "고객명 2018.11.26 40->60"
+        },
+        {
+          "name": "ProdCode",
+          "sequence": 13,
+          "size": 9,
+          "default_value": " ",
+          "description": "상품코드"
+        },
+        {
+          "name": "ProdName",
+          "sequence": 14,
+          "size": 80,
+          "default_value": " ",
+          "description": "상품제명           2016-10-12, 30 -> 80"
+        }
+      ],
+      "total_length": 191
+    },
+    "logic": {
+      "service_name": "MNP 신청 고객정보 확인",
+      "class_name": "IVR_NW022"
+    },
+    "service_name": "MNP 신청 고객정보 확인"
+  },
+  "NW023": {
+    "protocol_id": "NW023",
+    "input": {
+      "protocol": "NW023",
+      "direction": "in",
+      "description": "MNP 신청 고객혜택 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O09",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW023",
+      "direction": "out",
+      "description": "MNP 신청 고객혜택 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0219",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O09",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "InNetDcYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "망내할인여부"
+        },
+        {
+          "name": "InNetDcProdCode",
+          "sequence": 7,
+          "size": 9,
+          "default_value": " ",
+          "description": "망내할인상품코드"
+        },
+        {
+          "name": "InNetDcRato",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "망내 할인율 or 할인액"
+        },
+        {
+          "name": "InNetDcRatoUnit",
+          "sequence": 9,
+          "size": 1,
+          "default_value": " ",
+          "description": "망내할인율 단위"
+        },
+        {
+          "name": "LnkgProdJoinYn",
+          "sequence": 10,
+          "size": 1,
+          "default_value": " ",
+          "description": "결합상품가입여부"
+        },
+        {
+          "name": "LnkgProdCode",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "결합상품코드"
+        },
+        {
+          "name": "LnkgDcRato",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "결합할인율 or 할인액"
+        },
+        {
+          "name": "LnkgDcRatoUnit",
+          "sequence": 13,
+          "size": 1,
+          "default_value": " ",
+          "description": "결합할인율 단위"
+        },
+        {
+          "name": "Mileage",
+          "sequence": 14,
+          "size": 7,
+          "default_value": " ",
+          "description": "마일리지"
+        },
+        {
+          "name": "CtrtDcJoinYn",
+          "sequence": 15,
+          "size": 1,
+          "default_value": " ",
+          "description": "약정할인 가입여부"
+        },
+        {
+          "name": "CtrtMonCnt",
+          "sequence": 16,
+          "size": 3,
+          "default_value": " ",
+          "description": "약정정보개월수"
+        },
+        {
+          "name": "EpttPntl",
+          "sequence": 17,
+          "size": 7,
+          "default_value": " ",
+          "description": "예상위약금"
+        },
+        {
+          "name": "CtrtIstmBal",
+          "sequence": 18,
+          "size": 17,
+          "default_value": " ",
+          "description": "약정정보할부잔액"
+        },
+        {
+          "name": "DcPgmCode1",
+          "sequence": 19,
+          "size": 9,
+          "default_value": " ",
+          "description": "할인프로그램 코드1"
+        },
+        {
+          "name": "DcRato1",
+          "sequence": 20,
+          "size": 10,
+          "default_value": " ",
+          "description": "할인율 or 할인액1"
+        },
+        {
+          "name": "DcUnit1",
+          "sequence": 21,
+          "size": 1,
+          "default_value": " ",
+          "description": "할인단위"
+        },
+        {
+          "name": "DcPgmCode2",
+          "sequence": 22,
+          "size": 9,
+          "default_value": " ",
+          "description": "할인프로그램 코드2"
+        },
+        {
+          "name": "DcRato2",
+          "sequence": 23,
+          "size": 10,
+          "default_value": " ",
+          "description": "할인율 or 할인액2"
+        },
+        {
+          "name": "DcUnit2",
+          "sequence": 24,
+          "size": 1,
+          "default_value": " ",
+          "description": "할인단위 2"
+        },
+        {
+          "name": "DcPgmCode3",
+          "sequence": 25,
+          "size": 9,
+          "default_value": " ",
+          "description": "할인프로그램 코드3"
+        },
+        {
+          "name": "DcRato3",
+          "sequence": 26,
+          "size": 10,
+          "default_value": " ",
+          "description": "할인율 or 할인액3"
+        },
+        {
+          "name": "DcUnit3",
+          "sequence": 27,
+          "size": 1,
+          "default_value": " ",
+          "description": "할인단위 3"
+        },
+        {
+          "name": "RmndInstTmsCnt",
+          "sequence": 28,
+          "size": 5,
+          "default_value": " ",
+          "description": "잔여할부개월수"
+        },
+        {
+          "name": "IntmPnltAmnt",
+          "sequence": 29,
+          "size": 15,
+          "default_value": " ",
+          "description": "단말위약금, 공시지원금+매장지원금  2016-08-05 add by Raymond"
+        },
+        {
+          "name": "FeePnltAmnt",
+          "sequence": 30,
+          "size": 15,
+          "default_value": " ",
+          "description": "요금할인반환금, VAT포함"
+        },
+        {
+          "name": "FeeSupotPnltAmnt",
+          "sequence": 31,
+          "size": 15,
+          "default_value": " ",
+          "description": "요금할인(지원금)반환금, VAT포함"
+        }
+      ],
+      "total_length": 218
+    },
+    "logic": {
+      "service_name": "MNP 신청 고객혜택 조회",
+      "class_name": "IVR_NW023"
+    },
+    "service_name": "MNP 신청 고객혜택 조회"
+  },
+  "NW024": {
+    "protocol_id": "NW024",
+    "input": {
+      "protocol": "NW024",
+      "direction": "in",
+      "description": "MNP 신청 동의 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O10",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 26
+    },
+    "output": {
+      "protocol": "NW024",
+      "direction": "out",
+      "description": "MNP 신청 동의 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0031",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O10",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 30
+    },
+    "logic": {
+      "service_name": "MNP 신청 고객혜택 조회",
+      "class_name": "IVR_NW024"
+    },
+    "service_name": "MNP 신청 고객혜택 조회"
+  },
+  "NW025": {
+    "protocol_id": "NW025",
+    "input": {
+      "protocol": "NW025",
+      "direction": "in",
+      "description": "아이폰 VIP 고객 여부 확인 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O11",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW025",
+      "direction": "out",
+      "description": "아이폰 VIP 고객 여부 확인 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0032",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O11",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "VipYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "VIP여부"
+        }
+      ],
+      "total_length": 31
+    },
+    "logic": {
+      "service_name": "아이폰 VIP 고객 여부 확인",
+      "class_name": "IVR_NW025"
+    },
+    "service_name": "아이폰 VIP 고객 여부 확인"
+  },
+  "NW026": {
+    "protocol_id": "NW026",
+    "input": {
+      "protocol": "NW026",
+      "direction": "in",
+      "description": "통요금제 사용량 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O13",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW026",
+      "direction": "out",
+      "description": "통요금제 사용량 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0072",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O13",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "TongCallUseYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "총무료 소진여부"
+        },
+        {
+          "name": "TotFreeVol",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료량"
+        },
+        {
+          "name": "FreeUsedTot",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "퉁가족전체사용무료량"
+        },
+        {
+          "name": "FreeMinUse",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "퉁 본인사용무료량"
+        }
+      ],
+      "total_length": 62
+    },
+    "logic": {
+      "service_name": "통요금제 사용량 조회",
+      "class_name": "IVR_NW026"
+    },
+    "service_name": "통요금제 사용량 조회"
+  },
+  "NW027": {
+    "protocol_id": "NW027",
+    "input": {
+      "protocol": "NW027",
+      "direction": "in",
+      "description": "전략 VIP 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O18",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW027",
+      "direction": "out",
+      "description": "전략 VIP 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0034",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O18",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "VvipYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "VVIP여부"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "전략 VIP 조회",
+      "class_name": "IVR_NW027"
+    },
+    "service_name": "전략 VIP 조회"
+  },
+  "NW028": {
+    "protocol_id": "NW028",
+    "input": {
+      "protocol": "NW028",
+      "direction": "in",
+      "description": "핸드폰 AS센터 안내 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O19",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW028",
+      "direction": "out",
+      "description": "핸드폰 AS센터 안내 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0146",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O19",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "MfactCode",
+          "sequence": 6,
+          "size": 3,
+          "default_value": " ",
+          "description": "제조사코드"
+        },
+        {
+          "name": "MfactName",
+          "sequence": 7,
+          "size": 100,
+          "default_value": " ",
+          "description": "제조사명"
+        },
+        {
+          "name": "MfactAsCntt",
+          "sequence": 8,
+          "size": 12,
+          "default_value": " ",
+          "description": "제조사 AS센터 연락처"
+        }
+      ],
+      "total_length": 145
+    },
+    "logic": {
+      "service_name": "핸드폰 AS센터 안내",
+      "class_name": "IVR_NW028"
+    },
+    "service_name": "핸드폰 AS센터 안내"
+  },
+  "NW029": {
+    "protocol_id": "NW029",
+    "input": {
+      "protocol": "NW029",
+      "direction": "in",
+      "description": "쇼킹제휴팩 고객 여부 확인 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O21",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW029",
+      "direction": "out",
+      "description": "쇼킹제휴팩 고객 여부 확인 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0039",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O21",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "MvnoCustYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "MVNO 고객여부"
+        },
+        {
+          "name": "ShocSvcJoinYn",
+          "sequence": 8,
+          "size": 1,
+          "default_value": " ",
+          "description": "쇼킹제휴팩 가입유무"
+        }
+      ],
+      "total_length": 33
+    },
+    "logic": {
+      "service_name": "쇼킹제휴팩 고객 여부 확인",
+      "class_name": "IVR_NW029"
+    },
+    "service_name": "쇼킹제휴팩 고객 여부 확인"
+  },
+  "NW030": {
+    "protocol_id": "NW030",
+    "input": {
+      "protocol": "NW030",
+      "direction": "in",
+      "description": "올레폰케어서비스 셀프해지 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O23",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW030",
+      "direction": "out",
+      "description": "올레폰케어서비스 셀프해지 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0033",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O23",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        }
+      ],
+      "total_length": 31
+    },
+    "logic": {
+      "service_name": "올레폰케어서비스 셀프해지",
+      "class_name": "IVR_NW030"
+    },
+    "service_name": "올레폰케어서비스 셀프해지"
+  },
+  "NW031": {
+    "protocol_id": "NW031",
+    "input": {
+      "protocol": "NW031",
+      "direction": "in",
+      "description": "부가서비스 실시간 요금내역 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O28",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW031",
+      "direction": "out",
+      "description": "부가서비스 실시간 요금내역 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O28",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 3,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "OptlSvcCode",
+          "sequence": 8,
+          "size": 9,
+          "default_value": " ",
+          "description": "부가서비스코드"
+        },
+        {
+          "name": "OptlSvcName",
+          "sequence": 9,
+          "size": 30,
+          "default_value": " ",
+          "description": "부가서비스명"
+        }
+      ],
+      "total_length": 73
+    },
+    "logic": {
+      "service_name": "부가서비스 실시간 요금내역",
+      "class_name": "IVR_NW031"
+    },
+    "service_name": "부가서비스 실시간 요금내역"
+  },
+  "NW032": {
+    "protocol_id": "NW032",
+    "input": {
+      "protocol": "NW032",
+      "direction": "in",
+      "description": "보너스 마일리지 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "R",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 2,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsDate",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일자"
+        },
+        {
+          "name": "TrmsTime",
+          "sequence": 5,
+          "size": 6,
+          "default_value": " ",
+          "description": "전송시간"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 6,
+          "size": 10,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 49
+    },
+    "output": {
+      "protocol": "NW032",
+      "direction": "out",
+      "description": "보너스 마일리지 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0069",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "R",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 3,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsDate",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일자"
+        },
+        {
+          "name": "TrmsTime",
+          "sequence": 6,
+          "size": 6,
+          "default_value": " ",
+          "description": "전송시간"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 8,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 9,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "MlgSign",
+          "sequence": 10,
+          "size": 1,
+          "default_value": " ",
+          "description": "2G 마일리지 부호"
+        }
+      ],
+      "total_length": 59
+    },
+    "logic": {
+      "service_name": "보너스 마일리지",
+      "class_name": "IVR_NW032"
+    },
+    "service_name": "보너스 마일리지"
+  },
+  "NW033": {
+    "protocol_id": "NW033",
+    "input": {
+      "protocol": "NW033",
+      "direction": "in",
+      "description": "상세한무료건수안내 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "S",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW033",
+      "direction": "out",
+      "description": "상세한무료건수안내 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0099",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "S",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수"
+        },
+        {
+          "name": "FreeMsgTot",
+          "sequence": 8,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료메세지건수"
+        },
+        {
+          "name": "UseFreeMgsCnt",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용한무료메세지건수"
+        },
+        {
+          "name": "NotFreeUse",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "과금대상 문자메세지건수"
+        },
+        {
+          "name": "UseFreeCntsCnt",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "총무료이모티콘건수"
+        },
+        {
+          "name": "UseFreeUse1",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "사용무료이모티콘건수"
+        }
+      ],
+      "total_length": 89
+    },
+    "logic": {
+      "service_name": "상세한 무료건수 안내",
+      "class_name": "IVR_NW033"
+    },
+    "service_name": "상세한 무료건수 안내"
+  },
+  "NW034": {
+    "protocol_id": "NW034",
+    "input": {
+      "protocol": "NW034",
+      "direction": "in",
+      "description": "고객 정보 조회 입력전문",
+      "fields": [
+        {
+          "name": "InterfaceId",
+          "sequence": 1,
+          "size": 50,
+          "default_value": " ",
+          "description": "전문 ID"
+        },
+        {
+          "name": "OperType",
+          "sequence": 2,
+          "size": 2,
+          "default_value": " ",
+          "description": "Operation Type"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "ErrType",
+          "sequence": 4,
+          "size": 10,
+          "default_value": " ",
+          "description": "오류유형"
+        },
+        {
+          "name": "Errcode",
+          "sequence": 5,
+          "size": 20,
+          "default_value": " ",
+          "description": "오류코드"
+        },
+        {
+          "name": "ErrMsg",
+          "sequence": 6,
+          "size": 200,
+          "default_value": " ",
+          "description": "오류메세지"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": "K",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 8,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        }
+      ],
+      "total_length": 295
+    },
+    "output": {
+      "protocol": "NW034",
+      "direction": "out",
+      "description": "고객 정보 조회 출력전문",
+      "fields": [
+        {
+          "name": "InterfaceId",
+          "sequence": 1,
+          "size": 50,
+          "default_value": " ",
+          "description": "전문 ID"
+        },
+        {
+          "name": "OperType",
+          "sequence": 2,
+          "size": 2,
+          "default_value": " ",
+          "description": "Operation Type"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "ErrType",
+          "sequence": 4,
+          "size": 10,
+          "default_value": " ",
+          "description": "오류유형"
+        },
+        {
+          "name": "Errcode",
+          "sequence": 5,
+          "size": 20,
+          "default_value": " ",
+          "description": "오류코드"
+        },
+        {
+          "name": "ErrMsg",
+          "sequence": 6,
+          "size": 200,
+          "default_value": " ",
+          "description": "오류메세지"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": "K",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 8,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 9,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 10,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "CustRno1",
+          "sequence": 11,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호1"
+        },
+        {
+          "name": "GType",
+          "sequence": 12,
+          "size": 1,
+          "default_value": " ",
+          "description": "2G/3G 구분"
+        },
+        {
+          "name": "SpclCustCode",
+          "sequence": 13,
+          "size": 1,
+          "default_value": " ",
+          "description": "별정 고객 코드"
+        },
+        {
+          "name": "CustRno2",
+          "sequence": 14,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호2"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 15,
+          "size": 11,
+          "default_value": " ",
+          "description": "납부번호 2017-3-13 9->11 변경"
+        },
+        {
+          "name": "CustType",
+          "sequence": 16,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객구분"
+        },
+        {
+          "name": "BillMdthCode",
+          "sequence": 17,
+          "size": 1,
+          "default_value": " ",
+          "description": "청구방법코드"
+        }
+      ],
+      "total_length": 341
+    },
+    "logic": {
+      "service_name": "상세한 무료건수 안내",
+      "class_name": "IVR_NW034"
+    },
+    "service_name": "상세한 무료건수 안내"
+  },
+  "NW035": {
+    "protocol_id": "NW035",
+    "input": {
+      "protocol": "NW035",
+      "direction": "in",
+      "description": "부가서비스 신청 해지 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "U",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 3,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "OptlSvcCode",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "부가서비스코드"
+        },
+        {
+          "name": "SvcTypeCode",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "OperId",
+          "sequence": 6,
+          "size": 9,
+          "default_value": " ",
+          "description": "Operator Id"
+        },
+        {
+          "name": "AgntCode",
+          "sequence": 7,
+          "size": 7,
+          "default_value": " ",
+          "description": "대리점코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 56
+    },
+    "output": {
+      "protocol": "NW035",
+      "direction": "out",
+      "description": "부가서비스 신청 해지 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0079",
+          "description": "메시지 길이  2017-3-13 77->79"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "U",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 5,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "OptlSvcCode",
+          "sequence": 6,
+          "size": 6,
+          "default_value": " ",
+          "description": "부가서비스코드"
+        },
+        {
+          "name": "SvcTypeCode",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "OperId",
+          "sequence": 8,
+          "size": 9,
+          "default_value": " ",
+          "description": "Operator Id"
+        },
+        {
+          "name": "AgntCode",
+          "sequence": 9,
+          "size": 7,
+          "default_value": " ",
+          "description": "대리점코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 10,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 11,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 75
+    },
+    "logic": {
+      "service_name": "부가서비스 신청 해지",
+      "class_name": "IVR_NW035"
+    },
+    "service_name": "부가서비스 신청 해지"
+  },
+  "NW036": {
+    "protocol_id": "NW036",
+    "input": {
+      "protocol": "NW036",
+      "direction": "in",
+      "description": "6개월청구요금조회(소리로만 사용-6개월청구) 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "U",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호 2017-02-17 by raymond 9->11"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 21
+    },
+    "output": {
+      "protocol": "NW036",
+      "direction": "out",
+      "description": "6개월청구요금조회(소리로만 사용-6개월청구) 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "U",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호 2017-02-17 by raymond 9->11"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "CorpCode",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "회사코드"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RowCnt",
+          "sequence": 7,
+          "size": 10,
+          "default_value": " ",
+          "description": "총건수(청구월 개수)"
+        },
+        {
+          "name": "Rows",
+          "sequence": 8,
+          "size": 36,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "BillYm",
+          "sequence": 8,
+          "size": 6,
+          "default_value": " ",
+          "description": "청구년월"
+        },
+        {
+          "name": "EistMonChrg",
+          "sequence": 9,
+          "size": 10,
+          "default_value": " ",
+          "description": "당월요금"
+        },
+        {
+          "name": "UpadChrg",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "미납요금"
+        },
+        {
+          "name": "TotBillAmt",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "총청구요금"
+        }
+      ],
+      "total_length": 111
+    },
+    "logic": {
+      "service_name": "부가서비스 실시간 요금내역",
+      "class_name": "IVR_NW036"
+    },
+    "service_name": "부가서비스 실시간 요금내역"
+  },
+  "NW037": {
+    "protocol_id": "NW037",
+    "input": {
+      "protocol": "NW037",
+      "direction": "in",
+      "description": "패스워드 변경 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "W",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "PwdUpdType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "패스워드변경구분"
+        },
+        {
+          "name": "OldPwd",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "OLD"
+        }
+      ],
+      "total_length": 21
+    },
+    "output": {
+      "protocol": "NW037",
+      "direction": "out",
+      "description": "패스워드 변경 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0017",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "W",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        }
+      ],
+      "total_length": 16
+    },
+    "logic": {
+      "service_name": "패스워드 변경",
+      "class_name": "IVR_NW037"
+    },
+    "service_name": "패스워드 변경"
+  },
+  "NW038": {
+    "protocol_id": "NW038",
+    "input": {
+      "protocol": "NW038",
+      "direction": "in",
+      "description": "개통대리점 정보 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "X",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 24
+    },
+    "output": {
+      "protocol": "NW038",
+      "direction": "out",
+      "description": "개통대리점 정보 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0099",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "X",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 4,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "AgntCode",
+          "sequence": 5,
+          "size": 7,
+          "default_value": " ",
+          "description": "대리점코드"
+        },
+        {
+          "name": "OpenYn",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "개통여부"
+        },
+        {
+          "name": "OpenType",
+          "sequence": 7,
+          "size": 2,
+          "default_value": " ",
+          "description": "개통유형"
+        },
+        {
+          "name": "AgntName",
+          "sequence": 8,
+          "size": 60,
+          "default_value": " ",
+          "description": "대리점명"
+        }
+      ],
+      "total_length": 87
+    },
+    "logic": {
+      "service_name": "개통대리점 정보 조회",
+      "class_name": "IVR_NW038"
+    },
+    "service_name": "개통대리점 정보 조회"
+  },
+  "NW039": {
+    "protocol_id": "NW039",
+    "input": {
+      "protocol": "NW039",
+      "direction": "in",
+      "description": "쇼킹스폰서 가입고객 정보 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "Z",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 20
+    },
+    "output": {
+      "protocol": "NW039",
+      "direction": "out",
+      "description": "쇼킹스폰서 가입고객 정보 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0027",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "Z",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        }
+      ],
+      "total_length": 29
+    },
+    "logic": {
+      "service_name": "쇼킹스폰서 가입고객 정보 조회",
+      "class_name": "IVR_NW039"
+    },
+    "service_name": "쇼킹스폰서 가입고객 정보 조회"
+  },
+  "NW040": {
+    "protocol_id": "NW040",
+    "input": {
+      "protocol": "NW040",
+      "direction": "in",
+      "description": "분실등록 입출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0085",
+          "description": "메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084"
+        },
+        {
+          "name": "LossCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실구분"
+        },
+        {
+          "name": "LossReqType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실요청구분"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 5,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "CorpRegNum",
+          "sequence": 6,
+          "size": 10,
+          "default_value": " ",
+          "description": "사업자번호"
+        },
+        {
+          "name": "CustType",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객구분"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 9,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR 시스템 번호"
+        },
+        {
+          "name": "Password",
+          "sequence": 10,
+          "size": 8,
+          "default_value": " ",
+          "description": "비밀번호"
+        },
+        {
+          "name": "LossType",
+          "sequence": 11,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실유형"
+        },
+        {
+          "name": "ThirdGenType",
+          "sequence": 12,
+          "size": 1,
+          "default_value": " ",
+          "description": "3G구분"
+        },
+        {
+          "name": "CnttTelNum",
+          "sequence": 13,
+          "size": 12,
+          "default_value": " ",
+          "description": "연락전화번호"
+        },
+        {
+          "name": "CallStopPrd",
+          "sequence": 14,
+          "size": 3,
+          "default_value": " ",
+          "description": "발신 정지 기간"
+        },
+        {
+          "name": "TermIsrcJoinYn",
+          "sequence": 15,
+          "size": 1,
+          "default_value": " ",
+          "description": "단말기보험 가입유무"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 16,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RsrtPwd",
+          "sequence": 17,
+          "size": 8,
+          "default_value": " ",
+          "description": "복구비밀번호"
+        }
+      ],
+      "total_length": 88
+    },
+    "output": {
+      "protocol": "NW040",
+      "direction": "out",
+      "description": "",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "LossCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실구분"
+        },
+        {
+          "name": "LossReqType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실요청구분"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "CustRno",
+          "sequence": 5,
+          "size": 13,
+          "default_value": " ",
+          "description": "고객번호"
+        },
+        {
+          "name": "CorpRegNum",
+          "sequence": 6,
+          "size": 10,
+          "default_value": " ",
+          "description": "사업자번호"
+        },
+        {
+          "name": "CustType",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "고객구분"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 9,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR 시스템 번호"
+        },
+        {
+          "name": "Password",
+          "sequence": 10,
+          "size": 8,
+          "default_value": " ",
+          "description": "비밀번호"
+        },
+        {
+          "name": "LossType",
+          "sequence": 11,
+          "size": 1,
+          "default_value": " ",
+          "description": "분실유형"
+        },
+        {
+          "name": "ThirdGenType",
+          "sequence": 12,
+          "size": 1,
+          "default_value": " ",
+          "description": "3G구분"
+        },
+        {
+          "name": "CnttTelNum",
+          "sequence": 13,
+          "size": 11,
+          "default_value": " ",
+          "description": "연락전화번호"
+        },
+        {
+          "name": "CallStopPrd",
+          "sequence": 14,
+          "size": 3,
+          "default_value": " ",
+          "description": "발신 정지 기간"
+        },
+        {
+          "name": "TermIsrcJoinYn",
+          "sequence": 15,
+          "size": 1,
+          "default_value": " ",
+          "description": "단말기보험 가입유무"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 16,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "RsrtPwd",
+          "sequence": 17,
+          "size": 8,
+          "default_value": " ",
+          "description": "복구비밀번호"
+        }
+      ],
+      "total_length": 87
+    },
+    "logic": {
+      "service_name": "분실등록",
+      "class_name": "IVR_NW040"
+    },
+    "service_name": "분실등록"
+  },
+  "NW041": {
+    "protocol_id": "NW041",
+    "input": {
+      "protocol": "NW041",
+      "direction": "in",
+      "description": "신용카드수납처리 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "C",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "JoinCnclType",
+          "sequence": 3,
+          "size": 1,
+          "default_value": " ",
+          "description": "가입/해지 구분"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 4,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호(Ban 번호) // 2017-2-23 modify by raymond"
+        },
+        {
+          "name": "CardType",
+          "sequence": 5,
+          "size": 2,
+          "default_value": " ",
+          "description": "신용카드구분"
+        },
+        {
+          "name": "CardNum",
+          "sequence": 6,
+          "size": 20,
+          "default_value": " ",
+          "description": "신용카드번호"
+        },
+        {
+          "name": "CardNumRno",
+          "sequence": 7,
+          "size": 13,
+          "default_value": " ",
+          "description": "신용카드주민번호"
+        },
+        {
+          "name": "CardEprtDate",
+          "sequence": 8,
+          "size": 6,
+          "default_value": " ",
+          "description": "신용카드유효기간"
+        },
+        {
+          "name": "CardIstmCnt",
+          "sequence": 9,
+          "size": 2,
+          "default_value": " ",
+          "description": "할부개월수"
+        },
+        {
+          "name": "PymtAmt",
+          "sequence": 10,
+          "size": 10,
+          "default_value": " ",
+          "description": "납입대상액"
+        },
+        {
+          "name": "DspiAmt",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "입금액"
+        },
+        {
+          "name": "Password",
+          "sequence": 12,
+          "size": 4,
+          "default_value": " ",
+          "description": "비밀번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 13,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 14,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 103
+    },
+    "output": {
+      "protocol": "NW041",
+      "direction": "out",
+      "description": "신용카드수납처리 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0111",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "C",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "JoinCnclType",
+          "sequence": 4,
+          "size": 1,
+          "default_value": " ",
+          "description": "가입/해지 구분"
+        },
+        {
+          "name": "BanNo",
+          "sequence": 5,
+          "size": 11,
+          "default_value": " ",
+          "description": "KTF 납부자 번호(Ban 번호)"
+        },
+        {
+          "name": "CardType",
+          "sequence": 6,
+          "size": 2,
+          "default_value": " ",
+          "description": "신용카드구분"
+        },
+        {
+          "name": "CardNum",
+          "sequence": 7,
+          "size": 20,
+          "default_value": " ",
+          "description": "신용카드번호"
+        },
+        {
+          "name": "CardNumRno",
+          "sequence": 8,
+          "size": 13,
+          "default_value": " ",
+          "description": "신용카드주민번호"
+        },
+        {
+          "name": "CardEprtDate",
+          "sequence": 9,
+          "size": 6,
+          "default_value": " ",
+          "description": "신용카드유효기간"
+        },
+        {
+          "name": "CardIstmCnt",
+          "sequence": 10,
+          "size": 2,
+          "default_value": " ",
+          "description": "할부개월수"
+        },
+        {
+          "name": "PymtAmt",
+          "sequence": 11,
+          "size": 10,
+          "default_value": " ",
+          "description": "납입대상액"
+        },
+        {
+          "name": "DspiAmt",
+          "sequence": 12,
+          "size": 10,
+          "default_value": " ",
+          "description": "입금액"
+        },
+        {
+          "name": "Password",
+          "sequence": 13,
+          "size": 4,
+          "default_value": " ",
+          "description": "비밀번호"
+        },
+        {
+          "name": "ApprNum",
+          "sequence": 14,
+          "size": 12,
+          "default_value": " ",
+          "description": "승인번호"
+        }
+      ],
+      "total_length": 107
+    },
+    "logic": {
+      "service_name": "신용카드 수납처리",
+      "class_name": "IVR_NW041"
+    },
+    "service_name": "신용카드 수납처리"
+  },
+  "NW042": {
+    "protocol_id": "NW042",
+    "input": {
+      "protocol": "NW042",
+      "direction": "in",
+      "description": "출금요청정보조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "D",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 2,
+          "size": 9,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 18
+    },
+    "output": {
+      "protocol": "NW042",
+      "direction": "out",
+      "description": "신용카드수납처리 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0041",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": "D",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BillAcntNo",
+          "sequence": 3,
+          "size": 9,
+          "default_value": " ",
+          "description": "청구계정번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "WtdwEptdDt",
+          "sequence": 7,
+          "size": 4,
+          "default_value": " ",
+          "description": "출금예정일"
+        }
+      ],
+      "total_length": 31
+    },
+    "logic": {
+      "service_name": "출금요청 정보 조회",
+      "class_name": "IVR_NW042"
+    },
+    "service_name": "출금요청 정보 조회"
+  },
+  "NW043": {
+    "protocol_id": "NW043",
+    "input": {
+      "protocol": "NW043",
+      "direction": "in",
+      "description": "미납고객 체크 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O29",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW043",
+      "direction": "out",
+      "description": "미납고객 체크 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0033",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O29",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "UpadYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "미납여부"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "미납고객 체크",
+      "class_name": "IVR_NW043"
+    },
+    "service_name": "미납고객 체크"
+  },
+  "NW044": {
+    "protocol_id": "NW044",
+    "input": {
+      "protocol": "NW044",
+      "direction": "in",
+      "description": "ARS 수납내역 조회 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 1,
+          "default_value": "P",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustBan",
+          "sequence": 2,
+          "size": 9,
+          "default_value": " ",
+          "description": "고객청구번호"
+        },
+        {
+          "name": "SchStartYm",
+          "sequence": 3,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회시작년월"
+        },
+        {
+          "name": "SchEndYm",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회종료년월"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 5,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 30
+    },
+    "output": {
+      "protocol": "NW044",
+      "direction": "out",
+      "description": "ARS 수납내역 조회 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": " ",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 1,
+          "default_value": " ",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "CustBan",
+          "sequence": 3,
+          "size": 9,
+          "default_value": " ",
+          "description": "고객청구번호"
+        },
+        {
+          "name": "SchStartYm",
+          "sequence": 4,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회종료년월"
+        },
+        {
+          "name": "SchEndYm",
+          "sequence": 5,
+          "size": 6,
+          "default_value": " ",
+          "description": "조회종료년월"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 7,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 8,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "OverFlowYn",
+          "sequence": 9,
+          "size": 1,
+          "default_value": " ",
+          "description": "Overflow여부"
+        },
+        {
+          "name": "Rows",
+          "sequence": 10,
+          "size": 120,
+          "default_value": " ",
+          "description": "데이터"
+        },
+        {
+          "name": "PymtDate",
+          "sequence": 10,
+          "size": 8,
+          "default_value": " ",
+          "description": "수납일"
+        },
+        {
+          "name": "PymtMthd",
+          "sequence": 11,
+          "size": 2,
+          "default_value": " ",
+          "description": "수납방법 (납부방법)"
+        }
+      ],
+      "total_length": 170
+    },
+    "logic": {
+      "service_name": "ARS 수납내역 조회",
+      "class_name": "IVR_NW044"
+    },
+    "service_name": "ARS 수납내역 조회"
+  },
+  "NW045": {
+    "protocol_id": "NW045",
+    "input": {
+      "protocol": "NW045",
+      "direction": "in",
+      "description": "장기일시정지가능여부 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O33",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW045",
+      "direction": "out",
+      "description": "장기일시정지가능여부 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0023",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O33",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        },
+        {
+          "name": "ErrCode",
+          "sequence": 6,
+          "size": 2,
+          "default_value": " ",
+          "description": "실패코드"
+        },
+        {
+          "name": "PasswdYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "패스워드여부 (Y, N)"
+        }
+      ],
+      "total_length": 23
+    },
+    "logic": {
+      "service_name": "미납고객 체크",
+      "class_name": "IVR_NW045"
+    },
+    "service_name": "미납고객 체크"
+  },
+  "NW046": {
+    "protocol_id": "NW046",
+    "input": {
+      "protocol": "NW046",
+      "direction": "in",
+      "description": "장기일시정지해제및재정지 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O34",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "BirthDate",
+          "sequence": 2,
+          "size": 6,
+          "default_value": " ",
+          "description": "생년월일"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "ReRegDate",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "재정지일"
+        },
+        {
+          "name": "ReRegYn",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "재정지여부"
+        },
+        {
+          "name": "PasswdNo",
+          "sequence": 6,
+          "size": 8,
+          "default_value": " ",
+          "description": "패스워드"
+        },
+        {
+          "name": "PasswdYn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "패스워드여부"
+        },
+        {
+          "name": "WorkGubun",
+          "sequence": 8,
+          "size": 2,
+          "default_value": " ",
+          "description": "업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 8,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 48
+    },
+    "output": {
+      "protocol": "NW046",
+      "direction": "out",
+      "description": "장기일시정지해제및재정지 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0022",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O34",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 5,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드"
+        }
+      ],
+      "total_length": 20
+    },
+    "logic": {
+      "service_name": "미납고객 체크",
+      "class_name": "IVR_NW046"
+    },
+    "service_name": "미납고객 체크"
+  },
+  "NW047": {
+    "protocol_id": "NW047",
+    "input": {
+      "protocol": "NW047",
+      "direction": "in",
+      "description": "미납고객 체크 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O35",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 4,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        }
+      ],
+      "total_length": 26
+    },
+    "output": {
+      "protocol": "NW047",
+      "direction": "out",
+      "description": "미납고객 일시정지해제",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0032",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O35",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "ResCode",
+          "sequence": 6,
+          "size": 2,
+          "default_value": " ",
+          "description": "응답코드  00:성공, xx:서비스장애"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "미납고객 체크",
+      "class_name": "IVR_NW047"
+    },
+    "service_name": "미납고객 체크"
+  },
+  "NW048": {
+    "protocol_id": "NW048",
+    "input": {
+      "protocol": "NW048",
+      "direction": "in",
+      "description": "요금제 할인가입 가능여부 입력전문",
+      "fields": [
+        {
+          "name": "TrmsCode",
+          "sequence": 1,
+          "size": 3,
+          "default_value": "O36",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 2,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 3,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        }
+      ],
+      "total_length": 22
+    },
+    "output": {
+      "protocol": "NW048",
+      "direction": "out",
+      "description": "요금제 할인가입 가능여부 출력전문",
+      "fields": [
+        {
+          "name": "MsgLen",
+          "sequence": 1,
+          "size": 4,
+          "default_value": "0032",
+          "description": "메시지 길이"
+        },
+        {
+          "name": "TrmsCode",
+          "sequence": 2,
+          "size": 3,
+          "default_value": "O36",
+          "description": "서비스구분코드"
+        },
+        {
+          "name": "TelNum",
+          "sequence": 3,
+          "size": 11,
+          "default_value": " ",
+          "description": "전화번호"
+        },
+        {
+          "name": "TrmsSeqNo",
+          "sequence": 4,
+          "size": 8,
+          "default_value": " ",
+          "description": "전송일련번호"
+        },
+        {
+          "name": "IvrSysNo",
+          "sequence": 5,
+          "size": 4,
+          "default_value": " ",
+          "description": "IVR시스템번호"
+        },
+        {
+          "name": "OkUserFlag",
+          "sequence": 6,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드  N:성공, S:시스템에러, E:비지니스에러"
+        },
+        {
+          "name": "Oaddingyn",
+          "sequence": 7,
+          "size": 1,
+          "default_value": " ",
+          "description": "응답코드  Y:가입가능, N:그외"
+        }
+      ],
+      "total_length": 32
+    },
+    "logic": {
+      "service_name": "요금제 할인가입 가능여부",
+      "class_name": "IVR_NW048"
+    },
+    "service_name": "요금제 할인가입 가능여부"
+  }
+}

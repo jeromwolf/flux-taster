@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW022 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW022Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이        2018.11.26 0172->0192 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <MnpCustYn>*</MnpCustYn> <!-- MNP 고객여부 -->
+      <BefoCrrCode>*</BefoCrrCode> <!-- 이전사업자코드 -->
+      <AftrCrrCode>*</AftrCrrCode> <!-- 이후사업자코드 -->
+      <StdbTimeExcsYn>*</StdbTimeExcsYn> <!-- 대기시간초과여부 -->
+      <AftrJoinElpsMin>*</AftrJoinElpsMin> <!-- MNP 신청후 경과시간 -->
+      <AftrJoinElpsSec>*</AftrJoinElpsSec> <!-- MNP 신청후 경과시간 -->
+      <CustName>*</CustName> <!-- 고객명 2018.11.26 40->60 -->
+      <ProdCode>*</ProdCode> <!-- 상품코드 -->
+      <ProdName>*</ProdName> <!-- 상품제명           2016-10-12, 30 -> 80 -->
+    </NW022Response>
+  </soap:Body>
+</soap:Envelope>

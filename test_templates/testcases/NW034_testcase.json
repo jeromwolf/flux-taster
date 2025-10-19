@@ -1,0 +1,77 @@
+{
+  "name": "NW034 - 상세한 무료건수 안내",
+  "description": "SOAP 테스트: 상세한 무료건수 안내",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW034"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW034Request>\n      <!-- 상세한 무료건수 안내 -->\n      <InterfaceId> </InterfaceId> <!-- 전문 ID -->\n      <OperType> </OperType> <!-- Operation Type -->\n      <ResCode> </ResCode> <!-- 응답코드 -->\n      <ErrType> </ErrType> <!-- 오류유형 -->\n      <Errcode> </Errcode> <!-- 오류코드 -->\n      <ErrMsg> </ErrMsg> <!-- 오류메세지 -->\n      <TrmsCode>K</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n    </nstep:NW034Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "InterfaceId": {
+      "description": "전문 ID",
+      "default": " ",
+      "size": 50
+    },
+    "OperType": {
+      "description": "Operation Type",
+      "default": " ",
+      "size": 2
+    },
+    "ResCode": {
+      "description": "응답코드",
+      "default": " ",
+      "size": 1
+    },
+    "ErrType": {
+      "description": "오류유형",
+      "default": " ",
+      "size": 10
+    },
+    "Errcode": {
+      "description": "오류코드",
+      "default": " ",
+      "size": 20
+    },
+    "ErrMsg": {
+      "description": "오류메세지",
+      "default": " ",
+      "size": 200
+    },
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "K",
+      "size": 1
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    }
+  },
+  "tags": "nstepw,soap,nw034"
+}

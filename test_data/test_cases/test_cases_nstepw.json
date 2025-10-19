@@ -1,0 +1,2079 @@
+[
+  {
+    "suite_id": 1,
+    "name": "NW029 - 쇼킹제휴팩 고객 여부 확인 입력전문",
+    "description": "[NSTEPW] 쇼킹제휴팩 고객 여부 확인 입력전문 / 쇼킹제휴팩 고객 여부 확인 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW029"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW029Request>\n      <TrmsCode>O21</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW029Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MvnoCustYn>",
+        "description": "Response should contain MvnoCustYn (MVNO 고객여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ShocSvcJoinYn>",
+        "description": "Response should contain ShocSvcJoinYn (쇼킹제휴팩 가입유무)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW029",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW037 - 패스워드 변경 입력전문",
+    "description": "[NSTEPW] 패스워드 변경 입력전문 / 패스워드 변경 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW037"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW037Request>\n      <TrmsCode>W</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <PwdUpdType>{$PwdUpdType}</PwdUpdType>  <!-- 패스워드변경구분 -->\n      <OldPwd>{$OldPwd}</OldPwd>  <!-- OLD -->\n      </web:NW037Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW037",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 3
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW046 - 장기일시정지해제및재정지 입력전문",
+    "description": "[NSTEPW] 장기일시정지해제및재정지 입력전문 / 장기일시정지해제및재정지 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW046"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW046Request>\n      <TrmsCode>O34</TrmsCode>  <!-- 서비스구분코드 -->\n      <BirthDate>{$BirthDate}</BirthDate>  <!-- 생년월일 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <ReRegDate>{$ReRegDate}</ReRegDate>  <!-- 재정지일 -->\n      <ReRegYn>{$ReRegYn}</ReRegYn>  <!-- 재정지여부 -->\n      <PasswdNo>{$PasswdNo}</PasswdNo>  <!-- 패스워드 -->\n      <PasswdYn>{$PasswdYn}</PasswdYn>  <!-- 패스워드여부 -->\n      <WorkGubun>{$WorkGubun}</WorkGubun>  <!-- 업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/ -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW046Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW046",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 9,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW025 - 아이폰 VIP 고객 여부 확인 입력전문",
+    "description": "[NSTEPW] 아이폰 VIP 고객 여부 확인 입력전문 / 아이폰 VIP 고객 여부 확인 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW025"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW025Request>\n      <TrmsCode>O11</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW025Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VipYn>",
+        "description": "Response should contain VipYn (VIP여부)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW025",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW013 - 아이폰 아이패드 고객체크 입력전문",
+    "description": "[NSTEPW] 아이폰 아이패드 고객체크 입력전문 / 아이폰 아이패드 고객체크 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW013"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW013Request>\n      <TrmsCode>IP4</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW013Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TermType>",
+        "description": "Response should contain TermType (단말구분)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW013",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW011 - 아이패드 선불 충전된 정보 조회 입력전문",
+    "description": "[NSTEPW] 아이패드 선불 충전된 정보 조회 입력전문 / 실시간 요금조회(Hot Bill) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW011"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW011Request>\n      <TrmsCode>IP2</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW011Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<DataEprtDate>",
+        "description": "Response should contain DataEprtDate (데이터 유효기간)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BalDataKb>",
+        "description": "Response should contain BalDataKb (잔여 데이터량(KB))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BalDataMb>",
+        "description": "Response should contain BalDataMb (잔여 데이터량(MB))"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW011",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW001 - 부가서비스 요금 내역 입력전문",
+    "description": "[NSTEPW] 부가서비스 요금 내역 입력전문 / 부가서비스 요금 내역 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW001"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW001Request>\n      <TrmsCode>4</TrmsCode>  <!-- 서비스구분코드 -->\n      <BillAcntNo>{$BillAcntNo}</BillAcntNo>  <!-- 청구계정번호 -->\n      <BillSeqNo>{$BillSeqNo}</BillSeqNo>  <!-- 청구일련번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW001Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW001",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW027 - 전략 VIP 조회 입력전문",
+    "description": "[NSTEPW] 전략 VIP 조회 입력전문 / 전략 VIP 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW027"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW027Request>\n      <TrmsCode>O18</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW027Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VvipYn>",
+        "description": "Response should contain VvipYn (VVIP여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW027",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW045 - 장기일시정지가능여부 입력전문",
+    "description": "[NSTEPW] 장기일시정지가능여부 입력전문 / 장기일시정지가능여부 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW045"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW045Request>\n      <TrmsCode>O33</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW045Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrCode>",
+        "description": "Response should contain ErrCode (실패코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PasswdYn>",
+        "description": "Response should contain PasswdYn (패스워드여부 (Y, N))"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW045",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW008 - 무료통화사용안내(구) 입력전문",
+    "description": "[NSTEPW] 무료통화사용안내(구) 입력전문 / 무료통화사용안내(구) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW008"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW008Request>\n      <TrmsCode>H</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW008Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VoiceTotFree>",
+        "description": "Response should contain VoiceTotFree (음성통화)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VoiceUseFree>",
+        "description": "Response should contain VoiceUseFree (음성통화)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW008",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 39
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW018 - 음성무료상세내역조회 입력전문",
+    "description": "[NSTEPW] 음성무료상세내역조회 입력전문 / 음성무료상세내역조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW018"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW018Request>\n      <TrmsCode>L</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <ProdCode>{$ProdCode}</ProdCode>  <!-- 상품코드 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW018Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<DayFlag>",
+        "description": "Response should contain DayFlag (일자구분)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<WkdyTotFreeCall>",
+        "description": "Response should contain WkdyTotFreeCall (평일총무료통화)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<WkdyUseFreeCall>",
+        "description": "Response should contain WkdyUseFreeCall (평일사용한무료통화)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW018",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 14
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW026 - 통요금제 사용량 조회 입력전문",
+    "description": "[NSTEPW] 통요금제 사용량 조회 입력전문 / 통요금제 사용량 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW026"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW026Request>\n      <TrmsCode>O13</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW026Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TongCallUseYn>",
+        "description": "Response should contain TongCallUseYn (총무료 소진여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TotFreeVol>",
+        "description": "Response should contain TotFreeVol (총무료량)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<FreeUsedTot>",
+        "description": "Response should contain FreeUsedTot (퉁가족전체사용무료량)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW026",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW036 - 6개월청구요금조회(소리로만 사용-6개월청구) 입력전문",
+    "description": "[NSTEPW] 6개월청구요금조회(소리로만 사용-6개월청구) 입력전문 / 6개월청구요금조회(소리로만 사용-6개월청구) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW036"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW036Request>\n      <TrmsCode>U</TrmsCode>  <!-- 서비스구분코드 -->\n      <BanNo>{$BanNo}</BanNo>  <!-- KTF 납부자 번호 2017-02-17 by raymond 9->11 -->\n      <CorpCode>{$CorpCode}</CorpCode>  <!-- 회사코드 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW036Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수(청구월 개수))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rows>",
+        "description": "Response should contain Rows (청구년월)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW036",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 12
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW044 - ARS 수납내역 조회 입력전문",
+    "description": "[NSTEPW] ARS 수납내역 조회 입력전문 / ARS 수납내역 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW044"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW044Request>\n      <TrmsCode>P</TrmsCode>  <!-- 서비스구분코드 -->\n      <CustBan>{$CustBan}</CustBan>  <!-- 고객청구번호 -->\n      <SchStartYm>{$SchStartYm}</SchStartYm>  <!-- 조회시작년월 -->\n      <SchEndYm>{$SchEndYm}</SchEndYm>  <!-- 조회종료년월 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW044Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OverFlowYn>",
+        "description": "Response should contain OverFlowYn (Overflow여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rows>",
+        "description": "Response should contain Rows (데이터)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtDate>",
+        "description": "Response should contain PymtDate (수납일)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW044",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 5,
+      "output_fields": 12
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW019 - 요금상품,부가서비스조회 입력전문",
+    "description": "[NSTEPW] 요금상품,부가서비스조회 입력전문 / 요금상품,부가서비스조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW019"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW019Request>\n      <TrmsCode>M</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW019Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rows>",
+        "description": "Response should contain Rows (상품코드1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rows>",
+        "description": "Response should contain Rows (상품코드1  반복 array field size=39, Row count=40)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProdCode1>",
+        "description": "Response should contain ProdCode1 (상품코드1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProdName1>",
+        "description": "Response should contain ProdName1 (상품명1)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW019",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 90
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW009 - 실시간 요금조회(Hot Bill) 입력전문",
+    "description": "[NSTEPW] 실시간 요금조회(Hot Bill) 입력전문 / 실시간 요금조회(Hot Bill) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW009"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW009Request>\n      <TrmsCode>H</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW009Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<LrgItemCnt>",
+        "description": "Response should contain LrgItemCnt (대분류항목수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rows1>",
+        "description": "Response should contain Rows1 (항목(Array 1))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TermChrgItemCnt1>",
+        "description": "Response should contain TermChrgItemCnt1 (단말기대금항목수1)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW009",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 16
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW039 - 쇼킹스폰서 가입고객 정보 조회 입력전문",
+    "description": "[NSTEPW] 쇼킹스폰서 가입고객 정보 조회 입력전문 / 쇼킹스폰서 가입고객 정보 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW039"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW039Request>\n      <TrmsCode>Z</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW039Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW039",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW048 - 요금제 할인가입 가능여부 입력전문",
+    "description": "[NSTEPW] 요금제 할인가입 가능여부 입력전문 / 요금제 할인가입 가능여부 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW048"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW048Request>\n      <TrmsCode>O36</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW048Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OkUserFlag>",
+        "description": "Response should contain OkUserFlag (응답코드  N:성공, S:시스템에러, E:비지니스에러)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Oaddingyn>",
+        "description": "Response should contain Oaddingyn (응답코드  Y:가입가능, N:그외)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW048",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW035 - 부가서비스 신청 해지 입력전문",
+    "description": "[NSTEPW] 부가서비스 신청 해지 입력전문 / 부가서비스 신청 해지 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW035"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW035Request>\n      <TrmsCode>U</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <OptlSvcCode>{$OptlSvcCode}</OptlSvcCode>  <!-- 부가서비스코드 -->\n      <SvcTypeCode>{$SvcTypeCode}</SvcTypeCode>  <!-- 서비스구분코드 -->\n      <OperId>{$OperId}</OperId>  <!-- Operator Id -->\n      <AgntCode>{$AgntCode}</AgntCode>  <!-- 대리점코드 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW035Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW035",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 8,
+      "output_fields": 11
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW003 - 해지고객청구정보조회 입력전문",
+    "description": "[NSTEPW] 해지고객청구정보조회 입력전문 / 당월청구 항목별 요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW003"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW003Request>\n      <TrmsCode>A</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <CustRnoType>{$CustRnoType}</CustRnoType>  <!-- 고객번호구분 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW003Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BanNo>",
+        "description": "Response should contain BanNo (KTF 납부자 번호(Ban 번호))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CorpCode>",
+        "description": "Response should contain CorpCode (회사코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW003",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 5,
+      "output_fields": 18
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW010 - 아이패드 선불 충전 인증 입력전문",
+    "description": "[NSTEPW] 아이패드 선불 충전 인증 입력전문 / 아이패드 선불 충전 인증  출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW010"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW010Request>\n      <TrmsCode>IP1</TrmsCode>  <!-- 서비스구분코드 -->\n      <CustRnoType>{$CustRnoType}</CustRnoType>  <!-- 고객번호구분 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW010Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW010",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW034 - 고객 정보 조회 입력전문",
+    "description": "[NSTEPW] 고객 정보 조회 입력전문 / 고객 정보 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW034"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW034Request>\n      <InterfaceId>{$InterfaceId}</InterfaceId>  <!-- 전문 ID -->\n      <OperType>{$OperType}</OperType>  <!-- Operation Type -->\n      <ResCode>{$ResCode}</ResCode>  <!-- 응답코드 -->\n      <ErrType>{$ErrType}</ErrType>  <!-- 오류유형 -->\n      <Errcode>{$Errcode}</Errcode>  <!-- 오류코드 -->\n      <ErrMsg>{$ErrMsg}</ErrMsg>  <!-- 오류메세지 -->\n      <TrmsCode>K</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      </web:NW034Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrType>",
+        "description": "Response should contain ErrType (오류유형)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Errcode>",
+        "description": "Response should contain Errcode (오류코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrMsg>",
+        "description": "Response should contain ErrMsg (오류메세지)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW034",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 8,
+      "output_fields": 17
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW024 - MNP 신청 동의 입력전문",
+    "description": "[NSTEPW] MNP 신청 동의 입력전문 / MNP 신청 동의 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW024"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW024Request>\n      <TrmsCode>O10</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      </web:NW024Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW024",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW015 - 로밍 청구요금 조회 입력전문",
+    "description": "[NSTEPW] 로밍 청구요금 조회 입력전문 / 로밍 청구요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW015"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW015Request>\n      <TrmsCode>IR5</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <BillAcntNo>{$BillAcntNo}</BillAcntNo>  <!-- 청구계정번호 -->\n      <BillSeqNo>{$BillSeqNo}</BillSeqNo>  <!-- 청구일련번호 -->\n      <UseYm>{$UseYm}</UseYm>  <!-- 사용년월 -->\n      <UseStartDate>{$UseStartDate}</UseStartDate>  <!-- 사용시작일자 -->\n      <UseEndDate>{$UseEndDate}</UseEndDate>  <!-- 사용종료일자 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW015Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InqDttm>",
+        "description": "Response should contain InqDttm (조회일시)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW015",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 8,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW007 - 무료통화사용안내 - LTE 요금제 입력전문",
+    "description": "[NSTEPW] 무료통화사용안내 - LTE 요금제 입력전문 / 월별 요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW007"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW007Request>\n      <TrmsCode>G</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW007Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VoiceTotFree>",
+        "description": "Response should contain VoiceTotFree (음성/영상(총무료))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VoiceUseFree>",
+        "description": "Response should contain VoiceUseFree (음성/영상(사용한 무료))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VoiceUseRtng>",
+        "description": "Response should contain VoiceUseRtng (음성/망내외(과금))"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW007",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 26
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW031 - 부가서비스 실시간 요금내역 입력전문",
+    "description": "[NSTEPW] 부가서비스 실시간 요금내역 입력전문 / 부가서비스 실시간 요금내역 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW031"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW031Request>\n      <TrmsCode>O28</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW031Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW031",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW002 - 당월청구 항목별 요금 조회 입력전문",
+    "description": "[NSTEPW] 당월청구 항목별 요금 조회 입력전문 / 당월청구 항목별 요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW002"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW002Request>\n      <TrmsCode>5</TrmsCode>  <!-- 서비스구분코드 -->\n      <BillAcntNo>{$BillAcntNo}</BillAcntNo>  <!-- 청구계정번호 2017-2-28 modify by raymond -->\n      <CorpCode>{$CorpCode}</CorpCode>  <!-- 회사코드 -->\n      <BillSeqNo>{$BillSeqNo}</BillSeqNo>  <!-- 청구일련번호 -->\n      <CustType>{$CustType}</CustType>  <!-- 고객구분 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW002Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TelNum>",
+        "description": "Response should contain TelNum (전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillAcntNo>",
+        "description": "Response should contain BillAcntNo (청구계정번호 2017-2-28 modify by raymond)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustName>",
+        "description": "Response should contain CustName (고객명)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW002",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 7,
+      "output_fields": 21
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW023 - MNP 신청 고객혜택 조회 입력전문",
+    "description": "[NSTEPW] MNP 신청 고객혜택 조회 입력전문 / MNP 신청 고객혜택 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW023"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW023Request>\n      <TrmsCode>O09</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW023Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InNetDcYn>",
+        "description": "Response should contain InNetDcYn (망내할인여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InNetDcProdCode>",
+        "description": "Response should contain InNetDcProdCode (망내할인상품코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InNetDcRato>",
+        "description": "Response should contain InNetDcRato (망내 할인율 or 할인액)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InNetDcRatoUnit>",
+        "description": "Response should contain InNetDcRatoUnit (망내할인율 단위)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW023",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 31
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW040 - 분실등록 입출력전문",
+    "description": "[NSTEPW] 분실등록 입출력전문 / ",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW040"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW040Request>\n      <MsgLen>0085</MsgLen>  <!-- 메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084 -->\n      <LossCode>{$LossCode}</LossCode>  <!-- 분실구분 -->\n      <LossReqType>{$LossReqType}</LossReqType>  <!-- 분실요청구분 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <CorpRegNum>{$CorpRegNum}</CorpRegNum>  <!-- 사업자번호 -->\n      <CustType>{$CustType}</CustType>  <!-- 고객구분 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR 시스템 번호 -->\n      <Password>{$Password}</Password>  <!-- 비밀번호 -->\n      <LossType>{$LossType}</LossType>  <!-- 분실유형 -->\n      <ThirdGenType>{$ThirdGenType}</ThirdGenType>  <!-- 3G구분 -->\n      <CnttTelNum>{$CnttTelNum}</CnttTelNum>  <!-- 연락전화번호 -->\n      <CallStopPrd>{$CallStopPrd}</CallStopPrd>  <!-- 발신 정지 기간 -->\n      <TermIsrcJoinYn>{$TermIsrcJoinYn}</TermIsrcJoinYn>  <!-- 단말기보험 가입유무 -->\n      <RsrtPwd>{$RsrtPwd}</RsrtPwd>  <!-- 복구비밀번호 -->\n      </web:NW040Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW040",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 16,
+      "output_fields": 17
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW005 - 최근 6개월 청구 정보 조회 입력전문",
+    "description": "[NSTEPW] 최근 6개월 청구 정보 조회 입력전문 / 고객수납금액조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW005"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW005Request>\n      <TrmsCode>E</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW005Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BanNo>",
+        "description": "Response should contain BanNo (KTF 납부자 번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CorpCode>",
+        "description": "Response should contain CorpCode (회사코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW005",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 21
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW017 - 음성무료상세내역조회 입력전문",
+    "description": "[NSTEPW] 음성무료상세내역조회 입력전문 / 음성무료상세내역조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW017"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW017Request>\n      <TrmsCode>J</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <ProdType>{$ProdType}</ProdType>  <!-- 상품유형 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW017Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UnpadProdCnt>",
+        "description": "Response should contain UnpadProdCnt (무료상품건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProdCode1>",
+        "description": "Response should contain ProdCode1 (상품코드1)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProdCode2>",
+        "description": "Response should contain ProdCode2 (상품코드2)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW017",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 76
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW042 - 출금요청정보조회 입력전문",
+    "description": "[NSTEPW] 출금요청정보조회 입력전문 / 신용카드수납처리 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW042"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW042Request>\n      <TrmsCode>D</TrmsCode>  <!-- 서비스구분코드 -->\n      <BillAcntNo>{$BillAcntNo}</BillAcntNo>  <!-- 청구계정번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW042Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<WtdwEptdDt>",
+        "description": "Response should contain WtdwEptdDt (출금예정일)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW042",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW021 - 단말기 보험, 쇼킹세이프 가입 여부 조회 입력전문",
+    "description": "[NSTEPW] 단말기 보험, 쇼킹세이프 가입 여부 조회 입력전문 / 단말기 보험, 쇼킹세이프 가입 여부 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW021"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW021Request>\n      <TrmsCode>O03</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW021Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TermIsrcJoinYn>",
+        "description": "Response should contain TermIsrcJoinYn (단말기보험가입여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ShocSafeJoinYn>",
+        "description": "Response should contain ShocSafeJoinYn (쇼킹세이프가입여부)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW021",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW033 - 상세한무료건수안내 입력전문",
+    "description": "[NSTEPW] 상세한무료건수안내 입력전문 / 상세한무료건수안내 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW033"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW033Request>\n      <TrmsCode>S</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW033Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<FreeMsgTot>",
+        "description": "Response should contain FreeMsgTot (총무료메세지건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UseFreeMgsCnt>",
+        "description": "Response should contain UseFreeMgsCnt (사용한무료메세지건수)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW033",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 12
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW047 - 미납고객 체크 입력전문",
+    "description": "[NSTEPW] 미납고객 체크 입력전문 / 미납고객 일시정지해제",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW047"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW047Request>\n      <TrmsCode>O35</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      </web:NW047Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드  00:성공, xx:서비스장애)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW047",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW030 - 올레폰케어서비스 셀프해지 입력전문",
+    "description": "[NSTEPW] 올레폰케어서비스 셀프해지 입력전문 / 올레폰케어서비스 셀프해지 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW030"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW030Request>\n      <TrmsCode>O23</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW030Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW030",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW020 - 전용 계좌 생성 입력전문",
+    "description": "[NSTEPW] 전용 계좌 생성 입력전문 / 전용 계좌 생성 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW020"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW020Request>\n      <TrmsCode>O02</TrmsCode>  <!-- 서비스구분코드 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <BankCode>{$BankCode}</BankCode>  <!-- 은행코드 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW020Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AcntNum>",
+        "description": "Response should contain AcntNum (계좌번호)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW020",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW016 - 실시간 로밍 사용요금 조회 입력전문",
+    "description": "[NSTEPW] 실시간 로밍 사용요금 조회 입력전문 / 실시간 로밍 사용요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW016"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW016Request>\n      <TrmsCode>IR6</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <BillAcntNo>{$BillAcntNo}</BillAcntNo>  <!-- 청구계정번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW016Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<InqDttm>",
+        "description": "Response should contain InqDttm (조회일시)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW016",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW006 - 월별 요금 조회 입력전문",
+    "description": "[NSTEPW] 월별 요금 조회 입력전문 / 월별 요금 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW006"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW006Request>\n      <TrmsCode>F</TrmsCode>  <!-- 서비스구분코드 -->\n      <BanNo>{$BanNo}</BanNo>  <!-- KTF 납부자 번호 -->\n      <CorpCode>{$CorpCode}</CorpCode>  <!-- 회사코드 -->\n      <BillSeqNo>{$BillSeqNo}</BillSeqNo>  <!-- 조회년월 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW006Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RowCnt>",
+        "description": "Response should contain RowCnt (총건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillYm>",
+        "description": "Response should contain BillYm (청구년월)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<EistMonChrg>",
+        "description": "Response should contain EistMonChrg (당월요금)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW006",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 5,
+      "output_fields": 12
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW028 - 핸드폰 AS센터 안내 입력전문",
+    "description": "[NSTEPW] 핸드폰 AS센터 안내 입력전문 / 핸드폰 AS센터 안내 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW028"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW028Request>\n      <TrmsCode>O19</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW028Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MfactCode>",
+        "description": "Response should contain MfactCode (제조사코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MfactName>",
+        "description": "Response should contain MfactName (제조사명)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MfactAsCntt>",
+        "description": "Response should contain MfactAsCntt (제조사 AS센터 연락처)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW028",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW038 - 개통대리점 정보 조회 입력전문",
+    "description": "[NSTEPW] 개통대리점 정보 조회 입력전문 / 개통대리점 정보 조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW038"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW038Request>\n      <TrmsCode>X</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      </web:NW038Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AgntCode>",
+        "description": "Response should contain AgntCode (대리점코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OpenYn>",
+        "description": "Response should contain OpenYn (개통여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OpenType>",
+        "description": "Response should contain OpenType (개통유형)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW038",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 4,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW043 - 미납고객 체크 입력전문",
+    "description": "[NSTEPW] 미납고객 체크 입력전문 / 미납고객 체크 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW043"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW043Request>\n      <TrmsCode>O29</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW043Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UpadYn>",
+        "description": "Response should contain UpadYn (미납여부)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW043",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW041 - 신용카드수납처리 입력전문",
+    "description": "[NSTEPW] 신용카드수납처리 입력전문 / 신용카드수납처리 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW041"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW041Request>\n      <TrmsCode>C</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <JoinCnclType>{$JoinCnclType}</JoinCnclType>  <!-- 가입/해지 구분 -->\n      <BanNo>{$BanNo}</BanNo>  <!-- KTF 납부자 번호(Ban 번호) // 2017-2-23 modify by raymond -->\n      <CardType>{$CardType}</CardType>  <!-- 신용카드구분 -->\n      <CardNum>{$CardNum}</CardNum>  <!-- 신용카드번호 -->\n      <CardNumRno>{$CardNumRno}</CardNumRno>  <!-- 신용카드주민번호 -->\n      <CardEprtDate>{$CardEprtDate}</CardEprtDate>  <!-- 신용카드유효기간 -->\n      <CardIstmCnt>{$CardIstmCnt}</CardIstmCnt>  <!-- 할부개월수 -->\n      <PymtAmt>{$PymtAmt}</PymtAmt>  <!-- 납입대상액 -->\n      <DspiAmt>{$DspiAmt}</DspiAmt>  <!-- 입금액 -->\n      <Password>{$Password}</Password>  <!-- 비밀번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      <IvrSysNo>{$IvrSysNo}</IvrSysNo>  <!-- IVR시스템번호 -->\n      </web:NW041Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ApprNum>",
+        "description": "Response should contain ApprNum (승인번호)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW041",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 14,
+      "output_fields": 14
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW022 - MNP 신청 고객정보 확인 입력전문",
+    "description": "[NSTEPW] MNP 신청 고객정보 확인 입력전문 / MNP 신청 고객정보 확인 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW022"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW022Request>\n      <TrmsCode>O08</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW022Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MnpCustYn>",
+        "description": "Response should contain MnpCustYn (MNP 고객여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BefoCrrCode>",
+        "description": "Response should contain BefoCrrCode (이전사업자코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AftrCrrCode>",
+        "description": "Response should contain AftrCrrCode (이후사업자코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<StdbTimeExcsYn>",
+        "description": "Response should contain StdbTimeExcsYn (대기시간초과여부)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW022",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 14
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW014 - 자동로밍 가능 여부 확인 입력전문",
+    "description": "[NSTEPW] 자동로밍 가능 여부 확인 입력전문 / 자동로밍 가능 여부 확인 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW014"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW014Request>\n      <TrmsCode>IR4</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW014Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RoamingYn>",
+        "description": "Response should contain RoamingYn (로밍가능 여부)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW014",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 3,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW032 - 보너스 마일리지 입력전문",
+    "description": "[NSTEPW] 보너스 마일리지 입력전문 / 보너스 마일리지 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW032"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW032Request>\n      <TrmsCode>R</TrmsCode>  <!-- 서비스구분코드 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <TrmsDate>{$TrmsDate}</TrmsDate>  <!-- 전송일자 -->\n      <TrmsTime>{$TrmsTime}</TrmsTime>  <!-- 전송시간 -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW032Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<MlgSign>",
+        "description": "Response should contain MlgSign (2G 마일리지 부호)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW032",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 6,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 1,
+    "name": "NW004 - 고객수납금액조회 입력전문",
+    "description": "[NSTEPW] 고객수납금액조회 입력전문 / 고객수납금액조회 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/NstepwService/NstepwWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "NW004"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"nstepw\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:NW004Request>\n      <TrmsCode>B</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <JoinCnclType>{$JoinCnclType}</JoinCnclType>  <!-- 가입/해지 구분 -->\n      <BanNo>{$BanNo}</BanNo>  <!-- KTF 납부자 번호  2017-2-28 modify by raymond -->\n      <TrmsSeqNo>{$TrmsSeqNo}</TrmsSeqNo>  <!-- 전송일련번호 -->\n      </web:NW004Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PymtAmt>",
+        "description": "Response should contain PymtAmt (납입대상금액)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UpadChrg>",
+        "description": "Response should contain UpadChrg (미납요금)"
+      }
+    ],
+    "metadata": {
+      "system": "nstepw",
+      "protocol": "NW004",
+      "package": "com.ipcc.nstepw.io",
+      "input_fields": 5,
+      "output_fields": 9
+    }
+  }
+]

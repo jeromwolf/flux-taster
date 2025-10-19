@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW005 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW005Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RowCnt>*</RowCnt> <!-- 총건수 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호 -->
+      <CorpCode>*</CorpCode> <!-- 회사코드 -->
+      <Rows>*</Rows> <!-- 최근월 CTN수량 -->
+      <CtnCnt>*</CtnCnt> <!-- 최근월 CTN수량 -->
+      <BillSeqNo>*</BillSeqNo> <!-- 청구번호 -->
+      <CustRno>*</CustRno> <!-- 고객번호 -->
+      <BillYm>*</BillYm> <!-- 청구년월 -->
+      <TaxId>*</TaxId> <!-- TAX ID -->
+      <UseStartDate>*</UseStartDate> <!-- 사용시작일자(최근월) -->
+      <CorpNum>*</CorpNum> <!-- 법인번호 -->
+      <UseEndDate>*</UseEndDate> <!-- 사용종료일자 -->
+      <CustGrd>*</CustGrd> <!-- 고객등급 -->
+      <AsgnCslr>*</AsgnCslr> <!-- 지정상담원 -->
+      <CustStat>*</CustStat> <!-- 고객상태 -->
+    </NW005Response>
+  </soap:Body>
+</soap:Envelope>

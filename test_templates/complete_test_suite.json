@@ -1,0 +1,2812 @@
+{
+  "suite_name": "NSTEPW SOAP Protocol Test Suite",
+  "description": "Complete SOAP protocol tests for NW001-NW048",
+  "created_at": "2025-10-15T21:45:47.401675",
+  "total_protocols": 47,
+  "testcases": [
+    {
+      "name": "NW001 - 부가서비스 요금 내역",
+      "description": "SOAP 테스트: 부가서비스 요금 내역",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW001"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW001Request>\n      <!-- 부가서비스 요금 내역 -->\n      <TrmsCode>4</TrmsCode> <!-- 서비스구분코드 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->\n      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW001Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "4",
+          "size": 1
+        },
+        "BillAcntNo": {
+          "description": "청구계정번호",
+          "default": " ",
+          "size": 11
+        },
+        "BillSeqNo": {
+          "description": "청구일련번호",
+          "default": " ",
+          "size": 6
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw001"
+    },
+    {
+      "name": "NW002 - 당월청구 항목별 요금 조회",
+      "description": "SOAP 테스트: 당월청구 항목별 요금 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW002"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW002Request>\n      <!-- 당월청구 항목별 요금 조회 -->\n      <TrmsCode>5</TrmsCode> <!-- 서비스구분코드 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 2017-2-28 modify by raymond -->\n      <CorpCode> </CorpCode> <!-- 회사코드 -->\n      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->\n      <CustType> </CustType> <!-- 고객구분 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW002Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "5",
+          "size": 1
+        },
+        "BillAcntNo": {
+          "description": "청구계정번호 2017-2-28 modify by raymond",
+          "default": " ",
+          "size": 11
+        },
+        "CorpCode": {
+          "description": "회사코드",
+          "default": " ",
+          "size": 1
+        },
+        "BillSeqNo": {
+          "description": "청구일련번호",
+          "default": " ",
+          "size": 6
+        },
+        "CustType": {
+          "description": "고객구분",
+          "default": " ",
+          "size": 1
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw002"
+    },
+    {
+      "name": "NW003 - 해지고객 청구정보 조회",
+      "description": "SOAP 테스트: 해지고객 청구정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW003"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW003Request>\n      <!-- 해지고객 청구정보 조회 -->\n      <TrmsCode>A</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <CustRnoType> </CustRnoType> <!-- 고객번호구분 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW003Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "A",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "CustRnoType": {
+          "description": "고객번호구분",
+          "default": " ",
+          "size": 1
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw003"
+    },
+    {
+      "name": "NW004 - 고객 수납금액 조회",
+      "description": "SOAP 테스트: 고객 수납금액 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW004"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW004Request>\n      <!-- 고객 수납금액 조회 -->\n      <TrmsCode>B</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <JoinCnclType> </JoinCnclType> <!-- 가입/해지 구분 -->\n      <BanNo> </BanNo> <!-- KTF 납부자 번호  2017-2-28 modify by raymond -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW004Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "B",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "JoinCnclType": {
+          "description": "가입/해지 구분",
+          "default": " ",
+          "size": 1
+        },
+        "BanNo": {
+          "description": "KTF 납부자 번호  2017-2-28 modify by raymond",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw004"
+    },
+    {
+      "name": "NW005 - 최근 6개월 청구 정보 조회",
+      "description": "SOAP 테스트: 최근 6개월 청구 정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW005"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW005Request>\n      <!-- 최근 6개월 청구 정보 조회 -->\n      <TrmsCode>E</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW005Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "E",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw005"
+    },
+    {
+      "name": "NW006 - 월별 요금 조회",
+      "description": "SOAP 테스트: 월별 요금 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW006"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW006Request>\n      <!-- 월별 요금 조회 -->\n      <TrmsCode>F</TrmsCode> <!-- 서비스구분코드 -->\n      <BanNo> </BanNo> <!-- KTF 납부자 번호 -->\n      <CorpCode> </CorpCode> <!-- 회사코드 -->\n      <BillSeqNo> </BillSeqNo> <!-- 조회년월 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW006Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "F",
+          "size": 1
+        },
+        "BanNo": {
+          "description": "KTF 납부자 번호",
+          "default": " ",
+          "size": 11
+        },
+        "CorpCode": {
+          "description": "회사코드",
+          "default": " ",
+          "size": 1
+        },
+        "BillSeqNo": {
+          "description": "조회년월",
+          "default": " ",
+          "size": 6
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw006"
+    },
+    {
+      "name": "NW007 - 무료통화 사용 안내 - LTE 요금제",
+      "description": "SOAP 테스트: 무료통화 사용 안내 - LTE 요금제",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW007"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW007Request>\n      <!-- 무료통화 사용 안내 - LTE 요금제 -->\n      <TrmsCode>G</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW007Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "G",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw007"
+    },
+    {
+      "name": "NW008 - 무료통화 사용 안내(구)",
+      "description": "SOAP 테스트: 무료통화 사용 안내(구)",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW008"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW008Request>\n      <!-- 무료통화 사용 안내(구) -->\n      <TrmsCode>H</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW008Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "H",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw008"
+    },
+    {
+      "name": "NW009 - 실시간 요금조회(Hot Bill)",
+      "description": "SOAP 테스트: 실시간 요금조회(Hot Bill)",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW009"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW009Request>\n      <!-- 실시간 요금조회(Hot Bill) -->\n      <TrmsCode>H</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW009Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "H",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw009"
+    },
+    {
+      "name": "NW010 - 아이패드 선불 충전 인증",
+      "description": "SOAP 테스트: 아이패드 선불 충전 인증",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW010"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW010Request>\n      <!-- 아이패드 선불 충전 인증 -->\n      <TrmsCode>IP1</TrmsCode> <!-- 서비스구분코드 -->\n      <CustRnoType> </CustRnoType> <!-- 고객번호구분 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW010Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IP1",
+          "size": 3
+        },
+        "CustRnoType": {
+          "description": "고객번호구분",
+          "default": " ",
+          "size": 1
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw010"
+    },
+    {
+      "name": "NW011 - 아이패드 선불 충전된 정보 조회",
+      "description": "SOAP 테스트: 아이패드 선불 충전된 정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW011"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW011Request>\n      <!-- 아이패드 선불 충전된 정보 조회 -->\n      <TrmsCode>IP2</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW011Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IP2",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw011"
+    },
+    {
+      "name": "NW013 - 아이폰 아이패드 고객체크",
+      "description": "SOAP 테스트: 아이폰 아이패드 고객체크",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW013"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW013Request>\n      <!-- 아이폰 아이패드 고객체크 -->\n      <TrmsCode>IP4</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW013Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IP4",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw013"
+    },
+    {
+      "name": "NW014 - 자동로밍 가능 여부 확인",
+      "description": "SOAP 테스트: 자동로밍 가능 여부 확인",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW014"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW014Request>\n      <!-- 자동로밍 가능 여부 확인 -->\n      <TrmsCode>IR4</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW014Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IR4",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw014"
+    },
+    {
+      "name": "NW015 - 로밍 청구요금 조회",
+      "description": "SOAP 테스트: 로밍 청구요금 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW015"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW015Request>\n      <!-- 로밍 청구요금 조회 -->\n      <TrmsCode>IR5</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->\n      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->\n      <UseYm> </UseYm> <!-- 사용년월 -->\n      <UseStartDate> </UseStartDate> <!-- 사용시작일자 -->\n      <UseEndDate> </UseEndDate> <!-- 사용종료일자 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW015Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IR5",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "BillAcntNo": {
+          "description": "청구계정번호",
+          "default": " ",
+          "size": 11
+        },
+        "BillSeqNo": {
+          "description": "청구일련번호",
+          "default": " ",
+          "size": 6
+        },
+        "UseYm": {
+          "description": "사용년월",
+          "default": " ",
+          "size": 6
+        },
+        "UseStartDate": {
+          "description": "사용시작일자",
+          "default": " ",
+          "size": 8
+        },
+        "UseEndDate": {
+          "description": "사용종료일자",
+          "default": " ",
+          "size": 8
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw015"
+    },
+    {
+      "name": "NW016 - 자동로밍 가능 여부 확인",
+      "description": "SOAP 테스트: 자동로밍 가능 여부 확인",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW016"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW016Request>\n      <!-- 자동로밍 가능 여부 확인 -->\n      <TrmsCode>IR6</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW016Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "IR6",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "BillAcntNo": {
+          "description": "청구계정번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw016"
+    },
+    {
+      "name": "NW017 - 음성 무료상세내역 조회",
+      "description": "SOAP 테스트: 음성 무료상세내역 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW017"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW017Request>\n      <!-- 음성 무료상세내역 조회 -->\n      <TrmsCode>J</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <ProdType> </ProdType> <!-- 상품유형 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW017Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "J",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "ProdType": {
+          "description": "상품유형",
+          "default": " ",
+          "size": 1
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw017"
+    },
+    {
+      "name": "NW018 - 이월내역 조회(음성평일/주말상세내역)",
+      "description": "SOAP 테스트: 이월내역 조회(음성평일/주말상세내역)",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW018"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW018Request>\n      <!-- 이월내역 조회(음성평일/주말상세내역) -->\n      <TrmsCode>L</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <ProdCode> </ProdCode> <!-- 상품코드 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW018Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "L",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "ProdCode": {
+          "description": "상품코드",
+          "default": " ",
+          "size": 9
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw018"
+    },
+    {
+      "name": "NW019 - 아이패드 선불 충전 인증",
+      "description": "SOAP 테스트: 아이패드 선불 충전 인증",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW019"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW019Request>\n      <!-- 아이패드 선불 충전 인증 -->\n      <TrmsCode>M</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW019Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "M",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw019"
+    },
+    {
+      "name": "NW020 - 전용 계좌 생성",
+      "description": "SOAP 테스트: 전용 계좌 생성",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW020"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW020Request>\n      <!-- 전용 계좌 생성 -->\n      <TrmsCode>O02</TrmsCode> <!-- 서비스구분코드 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <BankCode> </BankCode> <!-- 은행코드 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW020Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O02",
+          "size": 3
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 11
+        },
+        "BankCode": {
+          "description": "은행코드",
+          "default": " ",
+          "size": 10
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw020"
+    },
+    {
+      "name": "NW021 - 단말기 보험, 쇼킹세이프 가입 여부 조회",
+      "description": "SOAP 테스트: 단말기 보험, 쇼킹세이프 가입 여부 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW021"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW021Request>\n      <!-- 단말기 보험, 쇼킹세이프 가입 여부 조회 -->\n      <TrmsCode>O03</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW021Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O03",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw021"
+    },
+    {
+      "name": "NW022 - MNP 신청 고객정보 확인",
+      "description": "SOAP 테스트: MNP 신청 고객정보 확인",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW022"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW022Request>\n      <!-- MNP 신청 고객정보 확인 -->\n      <TrmsCode>O08</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW022Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O08",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw022"
+    },
+    {
+      "name": "NW023 - MNP 신청 고객혜택 조회",
+      "description": "SOAP 테스트: MNP 신청 고객혜택 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW023"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW023Request>\n      <!-- MNP 신청 고객혜택 조회 -->\n      <TrmsCode>O09</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW023Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O09",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw023"
+    },
+    {
+      "name": "NW024 - MNP 신청 고객혜택 조회",
+      "description": "SOAP 테스트: MNP 신청 고객혜택 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW024"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW024Request>\n      <!-- MNP 신청 고객혜택 조회 -->\n      <TrmsCode>O10</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR시스템번호 -->\n    </nstep:NW024Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O10",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        },
+        "IvrSysNo": {
+          "description": "IVR시스템번호",
+          "default": " ",
+          "size": 4
+        }
+      },
+      "tags": "nstepw,soap,nw024"
+    },
+    {
+      "name": "NW025 - 아이폰 VIP 고객 여부 확인",
+      "description": "SOAP 테스트: 아이폰 VIP 고객 여부 확인",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW025"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW025Request>\n      <!-- 아이폰 VIP 고객 여부 확인 -->\n      <TrmsCode>O11</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW025Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O11",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw025"
+    },
+    {
+      "name": "NW026 - 통요금제 사용량 조회",
+      "description": "SOAP 테스트: 통요금제 사용량 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW026"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW026Request>\n      <!-- 통요금제 사용량 조회 -->\n      <TrmsCode>O13</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW026Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O13",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw026"
+    },
+    {
+      "name": "NW027 - 전략 VIP 조회",
+      "description": "SOAP 테스트: 전략 VIP 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW027"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW027Request>\n      <!-- 전략 VIP 조회 -->\n      <TrmsCode>O18</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW027Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O18",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw027"
+    },
+    {
+      "name": "NW028 - 핸드폰 AS센터 안내",
+      "description": "SOAP 테스트: 핸드폰 AS센터 안내",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW028"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW028Request>\n      <!-- 핸드폰 AS센터 안내 -->\n      <TrmsCode>O19</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW028Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O19",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw028"
+    },
+    {
+      "name": "NW029 - 쇼킹제휴팩 고객 여부 확인",
+      "description": "SOAP 테스트: 쇼킹제휴팩 고객 여부 확인",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW029"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW029Request>\n      <!-- 쇼킹제휴팩 고객 여부 확인 -->\n      <TrmsCode>O21</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW029Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O21",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw029"
+    },
+    {
+      "name": "NW030 - 올레폰케어서비스 셀프해지",
+      "description": "SOAP 테스트: 올레폰케어서비스 셀프해지",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW030"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW030Request>\n      <!-- 올레폰케어서비스 셀프해지 -->\n      <TrmsCode>O23</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW030Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O23",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw030"
+    },
+    {
+      "name": "NW031 - 부가서비스 실시간 요금내역",
+      "description": "SOAP 테스트: 부가서비스 실시간 요금내역",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW031"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW031Request>\n      <!-- 부가서비스 실시간 요금내역 -->\n      <TrmsCode>O28</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW031Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O28",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw031"
+    },
+    {
+      "name": "NW032 - 보너스 마일리지",
+      "description": "SOAP 테스트: 보너스 마일리지",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW032"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW032Request>\n      <!-- 보너스 마일리지 -->\n      <TrmsCode>R</TrmsCode> <!-- 서비스구분코드 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsDate> </TrmsDate> <!-- 전송일자 -->\n      <TrmsTime> </TrmsTime> <!-- 전송시간 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW032Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "R",
+          "size": 1
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsDate": {
+          "description": "전송일자",
+          "default": " ",
+          "size": 8
+        },
+        "TrmsTime": {
+          "description": "전송시간",
+          "default": " ",
+          "size": 6
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 10
+        }
+      },
+      "tags": "nstepw,soap,nw032"
+    },
+    {
+      "name": "NW033 - 상세한 무료건수 안내",
+      "description": "SOAP 테스트: 상세한 무료건수 안내",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW033"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW033Request>\n      <!-- 상세한 무료건수 안내 -->\n      <TrmsCode>S</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW033Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "S",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw033"
+    },
+    {
+      "name": "NW034 - 상세한 무료건수 안내",
+      "description": "SOAP 테스트: 상세한 무료건수 안내",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW034"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW034Request>\n      <!-- 상세한 무료건수 안내 -->\n      <InterfaceId> </InterfaceId> <!-- 전문 ID -->\n      <OperType> </OperType> <!-- Operation Type -->\n      <ResCode> </ResCode> <!-- 응답코드 -->\n      <ErrType> </ErrType> <!-- 오류유형 -->\n      <Errcode> </Errcode> <!-- 오류코드 -->\n      <ErrMsg> </ErrMsg> <!-- 오류메세지 -->\n      <TrmsCode>K</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n    </nstep:NW034Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "InterfaceId": {
+          "description": "전문 ID",
+          "default": " ",
+          "size": 50
+        },
+        "OperType": {
+          "description": "Operation Type",
+          "default": " ",
+          "size": 2
+        },
+        "ResCode": {
+          "description": "응답코드",
+          "default": " ",
+          "size": 1
+        },
+        "ErrType": {
+          "description": "오류유형",
+          "default": " ",
+          "size": 10
+        },
+        "Errcode": {
+          "description": "오류코드",
+          "default": " ",
+          "size": 20
+        },
+        "ErrMsg": {
+          "description": "오류메세지",
+          "default": " ",
+          "size": 200
+        },
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "K",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        }
+      },
+      "tags": "nstepw,soap,nw034"
+    },
+    {
+      "name": "NW035 - 부가서비스 신청 해지",
+      "description": "SOAP 테스트: 부가서비스 신청 해지",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW035"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW035Request>\n      <!-- 부가서비스 신청 해지 -->\n      <TrmsCode>U</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <OptlSvcCode> </OptlSvcCode> <!-- 부가서비스코드 -->\n      <SvcTypeCode> </SvcTypeCode> <!-- 서비스구분코드 -->\n      <OperId> </OperId> <!-- Operator Id -->\n      <AgntCode> </AgntCode> <!-- 대리점코드 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW035Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "U",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "OptlSvcCode": {
+          "description": "부가서비스코드",
+          "default": " ",
+          "size": 6
+        },
+        "SvcTypeCode": {
+          "description": "서비스구분코드",
+          "default": " ",
+          "size": 1
+        },
+        "OperId": {
+          "description": "Operator Id",
+          "default": " ",
+          "size": 9
+        },
+        "AgntCode": {
+          "description": "대리점코드",
+          "default": " ",
+          "size": 7
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw035"
+    },
+    {
+      "name": "NW036 - 부가서비스 실시간 요금내역",
+      "description": "SOAP 테스트: 부가서비스 실시간 요금내역",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW036"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW036Request>\n      <!-- 부가서비스 실시간 요금내역 -->\n      <TrmsCode>U</TrmsCode> <!-- 서비스구분코드 -->\n      <BanNo> </BanNo> <!-- KTF 납부자 번호 2017-02-17 by raymond 9->11 -->\n      <CorpCode> </CorpCode> <!-- 회사코드 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW036Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "U",
+          "size": 1
+        },
+        "BanNo": {
+          "description": "KTF 납부자 번호 2017-02-17 by raymond 9->11",
+          "default": " ",
+          "size": 11
+        },
+        "CorpCode": {
+          "description": "회사코드",
+          "default": " ",
+          "size": 1
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw036"
+    },
+    {
+      "name": "NW037 - 패스워드 변경",
+      "description": "SOAP 테스트: 패스워드 변경",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW037"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW037Request>\n      <!-- 패스워드 변경 -->\n      <TrmsCode>W</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <PwdUpdType> </PwdUpdType> <!-- 패스워드변경구분 -->\n      <OldPwd> </OldPwd> <!-- OLD -->\n    </nstep:NW037Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "W",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "PwdUpdType": {
+          "description": "패스워드변경구분",
+          "default": " ",
+          "size": 1
+        },
+        "OldPwd": {
+          "description": "OLD",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw037"
+    },
+    {
+      "name": "NW038 - 개통대리점 정보 조회",
+      "description": "SOAP 테스트: 개통대리점 정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW038"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW038Request>\n      <!-- 개통대리점 정보 조회 -->\n      <TrmsCode>X</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR시스템번호 -->\n    </nstep:NW038Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "X",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        },
+        "IvrSysNo": {
+          "description": "IVR시스템번호",
+          "default": " ",
+          "size": 4
+        }
+      },
+      "tags": "nstepw,soap,nw038"
+    },
+    {
+      "name": "NW039 - 쇼킹스폰서 가입고객 정보 조회",
+      "description": "SOAP 테스트: 쇼킹스폰서 가입고객 정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW039"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW039Request>\n      <!-- 쇼킹스폰서 가입고객 정보 조회 -->\n      <TrmsCode>Z</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW039Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "Z",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw039"
+    },
+    {
+      "name": "NW040 - 분실등록",
+      "description": "SOAP 테스트: 분실등록",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW040"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW040Request>\n      <!-- 분실등록 -->\n      <MsgLen>0085</MsgLen> <!-- 메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084 -->\n      <LossCode> </LossCode> <!-- 분실구분 -->\n      <LossReqType> </LossReqType> <!-- 분실요청구분 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <CorpRegNum> </CorpRegNum> <!-- 사업자번호 -->\n      <CustType> </CustType> <!-- 고객구분 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR 시스템 번호 -->\n      <Password> </Password> <!-- 비밀번호 -->\n      <LossType> </LossType> <!-- 분실유형 -->\n      <ThirdGenType> </ThirdGenType> <!-- 3G구분 -->\n      <CnttTelNum> </CnttTelNum> <!-- 연락전화번호 -->\n      <CallStopPrd> </CallStopPrd> <!-- 발신 정지 기간 -->\n      <TermIsrcJoinYn> </TermIsrcJoinYn> <!-- 단말기보험 가입유무 -->\n      <ResCode> </ResCode> <!-- 응답코드 -->\n      <RsrtPwd> </RsrtPwd> <!-- 복구비밀번호 -->\n    </nstep:NW040Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "MsgLen": {
+          "description": "메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084",
+          "default": "0085",
+          "size": 4
+        },
+        "LossCode": {
+          "description": "분실구분",
+          "default": " ",
+          "size": 1
+        },
+        "LossReqType": {
+          "description": "분실요청구분",
+          "default": " ",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "CustRno": {
+          "description": "고객번호",
+          "default": " ",
+          "size": 13
+        },
+        "CorpRegNum": {
+          "description": "사업자번호",
+          "default": " ",
+          "size": 10
+        },
+        "CustType": {
+          "description": "고객구분",
+          "default": " ",
+          "size": 1
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        },
+        "IvrSysNo": {
+          "description": "IVR 시스템 번호",
+          "default": " ",
+          "size": 4
+        },
+        "Password": {
+          "description": "비밀번호",
+          "default": " ",
+          "size": 8
+        },
+        "LossType": {
+          "description": "분실유형",
+          "default": " ",
+          "size": 1
+        },
+        "ThirdGenType": {
+          "description": "3G구분",
+          "default": " ",
+          "size": 1
+        },
+        "CnttTelNum": {
+          "description": "연락전화번호",
+          "default": " ",
+          "size": 12
+        },
+        "CallStopPrd": {
+          "description": "발신 정지 기간",
+          "default": " ",
+          "size": 3
+        },
+        "TermIsrcJoinYn": {
+          "description": "단말기보험 가입유무",
+          "default": " ",
+          "size": 1
+        },
+        "ResCode": {
+          "description": "응답코드",
+          "default": " ",
+          "size": 1
+        },
+        "RsrtPwd": {
+          "description": "복구비밀번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw040"
+    },
+    {
+      "name": "NW041 - 신용카드 수납처리",
+      "description": "SOAP 테스트: 신용카드 수납처리",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW041"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW041Request>\n      <!-- 신용카드 수납처리 -->\n      <TrmsCode>C</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <JoinCnclType> </JoinCnclType> <!-- 가입/해지 구분 -->\n      <BanNo> </BanNo> <!-- KTF 납부자 번호(Ban 번호) // 2017-2-23 modify by raymond -->\n      <CardType> </CardType> <!-- 신용카드구분 -->\n      <CardNum> </CardNum> <!-- 신용카드번호 -->\n      <CardNumRno> </CardNumRno> <!-- 신용카드주민번호 -->\n      <CardEprtDate> </CardEprtDate> <!-- 신용카드유효기간 -->\n      <CardIstmCnt> </CardIstmCnt> <!-- 할부개월수 -->\n      <PymtAmt> </PymtAmt> <!-- 납입대상액 -->\n      <DspiAmt> </DspiAmt> <!-- 입금액 -->\n      <Password> </Password> <!-- 비밀번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR시스템번호 -->\n    </nstep:NW041Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "C",
+          "size": 1
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "JoinCnclType": {
+          "description": "가입/해지 구분",
+          "default": " ",
+          "size": 1
+        },
+        "BanNo": {
+          "description": "KTF 납부자 번호(Ban 번호) // 2017-2-23 modify by raymond",
+          "default": " ",
+          "size": 11
+        },
+        "CardType": {
+          "description": "신용카드구분",
+          "default": " ",
+          "size": 2
+        },
+        "CardNum": {
+          "description": "신용카드번호",
+          "default": " ",
+          "size": 20
+        },
+        "CardNumRno": {
+          "description": "신용카드주민번호",
+          "default": " ",
+          "size": 13
+        },
+        "CardEprtDate": {
+          "description": "신용카드유효기간",
+          "default": " ",
+          "size": 6
+        },
+        "CardIstmCnt": {
+          "description": "할부개월수",
+          "default": " ",
+          "size": 2
+        },
+        "PymtAmt": {
+          "description": "납입대상액",
+          "default": " ",
+          "size": 10
+        },
+        "DspiAmt": {
+          "description": "입금액",
+          "default": " ",
+          "size": 10
+        },
+        "Password": {
+          "description": "비밀번호",
+          "default": " ",
+          "size": 4
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        },
+        "IvrSysNo": {
+          "description": "IVR시스템번호",
+          "default": " ",
+          "size": 4
+        }
+      },
+      "tags": "nstepw,soap,nw041"
+    },
+    {
+      "name": "NW042 - 출금요청 정보 조회",
+      "description": "SOAP 테스트: 출금요청 정보 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW042"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW042Request>\n      <!-- 출금요청 정보 조회 -->\n      <TrmsCode>D</TrmsCode> <!-- 서비스구분코드 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW042Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "D",
+          "size": 1
+        },
+        "BillAcntNo": {
+          "description": "청구계정번호",
+          "default": " ",
+          "size": 9
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw042"
+    },
+    {
+      "name": "NW043 - 미납고객 체크",
+      "description": "SOAP 테스트: 미납고객 체크",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW043"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW043Request>\n      <!-- 미납고객 체크 -->\n      <TrmsCode>O29</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW043Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O29",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw043"
+    },
+    {
+      "name": "NW044 - ARS 수납내역 조회",
+      "description": "SOAP 테스트: ARS 수납내역 조회",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW044"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW044Request>\n      <!-- ARS 수납내역 조회 -->\n      <TrmsCode>P</TrmsCode> <!-- 서비스구분코드 -->\n      <CustBan> </CustBan> <!-- 고객청구번호 -->\n      <SchStartYm> </SchStartYm> <!-- 조회시작년월 -->\n      <SchEndYm> </SchEndYm> <!-- 조회종료년월 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW044Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "P",
+          "size": 1
+        },
+        "CustBan": {
+          "description": "고객청구번호",
+          "default": " ",
+          "size": 9
+        },
+        "SchStartYm": {
+          "description": "조회시작년월",
+          "default": " ",
+          "size": 6
+        },
+        "SchEndYm": {
+          "description": "조회종료년월",
+          "default": " ",
+          "size": 6
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw044"
+    },
+    {
+      "name": "NW045 - 미납고객 체크",
+      "description": "SOAP 테스트: 미납고객 체크",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW045"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW045Request>\n      <!-- 미납고객 체크 -->\n      <TrmsCode>O33</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW045Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O33",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw045"
+    },
+    {
+      "name": "NW046 - 미납고객 체크",
+      "description": "SOAP 테스트: 미납고객 체크",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW046"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW046Request>\n      <!-- 미납고객 체크 -->\n      <TrmsCode>O34</TrmsCode> <!-- 서비스구분코드 -->\n      <BirthDate> </BirthDate> <!-- 생년월일 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <ReRegDate> </ReRegDate> <!-- 재정지일 -->\n      <ReRegYn> </ReRegYn> <!-- 재정지여부 -->\n      <PasswdNo> </PasswdNo> <!-- 패스워드 -->\n      <PasswdYn> </PasswdYn> <!-- 패스워드여부 -->\n      <WorkGubun> </WorkGubun> <!-- 업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/ -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW046Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O34",
+          "size": 3
+        },
+        "BirthDate": {
+          "description": "생년월일",
+          "default": " ",
+          "size": 6
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "ReRegDate": {
+          "description": "재정지일",
+          "default": " ",
+          "size": 8
+        },
+        "ReRegYn": {
+          "description": "재정지여부",
+          "default": " ",
+          "size": 1
+        },
+        "PasswdNo": {
+          "description": "패스워드",
+          "default": " ",
+          "size": 8
+        },
+        "PasswdYn": {
+          "description": "패스워드여부",
+          "default": " ",
+          "size": 1
+        },
+        "WorkGubun": {
+          "description": "업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/",
+          "default": " ",
+          "size": 2
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw046"
+    },
+    {
+      "name": "NW047 - 미납고객 체크",
+      "description": "SOAP 테스트: 미납고객 체크",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW047"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW047Request>\n      <!-- 미납고객 체크 -->\n      <TrmsCode>O35</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR시스템번호 -->\n    </nstep:NW047Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O35",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        },
+        "IvrSysNo": {
+          "description": "IVR시스템번호",
+          "default": " ",
+          "size": 4
+        }
+      },
+      "tags": "nstepw,soap,nw047"
+    },
+    {
+      "name": "NW048 - 요금제 할인가입 가능여부",
+      "description": "SOAP 테스트: 요금제 할인가입 가능여부",
+      "protocol": "SOAP",
+      "endpoint_url": "http://localhost:8080/soap/nstepw",
+      "method": "POST",
+      "request_headers": {
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "NW048"
+      },
+      "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW048Request>\n      <!-- 요금제 할인가입 가능여부 -->\n      <TrmsCode>O36</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW048Request>\n  </soap:Body>\n</soap:Envelope>",
+      "timeout": 30,
+      "retry_count": 0,
+      "assertions": [
+        {
+          "field": "status_code",
+          "rule_type": "EXACT_MATCH",
+          "expected_value": "200",
+          "description": "HTTP status should be 200"
+        },
+        {
+          "field": "body",
+          "rule_type": "CONTAINS",
+          "expected_value": "<ResCode>0</ResCode>",
+          "description": "Response code should be 0 (success)"
+        },
+        {
+          "field": "response_time",
+          "rule_type": "LESS_THAN",
+          "expected_value": "5000",
+          "description": "Response time should be under 5 seconds"
+        }
+      ],
+      "variables": {
+        "TrmsCode": {
+          "description": "서비스구분코드",
+          "default": "O36",
+          "size": 3
+        },
+        "TelNum": {
+          "description": "전화번호",
+          "default": " ",
+          "size": 11
+        },
+        "TrmsSeqNo": {
+          "description": "전송일련번호",
+          "default": " ",
+          "size": 8
+        }
+      },
+      "tags": "nstepw,soap,nw048"
+    }
+  ]
+}

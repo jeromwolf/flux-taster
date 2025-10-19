@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW003 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW003Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <CustRno>*</CustRno> <!-- 고객번호 -->
+      <CustRnoType>*</CustRnoType> <!-- 고객번호구분 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RowCnt>*</RowCnt> <!-- 총건수 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호(Ban 번호) -->
+      <CorpCode>*</CorpCode> <!-- 회사코드 -->
+      <Rows>*</Rows> <!-- 최근월 CTN수량 -->
+      <CtnCnt>*</CtnCnt> <!-- 최근월 CTN수량 -->
+      <BillSeqNo>*</BillSeqNo> <!-- 청구일련번호 -->
+      <CustStat>*</CustStat> <!-- 고객상태 -->
+      <BillYm>*</BillYm> <!-- 청구년월 -->
+      <UseStartDate>*</UseStartDate> <!-- 사용시작일자(최근월) -->
+      <UseEndDate>*</UseEndDate> <!-- 사용종료일자 -->
+    </NW003Response>
+  </soap:Body>
+</soap:Envelope>

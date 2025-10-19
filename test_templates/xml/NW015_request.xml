@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW015Request>
+      <!-- 로밍 청구요금 조회 -->
+      <TrmsCode>IR5</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->
+      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->
+      <UseYm> </UseYm> <!-- 사용년월 -->
+      <UseStartDate> </UseStartDate> <!-- 사용시작일자 -->
+      <UseEndDate> </UseEndDate> <!-- 사용종료일자 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW015Request>
+  </soap:Body>
+</soap:Envelope>

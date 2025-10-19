@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW034 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW034Response>
+      <InterfaceId>*</InterfaceId> <!-- 전문 ID -->
+      <OperType>*</OperType> <!-- Operation Type -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <ErrType>*</ErrType> <!-- 오류유형 -->
+      <Errcode>*</Errcode> <!-- 오류코드 -->
+      <ErrMsg>*</ErrMsg> <!-- 오류메세지 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <CorpCode>*</CorpCode> <!-- 회사코드 -->
+      <CustRno1>*</CustRno1> <!-- 고객번호1 -->
+      <GType>*</GType> <!-- 2G/3G 구분 -->
+      <SpclCustCode>*</SpclCustCode> <!-- 별정 고객 코드 -->
+      <CustRno2>*</CustRno2> <!-- 고객번호2 -->
+      <BanNo>*</BanNo> <!-- 납부번호 2017-3-13 9->11 변경 -->
+      <CustType>*</CustType> <!-- 고객구분 -->
+      <BillMdthCode>*</BillMdthCode> <!-- 청구방법코드 -->
+    </NW034Response>
+  </soap:Body>
+</soap:Envelope>

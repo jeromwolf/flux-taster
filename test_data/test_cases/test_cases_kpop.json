@@ -1,0 +1,190 @@
+[
+  {
+    "suite_id": 5,
+    "name": "PAY0002 - 소액결제 한도조회 입력 전문",
+    "description": "[KPOP] 소액결제 한도조회 입력 전문 / 소액결제 거래내역 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KpopService/KpopWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "PAY0002"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"kpop\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:PAY0002Request>\n      <InterfaceID>LIVR_GCRC_PAY0002</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0025</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      </web:PAY0002Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<LimitPay>",
+        "description": "Response should contain LimitPay (한도금액)"
+      }
+    ],
+    "metadata": {
+      "system": "kpop",
+      "protocol": "PAY0002",
+      "package": "com.ipcc.kpop.io",
+      "input_fields": 6,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 5,
+    "name": "PAY0003 - 소액결제 한도변경 및 차단 입력 전문",
+    "description": "[KPOP] 소액결제 한도변경 및 차단 입력 전문 / 소액결제 거래내역 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KpopService/KpopWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "PAY0003"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"kpop\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:PAY0003Request>\n      <InterfaceID>LIVR_GCRC_PAY0003</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0034</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      <CustVSSN>{$CustVSSN}</CustVSSN>  <!-- 고객가상번호 -->\n      </web:PAY0003Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<LimitPay>",
+        "description": "Response should contain LimitPay (한도금액)"
+      }
+    ],
+    "metadata": {
+      "system": "kpop",
+      "protocol": "PAY0003",
+      "package": "com.ipcc.kpop.io",
+      "input_fields": 7,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 5,
+    "name": "PAY0001 - 소액결제 거래내역 조회 입력 전문",
+    "description": "[KPOP] 소액결제 거래내역 조회 입력 전문 / 소액결제 거래내역 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KpopService/KpopWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "PAY0001"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"kpop\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:PAY0001Request>\n      <InterfaceID>LIVR_GCRC_PAY0001</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0026</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      <CustVSSN>{$CustVSSN}</CustVSSN>  <!-- 고객가상번호 -->\n      </web:PAY0001Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<YearMonth>",
+        "description": "Response should contain YearMonth (년월)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SumCnt>",
+        "description": "Response should contain SumCnt (누적건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SumPay>",
+        "description": "Response should contain SumPay (누적금액)"
+      }
+    ],
+    "metadata": {
+      "system": "kpop",
+      "protocol": "PAY0001",
+      "package": "com.ipcc.kpop.io",
+      "input_fields": 7,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 5,
+    "name": "PAY0004 - 소액결제 거래내역 상세조회 입력 전문",
+    "description": "[KPOP] 소액결제 거래내역 상세조회 입력 전문 / 소액결제 거래내역 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KpopService/KpopWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "PAY0004"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"kpop\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:PAY0004Request>\n      <InterfaceID>LIVR_GCRC_PAY0004</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0026</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      <CustVSSN>{$CustVSSN}</CustVSSN>  <!-- 고객가상번호 -->\n      </web:PAY0004Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<YearMonth>",
+        "description": "Response should contain YearMonth (년월)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SumCnt>",
+        "description": "Response should contain SumCnt (누적건수)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SumPay>",
+        "description": "Response should contain SumPay (누적금액)"
+      }
+    ],
+    "metadata": {
+      "system": "kpop",
+      "protocol": "PAY0004",
+      "package": "com.ipcc.kpop.io",
+      "input_fields": 7,
+      "output_fields": 14
+    }
+  }
+]

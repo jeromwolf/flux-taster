@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW040 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW040Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <LossCode>*</LossCode> <!-- 분실구분 -->
+      <LossReqType>*</LossReqType> <!-- 분실요청구분 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <CustRno>*</CustRno> <!-- 고객번호 -->
+      <CorpRegNum>*</CorpRegNum> <!-- 사업자번호 -->
+      <CustType>*</CustType> <!-- 고객구분 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR 시스템 번호 -->
+      <Password>*</Password> <!-- 비밀번호 -->
+      <LossType>*</LossType> <!-- 분실유형 -->
+      <ThirdGenType>*</ThirdGenType> <!-- 3G구분 -->
+      <CnttTelNum>*</CnttTelNum> <!-- 연락전화번호 -->
+      <CallStopPrd>*</CallStopPrd> <!-- 발신 정지 기간 -->
+      <TermIsrcJoinYn>*</TermIsrcJoinYn> <!-- 단말기보험 가입유무 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RsrtPwd>*</RsrtPwd> <!-- 복구비밀번호 -->
+    </NW040Response>
+  </soap:Body>
+</soap:Envelope>

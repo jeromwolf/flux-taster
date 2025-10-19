@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW017 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW017Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <UnpadProdCnt>*</UnpadProdCnt> <!-- 무료상품건수 -->
+      <ProdCode1>*</ProdCode1> <!-- 상품코드1 -->
+      <ProdCode2>*</ProdCode2> <!-- 상품코드2 -->
+      <ProdCode3>*</ProdCode3> <!-- 상품코드3 -->
+      <ProdCode4>*</ProdCode4> <!-- 상품코드4 -->
+      <ProdCode5>*</ProdCode5> <!-- 상품코드5 -->
+      <ProdCode6>*</ProdCode6> <!-- 상품코드6 -->
+      <ProdCode7>*</ProdCode7> <!-- 상품코드7 -->
+      <ProdCode8>*</ProdCode8> <!-- 상품코드8 -->
+      <ProdCode9>*</ProdCode9> <!-- 상품코드9 -->
+      <ProdCode10>*</ProdCode10> <!-- 상품코드10 -->
+      <ProdName1>*</ProdName1> <!-- 상품명1  2016-10-12, 30 -> 80 -->
+      <ProdName2>*</ProdName2> <!-- 상품명2  2016-10-12, 30 -> 80 -->
+      <ProdName3>*</ProdName3> <!-- 상품명3  2016-10-12, 30 -> 80 -->
+      <ProdName4>*</ProdName4> <!-- 상품명4  2016-10-12, 30 -> 80 -->
+      <ProdName5>*</ProdName5> <!-- 상품명5  2016-10-12, 30 -> 80 -->
+      <ProdName6>*</ProdName6> <!-- 상품명6  2016-10-12, 30 -> 80 -->
+      <ProdName7>*</ProdName7> <!-- 상품명7  2016-10-12, 30 -> 80 -->
+      <ProdName8>*</ProdName8> <!-- 상품명8  2016-10-12, 30 -> 80 -->
+      <ProdName9>*</ProdName9> <!-- 상품명9  2016-10-12, 30 -> 80 -->
+      <ProdName10>*</ProdName10> <!-- 상품명10 2016-10-12, 30 -> 80 -->
+      <SvcType1>*</SvcType1> <!-- 서비스형태1 -->
+      <SvcType2>*</SvcType2> <!-- 서비스형태2 -->
+      <SvcType3>*</SvcType3> <!-- 서비스형태3 -->
+      <SvcType4>*</SvcType4> <!-- 서비스형태4 -->
+      <SvcType5>*</SvcType5> <!-- 서비스형태5 -->
+      <SvcType6>*</SvcType6> <!-- 서비스형태6 -->
+      <SvcType7>*</SvcType7> <!-- 서비스형태7 -->
+      <SvcType8>*</SvcType8> <!-- 서비스형태8 -->
+      <SvcType9>*</SvcType9> <!-- 서비스형태9 -->
+      <SvcType10>*</SvcType10> <!-- 서비스형태10 -->
+      <EistMonFree1>*</EistMonFree1> <!-- 당월무료1 -->
+      <EistMonFree2>*</EistMonFree2> <!-- 당월무료2 -->
+      <EistMonFree3>*</EistMonFree3> <!-- 당월무료3 -->
+      <EistMonFree4>*</EistMonFree4> <!-- 당월무료4 -->
+      <EistMonFree5>*</EistMonFree5> <!-- 당월무료5 -->
+      <EistMonFree6>*</EistMonFree6> <!-- 당월무료6 -->
+      <EistMonFree7>*</EistMonFree7> <!-- 당월무료7 -->
+      <EistMonFree8>*</EistMonFree8> <!-- 당월무료8 -->
+      <EistMonFree9>*</EistMonFree9> <!-- 당월무료9 -->
+      <EistMonFree10>*</EistMonFree10> <!-- 당월무료10 -->
+      <OcrdFree1>*</OcrdFree1> <!-- 이월무료1 -->
+      <OcrdFree2>*</OcrdFree2> <!-- 이월무료2 -->
+      <OcrdFree3>*</OcrdFree3> <!-- 이월무료3 -->
+      <OcrdFree4>*</OcrdFree4> <!-- 이월무료4 -->
+      <OcrdFree5>*</OcrdFree5> <!-- 이월무료5 -->
+      <OcrdFree6>*</OcrdFree6> <!-- 이월무료6 -->
+      <OcrdFree7>*</OcrdFree7> <!-- 이월무료7 -->
+      <OcrdFree8>*</OcrdFree8> <!-- 이월무료8 -->
+      <OcrdFree9>*</OcrdFree9> <!-- 이월무료9 -->
+      <OcrdFree10>*</OcrdFree10> <!-- 이월무료10 -->
+      <TotFreeCall1>*</TotFreeCall1> <!-- 총무료통화1 -->
+      <TotFreeCall2>*</TotFreeCall2> <!-- 총무료통화2 -->
+      <TotFreeCall3>*</TotFreeCall3> <!-- 총무료통화3 -->
+      <TotFreeCall4>*</TotFreeCall4> <!-- 총무료통화4 -->
+      <TotFreeCall5>*</TotFreeCall5> <!-- 총무료통화5 -->
+      <TotFreeCall6>*</TotFreeCall6> <!-- 총무료통화6 -->
+      <TotFreeCall7>*</TotFreeCall7> <!-- 총무료통화7 -->
+      <TotFreeCall8>*</TotFreeCall8> <!-- 총무료통화8 -->
+      <TotFreeCall9>*</TotFreeCall9> <!-- 총무료통화9 -->
+      <TotFreeCall10>*</TotFreeCall10> <!-- 총무료통화10 -->
+      <UseFreeCall1>*</UseFreeCall1> <!-- 사용한무료통화1 -->
+      <UseFreeCall2>*</UseFreeCall2> <!-- 사용한무료통화2 -->
+      <UseFreeCall3>*</UseFreeCall3> <!-- 사용한무료통화3 -->
+      <UseFreeCall4>*</UseFreeCall4> <!-- 사용한무료통화4 -->
+      <UseFreeCall5>*</UseFreeCall5> <!-- 사용한무료통화5 -->
+      <UseFreeCall6>*</UseFreeCall6> <!-- 사용한무료통화6 -->
+      <UseFreeCall7>*</UseFreeCall7> <!-- 사용한무료통화7 -->
+      <UseFreeCall8>*</UseFreeCall8> <!-- 사용한무료통화8 -->
+      <UseFreeCall9>*</UseFreeCall9> <!-- 사용한무료통화9 -->
+    </NW017Response>
+  </soap:Body>
+</soap:Envelope>

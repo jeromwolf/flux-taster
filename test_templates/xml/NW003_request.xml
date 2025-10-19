@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW003Request>
+      <!-- 해지고객 청구정보 조회 -->
+      <TrmsCode>A</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+      <CustRno> </CustRno> <!-- 고객번호 -->
+      <CustRnoType> </CustRnoType> <!-- 고객번호구분 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW003Request>
+  </soap:Body>
+</soap:Envelope>

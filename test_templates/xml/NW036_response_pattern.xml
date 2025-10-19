@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW036 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW036Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호 2017-02-17 by raymond 9->11 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <CorpCode>*</CorpCode> <!-- 회사코드 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RowCnt>*</RowCnt> <!-- 총건수(청구월 개수) -->
+      <Rows>*</Rows> <!-- 청구년월 -->
+      <BillYm>*</BillYm> <!-- 청구년월 -->
+      <EistMonChrg>*</EistMonChrg> <!-- 당월요금 -->
+      <UpadChrg>*</UpadChrg> <!-- 미납요금 -->
+      <TotBillAmt>*</TotBillAmt> <!-- 총청구요금 -->
+    </NW036Response>
+  </soap:Body>
+</soap:Envelope>

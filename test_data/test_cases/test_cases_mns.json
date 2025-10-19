@@ -1,0 +1,108 @@
+[
+  {
+    "suite_id": 6,
+    "name": "MN0002i - ",
+    "description": "[MNS]  / ",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/MnsService/MnsWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "MN0002i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"mns\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:MN0002iRequest>\n      <TrmsCode>MNS900</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0150</MsgLen>  <!-- 메시지 길이 -->\n      <InqMenu>{$InqMenu}</InqMenu>  <!-- 조회메뉴 -->\n      <CustInData>{$CustInData}</CustInData>  <!-- 고객입력정보 -->\n      </web:MN0002iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (조회결과)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ProdType>",
+        "description": "Response should contain ProdType (상품구분)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<OpngReqTelNum>",
+        "description": "Response should contain OpngReqTelNum (개통요청 전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<TermSeqNo>",
+        "description": "Response should contain TermSeqNo (단말기일련번호)"
+      }
+    ],
+    "metadata": {
+      "system": "mns",
+      "protocol": "MN0002i",
+      "package": "com.ipcc.mns.io",
+      "input_fields": 4,
+      "output_fields": 5
+    }
+  },
+  {
+    "suite_id": 6,
+    "name": "MN0001i - ",
+    "description": "[MNS]  / ",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/MnsService/MnsWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "MN0001i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"mns\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:MN0001iRequest>\n      <TrmsCode>MNS900</TrmsCode>  <!-- 서비스구분코드 -->\n      <MsgLen>0100</MsgLen>  <!-- 메시지 길이 -->\n      <InqMenu>{$InqMenu}</InqMenu>  <!-- 조회메뉴 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호(주민번호 앞 7 자리) -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호(주민번호 앞 6 자리) -->\n      </web:MN0001iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (조회결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<EvntDate>",
+        "description": "Response should contain EvntDate (이벤트 발생일자)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<EvntAddInfo>",
+        "description": "Response should contain EvntAddInfo (이벤트 추가정보)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (조회결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "mns",
+      "protocol": "MN0001i",
+      "package": "com.ipcc.mns.io",
+      "input_fields": 5,
+      "output_fields": 6
+    }
+  }
+]

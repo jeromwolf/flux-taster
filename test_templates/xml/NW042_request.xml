@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW042Request>
+      <!-- 출금요청 정보 조회 -->
+      <TrmsCode>D</TrmsCode> <!-- 서비스구분코드 -->
+      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW042Request>
+  </soap:Body>
+</soap:Envelope>

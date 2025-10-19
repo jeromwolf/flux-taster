@@ -1,0 +1,378 @@
+[
+  {
+    "suite_id": 2,
+    "name": "KA0002 - 선후불 카드 가입자의 정보 조회(CC_RETRIEVE2) 입력전문",
+    "description": "[KTCARD] 선후불 카드 가입자의 정보 조회(CC_RETRIEVE2) 입력전문 / 선후불 카드 가입자의 정보 조회(CC_RETRIEVE2) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0002"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0002Request>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,  9,         \"200\", AlignF.LEFT, PaddingF.SPACE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcAsmMBX</DestDevId>  <!-- SrcDevId     (  4, 24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- 서비스구분코드 -->\n      <KtCardOp>RETR</KtCardOp>  <!-- 처리요청코드 -->\n      <SendResult>$</SendResult>  <!-- 비고 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- 카드번호 -->\n      <SubNo>{$SubNo}</SubNo>  <!-- 고객번호 -->\n      <ChargeNo>{$ChargeNo}</ChargeNo>  <!-- 전화번호 -->\n      <RcvDirection>1</RcvDirection>  <!-- RcvId        ( 14, 10,           \" \", AlignF.LEFT, PaddingF.SPACE ) ,\t//\tIVR 채널번호2 -->\n      <SubId>02</SubId>  <!-- Reserved01   ( 16, 49, \"                                                 \", AlignF.LEFT, PaddingF.SPACE )  \t//\t비고 -->\n      </web:KA0002Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<vms_id>",
+        "description": "Response should contain vms_id (IVR 채널번호2)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Currmon_charge>",
+        "description": "Response should contain Currmon_charge (SubId)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RetCode>",
+        "description": "Response should contain RetCode (결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0002",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 12,
+      "output_fields": 18
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0006 - 가상계좌 채번금액 및 SMS 결과 전송 요청 입력전문",
+    "description": "[KTCARD] 가상계좌 채번금액 및 SMS 결과 전송 요청 입력전문 / 가상계좌 채번금액 및 SMS 결과 전송 요청 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0006"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0006Request>\n      <MsgKey>{$MsgKey}</MsgKey>  <!-- 전문ID -->\n      <MsgCode>200</MsgCode>  <!-- 서비스구분코드 -->\n      <MsgType>S</MsgType>  <!-- 전송구분 -->\n      <DataLen>000076</DataLen>  <!-- 메시지 길이 -->\n      <CardNum>{$CardNum}</CardNum>  <!-- 카드번호 -->\n      <SmsNum>{$SmsNum}</SmsNum>  <!-- SMS수신 전화번호 -->\n      <BuyCash>{$BuyCash}</BuyCash>  <!-- 충전금액 -->\n      <LangType>{$LangType}</LangType>  <!-- 언어종류 -->\n      <BankCode>{$BankCode}</BankCode>  <!-- 은행코드 -->\n      </web:KA0006Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrorCode>",
+        "description": "Response should contain ErrorCode (에러코드)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0006",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 9,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0008i - PPA_NO 번호 이동성 조회 입출력전문",
+    "description": "[KTCARD] PPA_NO 번호 이동성 조회 입출력전문 / PPA_NO 번호 이동성 조회 입출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0008i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0008iRequest>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,   9,         \"400\", AlignF.LEFT, PaddingF.SPACE, ReturnT.NONE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcAsmMBX</DestDevId>  <!-- SrcDevId     (  4,  24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE, ReturnT.NONE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- 서비스구분코드 -->\n      <KtCardOp>RETR</KtCardOp>  <!-- 처리요청코드 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- 카드번호 -->\n      <SubNo>{$SubNo}</SubNo>  <!-- 고객번호 -->\n      <ChargeNo>{$ChargeNo}</ChargeNo>  <!-- 전화번호 -->\n      <RcvDirection>1</RcvDirection>  <!-- 고정값 -->\n      <RcvId>{$RcvId}</RcvId>  <!-- IVR 채널번호2 -->\n      <SubId>03</SubId>  <!-- SubId -->\n      </web:KA0008iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RetCode>",
+        "description": "Response should contain RetCode (결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Ppa_no>",
+        "description": "Response should contain Ppa_no (발신지정번호(고객))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Rcp_ppano>",
+        "description": "Response should contain Rcp_ppano (발신지정번호(교환기))"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0008i",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 12,
+      "output_fields": 4
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0005 - 선불카드 충전 입력전문",
+    "description": "[KTCARD] 선불카드 충전 입력전문 / 선불카드 충전 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0005"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0005Request>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,  9,         \"186\", AlignF.LEFT, PaddingF.SPACE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcAsmMBX</DestDevId>  <!-- SrcDevId     (  4, 24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- KtCardOp     (  7,  4,        \"CHRG\", AlignF.LEFT, PaddingF.SPACE ) ,\t//\t처리요청코드 -->\n      <SendResult>$</SendResult>  <!-- 비고 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SaveTime>{$SaveTime}</SaveTime>  <!-- 요청일시 -->\n      <PcardNo>{$PcardNo}</PcardNo>  <!-- 카드번호 -->\n      <ChargeAmount>{$ChargeAmount}</ChargeAmount>  <!-- 충전금액 -->\n      <CcardNo>{$CcardNo}</CcardNo>  <!-- 카드번호 -->\n      <ExpireDate>{$ExpireDate}</ExpireDate>  <!-- 유효기간 -->\n      <JuminNo>{$JuminNo}</JuminNo>  <!-- 고객번호 -->\n      </web:KA0005Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RetCode>",
+        "description": "Response should contain RetCode (결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0005",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 12,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0003 - 선후불 카드 가입자 Profile 변경 입력전문",
+    "description": "[KTCARD] 선후불 카드 가입자 Profile 변경 입력전문 / 선후불 카드 가입자 Profile 변경 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0003"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0003Request>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,   9,         \"600\", AlignF.LEFT, PaddingF.SPACE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcAsmMBX</DestDevId>  <!-- SrcDevId     (  4,  24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- 서비스구분코드 -->\n      <KtCardOp>UPDT</KtCardOp>  <!-- 처리요청코드 -->\n      <SendResult>$</SendResult>  <!-- 비고 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- 카드번호 -->\n      <SubNo>{$SubNo}</SubNo>  <!-- 고객식별번호 -->\n      <ChargeNo>{$ChargeNo}</ChargeNo>  <!-- 과금 전화번호 -->\n      <CallingNo>{$CallingNo}</CallingNo>  <!-- 비고 -->\n      <CallingClass>{$CallingClass}</CallingClass>  <!-- 비고 -->\n      <SaveTime>{$SaveTime}</SaveTime>  <!-- 요청일시 -->\n      <ChgCode>{$ChgCode}</ChgCode>  <!-- 변경요청코드(data index) -->\n      <Data1>{$Data1}</Data1>  <!-- 비고 -->\n      <Data2>{$Data2}</Data2>  <!-- 비고 -->\n      <Data3>{$Data3}</Data3>  <!-- 비고 -->\n      <OnId>{$OnId}</OnId>  <!-- Revdirection ( 21,   2,           \"1\", AlignF.LEFT, PaddingF.SPACE ) ,\t// -->\n      <RcvId>{$RcvId}</RcvId>  <!-- IVR 채널번호2 -->\n      <Mtype>{$Mtype}</Mtype>  <!-- 변경구분 -->\n      </web:KA0003Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ChargeNo>",
+        "description": "Response should contain ChargeNo (전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<RetCode>",
+        "description": "Response should contain RetCode (결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0003",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 20,
+      "output_fields": 14
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0001 - 선후불 카드 가입자의 정보 조회(CC_RETRIEVE) 입력전문",
+    "description": "[KTCARD] 선후불 카드 가입자의 정보 조회(CC_RETRIEVE) 입력전문 / 선후불 카드 가입자의 정보 조회(CC_RETRIEVE) 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0001"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0001Request>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,  9,         \"200\", AlignF.LEFT, PaddingF.SPACE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcAsmMBX</DestDevId>  <!-- SrcDevId     (  4, 24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- 서비스구분코드 -->\n      <KtCardOp>RETR</KtCardOp>  <!-- 처리요청코드 -->\n      <SendResult>$</SendResult>  <!-- 비고 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- 카드번호 -->\n      <SubNo>{$SubNo}</SubNo>  <!-- 고객번호 -->\n      <ChargeNo>{$ChargeNo}</ChargeNo>  <!-- 전화번호 -->\n      <RcvDirection>1</RcvDirection>  <!-- RcvId        ( 14, 10,           \" \", AlignF.LEFT, PaddingF.SPACE ) ,\t//\tIVR 채널번호2 -->\n      <SubId>{$SubId}</SubId>  <!-- Reserved01   ( 16, 49, \"                                                 \", AlignF.LEFT, PaddingF.SPACE )  \t//\t비고 -->\n      </web:KA0001Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SvcNo>",
+        "description": "Response should contain SvcNo (카드번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SubNo>",
+        "description": "Response should contain SubNo (고객번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ChargeNo>",
+        "description": "Response should contain ChargeNo (전화번호)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0001",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 12,
+      "output_fields": 40
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0007i - 카드번호 유효성 및 잔액체크 조회 입출력전문",
+    "description": "[KTCARD] 카드번호 유효성 및 잔액체크 조회 입출력전문 / 카드번호 유효성 및 잔액체크 조회 입출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0007i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0007iRequest>\n      <MsgKey>{$MsgKey}</MsgKey>  <!-- 전문ID -->\n      <MsgCode>100</MsgCode>  <!-- 서비스구분코드 -->\n      <MsgType>S</MsgType>  <!-- 전송구분 -->\n      <DataLen>000034</DataLen>  <!-- 메시지 길이 -->\n      <CardNum>{$CardNum}</CardNum>  <!-- 카드번호 -->\n      </web:KA0007iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrorCode>",
+        "description": "Response should contain ErrorCode (에러코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CardType>",
+        "description": "Response should contain CardType (카드구분)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0007i",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 5,
+      "output_fields": 2
+    }
+  },
+  {
+    "suite_id": 2,
+    "name": "KA0009i - 요금 및 포인트 조회 입출력전문",
+    "description": "[KTCARD] 요금 및 포인트 조회 입출력전문 / 요금 및 포인트 조회 입출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/KtcardService/KtcardWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "KA0009i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ktcard\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:KA0009iRequest>\n      <DevMark>DV</DevMark>  <!-- Len          (  2,  9,         \"200\", AlignF.LEFT, PaddingF.SPACE, ReturnT.NONE ) ,\t//\t메시지 길이 -->\n      <DestDevId>KcDsmMBX</DestDevId>  <!-- SrcDevId     (  4, 24, \"KtCardArs01\", AlignF.LEFT, PaddingF.SPACE, ReturnT.NONE ) ,\t// -->\n      <Reserved59>{$Reserved59}</Reserved59>  <!-- 비고 -->\n      <MsgID>KC</MsgID>  <!-- 서비스구분코드 -->\n      <KtCardOp>BILL</KtCardOp>  <!-- 처리요청코드 -->\n      <ChannelNo>{$ChannelNo}</ChannelNo>  <!-- IVR 채널번호 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- ktcard번호 -->\n      <SubNo>{$SubNo}</SubNo>  <!-- 고객정보 -->\n      <ChargeNo>{$ChargeNo}</ChargeNo>  <!-- 부과번호 -->\n      <CallingNo>{$CallingNo}</CallingNo>  <!-- 공백 -->\n      <CallingClass>{$CallingClass}</CallingClass>  <!-- 공백 -->\n      </web:KA0009iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SendResult>",
+        "description": "Response should contain SendResult (처리결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCode>",
+        "description": "Response should contain BillCode (조회정보 구분)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<YyyyMm>",
+        "description": "Response should contain YyyyMm (조회연월)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Amount>",
+        "description": "Response should contain Amount (공백)"
+      }
+    ],
+    "metadata": {
+      "system": "ktcard",
+      "protocol": "KA0009i",
+      "package": "com.ipcc.ktcard.io",
+      "input_fields": 11,
+      "output_fields": 4
+    }
+  }
+]

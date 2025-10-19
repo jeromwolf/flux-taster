@@ -1,0 +1,55 @@
+[
+  {
+    "suite_id": 7,
+    "name": "IK0001i - 올레클럽정보 조회 입출력 전문",
+    "description": "[IKC] 올레클럽정보 조회 입출력 전문 / 올레클럽정보 조회 입출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/IkcService/IkcWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "IK0001i"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"ikc\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:IK0001iRequest>\n      <MsgLen>0356</MsgLen>  <!-- 전문길이 -->\n      <TrmsCode>Q10Q</TrmsCode>  <!-- 서비스구분코드 -->\n      <CorpCode>ARS</CorpCode>  <!-- 회사코드 -->\n      <InterfaceID>{$InterfaceID}</InterfaceID>  <!-- 전문ID -->\n      <TrmsDate>{$TrmsDate}</TrmsDate>  <!-- 전송일자 -->\n      <TrmsTime>{$TrmsTime}</TrmsTime>  <!-- 전송시간 -->\n      <CustRnoType>{$CustRnoType}</CustRnoType>  <!-- 고객번호구분 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      <VrfcCustRno>{$VrfcCustRno}</VrfcCustRno>  <!-- 검증용고객번호 -->\n      </web:IK0001iRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrCode>",
+        "description": "Response should contain ErrCode (오류코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ErrMsg>",
+        "description": "Response should contain ErrMsg (오류메세지)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Remark>",
+        "description": "Response should contain Remark (비고)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ClubType>",
+        "description": "Response should contain ClubType (클럽구분)"
+      }
+    ],
+    "metadata": {
+      "system": "ikc",
+      "protocol": "IK0001i",
+      "package": "com.ipcc.ikc.io",
+      "input_fields": 9,
+      "output_fields": 6
+    }
+  }
+]

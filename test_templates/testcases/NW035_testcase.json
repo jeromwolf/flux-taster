@@ -1,0 +1,77 @@
+{
+  "name": "NW035 - 부가서비스 신청 해지",
+  "description": "SOAP 테스트: 부가서비스 신청 해지",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW035"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW035Request>\n      <!-- 부가서비스 신청 해지 -->\n      <TrmsCode>U</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <OptlSvcCode> </OptlSvcCode> <!-- 부가서비스코드 -->\n      <SvcTypeCode> </SvcTypeCode> <!-- 서비스구분코드 -->\n      <OperId> </OperId> <!-- Operator Id -->\n      <AgntCode> </AgntCode> <!-- 대리점코드 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW035Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "U",
+      "size": 1
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "CustRno": {
+      "description": "고객번호",
+      "default": " ",
+      "size": 13
+    },
+    "OptlSvcCode": {
+      "description": "부가서비스코드",
+      "default": " ",
+      "size": 6
+    },
+    "SvcTypeCode": {
+      "description": "서비스구분코드",
+      "default": " ",
+      "size": 1
+    },
+    "OperId": {
+      "description": "Operator Id",
+      "default": " ",
+      "size": 9
+    },
+    "AgntCode": {
+      "description": "대리점코드",
+      "default": " ",
+      "size": 7
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 8
+    }
+  },
+  "tags": "nstepw,soap,nw035"
+}

@@ -1,0 +1,122 @@
+{
+  "name": "NW040 - 분실등록",
+  "description": "SOAP 테스트: 분실등록",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW040"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW040Request>\n      <!-- 분실등록 -->\n      <MsgLen>0085</MsgLen> <!-- 메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084 -->\n      <LossCode> </LossCode> <!-- 분실구분 -->\n      <LossReqType> </LossReqType> <!-- 분실요청구분 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <CorpRegNum> </CorpRegNum> <!-- 사업자번호 -->\n      <CustType> </CustType> <!-- 고객구분 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n      <IvrSysNo> </IvrSysNo> <!-- IVR 시스템 번호 -->\n      <Password> </Password> <!-- 비밀번호 -->\n      <LossType> </LossType> <!-- 분실유형 -->\n      <ThirdGenType> </ThirdGenType> <!-- 3G구분 -->\n      <CnttTelNum> </CnttTelNum> <!-- 연락전화번호 -->\n      <CallStopPrd> </CallStopPrd> <!-- 발신 정지 기간 -->\n      <TermIsrcJoinYn> </TermIsrcJoinYn> <!-- 단말기보험 가입유무 -->\n      <ResCode> </ResCode> <!-- 응답코드 -->\n      <RsrtPwd> </RsrtPwd> <!-- 복구비밀번호 -->\n    </nstep:NW040Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "MsgLen": {
+      "description": "메시지 길이 2016-09-01 차세대  sned:0089->0085, recv:0083->0084",
+      "default": "0085",
+      "size": 4
+    },
+    "LossCode": {
+      "description": "분실구분",
+      "default": " ",
+      "size": 1
+    },
+    "LossReqType": {
+      "description": "분실요청구분",
+      "default": " ",
+      "size": 1
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "CustRno": {
+      "description": "고객번호",
+      "default": " ",
+      "size": 13
+    },
+    "CorpRegNum": {
+      "description": "사업자번호",
+      "default": " ",
+      "size": 10
+    },
+    "CustType": {
+      "description": "고객구분",
+      "default": " ",
+      "size": 1
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 8
+    },
+    "IvrSysNo": {
+      "description": "IVR 시스템 번호",
+      "default": " ",
+      "size": 4
+    },
+    "Password": {
+      "description": "비밀번호",
+      "default": " ",
+      "size": 8
+    },
+    "LossType": {
+      "description": "분실유형",
+      "default": " ",
+      "size": 1
+    },
+    "ThirdGenType": {
+      "description": "3G구분",
+      "default": " ",
+      "size": 1
+    },
+    "CnttTelNum": {
+      "description": "연락전화번호",
+      "default": " ",
+      "size": 12
+    },
+    "CallStopPrd": {
+      "description": "발신 정지 기간",
+      "default": " ",
+      "size": 3
+    },
+    "TermIsrcJoinYn": {
+      "description": "단말기보험 가입유무",
+      "default": " ",
+      "size": 1
+    },
+    "ResCode": {
+      "description": "응답코드",
+      "default": " ",
+      "size": 1
+    },
+    "RsrtPwd": {
+      "description": "복구비밀번호",
+      "default": " ",
+      "size": 8
+    }
+  },
+  "tags": "nstepw,soap,nw040"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "NW008 - 무료통화 사용 안내(구)",
+  "description": "SOAP 테스트: 무료통화 사용 안내(구)",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW008"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW008Request>\n      <!-- 무료통화 사용 안내(구) -->\n      <TrmsCode>H</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW008Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "H",
+      "size": 1
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 8
+    }
+  },
+  "tags": "nstepw,soap,nw008"
+}

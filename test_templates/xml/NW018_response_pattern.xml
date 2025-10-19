@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW018 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW018Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <DayFlag>*</DayFlag> <!-- 일자구분 -->
+      <WkdyTotFreeCall>*</WkdyTotFreeCall> <!-- 평일총무료통화 -->
+      <WkdyUseFreeCall>*</WkdyUseFreeCall> <!-- 평일사용한무료통화 -->
+      <WkndTotFreeCall>*</WkndTotFreeCall> <!-- 주말(휴일)총무료통화 -->
+      <WkndUseFreeCall>*</WkndUseFreeCall> <!-- 주말(휴일)사용한무료통화 -->
+      <WkdyNextMonFreeCall>*</WkdyNextMonFreeCall> <!-- 평일 이월 무료통화 -->
+      <WkdyCrntMonFreeCall>*</WkdyCrntMonFreeCall> <!-- 평일 당월 무료통화 -->
+      <WkndNextMonFreeCall>*</WkndNextMonFreeCall> <!-- 주말(휴일) 이월 무료통화 -->
+    </NW018Response>
+  </soap:Body>
+</soap:Envelope>

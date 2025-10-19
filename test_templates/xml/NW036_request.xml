@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW036Request>
+      <!-- 부가서비스 실시간 요금내역 -->
+      <TrmsCode>U</TrmsCode> <!-- 서비스구분코드 -->
+      <BanNo> </BanNo> <!-- KTF 납부자 번호 2017-02-17 by raymond 9->11 -->
+      <CorpCode> </CorpCode> <!-- 회사코드 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW036Request>
+  </soap:Body>
+</soap:Envelope>

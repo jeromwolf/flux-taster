@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW007 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW007Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <VoiceTotFree>*</VoiceTotFree> <!-- 음성/영상(총무료) -->
+      <VoiceUseFree>*</VoiceUseFree> <!-- 음성/영상(사용한 무료) -->
+      <VoiceUseRtng>*</VoiceUseRtng> <!-- 음성/망내외(과금) -->
+      <MveTotFree>*</MveTotFree> <!-- 영상(총무료) -->
+      <MveUseFree>*</MveUseFree> <!-- 영상(사용한 무료) -->
+      <MveUseRtng>*</MveUseRtng> <!-- 영상/망내외(과금) -->
+      <InNetTotFree>*</InNetTotFree> <!-- 망내(총무료) -->
+      <InNetUseFree>*</InNetUseFree> <!-- 망내(사용한 무료) -->
+      <InNetUseRtng>*</InNetUseRtng> <!-- 망내(과금) -->
+      <SmsTotFree>*</SmsTotFree> <!-- 문자(총무료) -->
+      <SmsUseFree>*</SmsUseFree> <!-- 문자(사용한 무료) -->
+      <SmsUseRtng>*</SmsUseRtng> <!-- 문자(과금) -->
+      <PcktTotFree>*</PcktTotFree> <!-- PACKET(총무료) -->
+      <PcktUseFree>*</PcktUseFree> <!-- PACKET(사용한 무료) -->
+      <PcktUseRtng>*</PcktUseRtng> <!-- PACKET(과금대상) -->
+      <Remark1>*</Remark1> <!-- 비고1 -->
+      <Remark2>*</Remark2> <!-- 비고2 -->
+      <Remark3>*</Remark3> <!-- 비고3 -->
+      <Remark4>*</Remark4> <!-- 비고4 -->
+      <Remark5>*</Remark5> <!-- 비고5 -->
+    </NW007Response>
+  </soap:Body>
+</soap:Envelope>

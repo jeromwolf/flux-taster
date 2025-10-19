@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW002 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW002Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <BillAcntNo>*</BillAcntNo> <!-- 청구계정번호 2017-2-28 modify by raymond -->
+      <CustName>*</CustName> <!-- 고객명 -->
+      <BillYm>*</BillYm> <!-- 청구년월 -->
+      <UseStartDate>*</UseStartDate> <!-- 사용시작일자(최근월) -->
+      <UseEndDate>*</UseEndDate> <!-- 사용종료일자 -->
+      <PymtMthd>*</PymtMthd> <!-- 결제수단 -->
+      <EistMonChrg>*</EistMonChrg> <!-- 당월요금 -->
+      <UpadChrg>*</UpadChrg> <!-- 미납요금 -->
+      <TotBillAmt>*</TotBillAmt> <!-- 총청구요금 -->
+      <Rows>*</Rows> <!-- Array Data(가변길이) default 20은 array갯수를 의미함. -->
+      <Item>*</Item> <!-- 세부항목 -->
+      <Amt>*</Amt> <!-- 금액 -->
+      <EistMonPnt>*</EistMonPnt> <!-- 당월 이용요금 실적점수 -->
+      <SpclPnt>*</SpclPnt> <!-- 특별점수 -->
+      <AcmlCmpyPnt>*</AcmlCmpyPnt> <!-- 누적 자사 점수 -->
+      <AlncCardPymtPnt>*</AlncCardPymtPnt> <!-- 당월제휴카드 결제점수 -->
+      <AlncUseRmngPnt>*</AlncUseRmngPnt> <!-- 제휴 사용 잔여점수 -->
+    </NW002Response>
+  </soap:Body>
+</soap:Envelope>

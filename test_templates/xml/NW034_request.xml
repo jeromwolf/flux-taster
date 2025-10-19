@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW034Request>
+      <!-- 상세한 무료건수 안내 -->
+      <InterfaceId> </InterfaceId> <!-- 전문 ID -->
+      <OperType> </OperType> <!-- Operation Type -->
+      <ResCode> </ResCode> <!-- 응답코드 -->
+      <ErrType> </ErrType> <!-- 오류유형 -->
+      <Errcode> </Errcode> <!-- 오류코드 -->
+      <ErrMsg> </ErrMsg> <!-- 오류메세지 -->
+      <TrmsCode>K</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum> </TelNum> <!-- 전화번호 -->
+    </nstep:NW034Request>
+  </soap:Body>
+</soap:Envelope>

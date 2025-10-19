@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW033 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW033Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <RowCnt>*</RowCnt> <!-- 총건수 -->
+      <FreeMsgTot>*</FreeMsgTot> <!-- 총무료메세지건수 -->
+      <UseFreeMgsCnt>*</UseFreeMgsCnt> <!-- 사용한무료메세지건수 -->
+      <NotFreeUse>*</NotFreeUse> <!-- 과금대상 문자메세지건수 -->
+      <UseFreeCntsCnt>*</UseFreeCntsCnt> <!-- 총무료이모티콘건수 -->
+      <UseFreeUse1>*</UseFreeUse1> <!-- 사용무료이모티콘건수 -->
+    </NW033Response>
+  </soap:Body>
+</soap:Envelope>

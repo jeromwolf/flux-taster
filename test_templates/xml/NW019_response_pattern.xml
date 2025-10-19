@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW019 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW019Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <Rows>*</Rows> <!-- 상품코드1 -->
+      <Rows>*</Rows> <!-- 상품코드1  반복 array field size=39, Row count=40 -->
+      <ProdCode1>*</ProdCode1> <!-- 상품코드1 -->
+      <ProdName1>*</ProdName1> <!-- 상품명1 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <ProdCode2>*</ProdCode2> <!-- 상품코드2 -->
+      <ProdGrp>*</ProdGrp> <!-- 요금제 상품군 -->
+      <ProdName2>*</ProdName2> <!-- 상품명2 -->
+      <ProdCode3>*</ProdCode3> <!-- 상품코드3 -->
+      <ProdName3>*</ProdName3> <!-- 상품명3 -->
+      <ProdCode4>*</ProdCode4> <!-- 상품코드4 -->
+      <ProdName4>*</ProdName4> <!-- 상품명4 -->
+      <ProdCode5>*</ProdCode5> <!-- 상품코드5 -->
+      <ProdName5>*</ProdName5> <!-- 상품명5 -->
+      <ProdCode6>*</ProdCode6> <!-- 상품코드6 -->
+      <ProdName6>*</ProdName6> <!-- 상품명6 -->
+      <ProdCode7>*</ProdCode7> <!-- 상품코드7 -->
+      <ProdName7>*</ProdName7> <!-- 상품명7 -->
+      <ProdCode8>*</ProdCode8> <!-- 상품코드8 -->
+      <ProdName8>*</ProdName8> <!-- 상품명8 -->
+      <ProdCode9>*</ProdCode9> <!-- 상품코드9 -->
+      <ProdName9>*</ProdName9> <!-- 상품명9 -->
+      <ProdCode10>*</ProdCode10> <!-- 상품코드10 -->
+      <ProdName10>*</ProdName10> <!-- 상품명10 -->
+      <ProdCode11>*</ProdCode11> <!-- 상품코드11 -->
+      <ProdName11>*</ProdName11> <!-- 상품명11 -->
+      <ProdCode12>*</ProdCode12> <!-- 상품코드12 -->
+      <ProdName12>*</ProdName12> <!-- 상품명12 -->
+      <ProdCode13>*</ProdCode13> <!-- 상품코드13 -->
+      <ProdName13>*</ProdName13> <!-- 상품명13 -->
+      <ProdCode14>*</ProdCode14> <!-- 상품코드14 -->
+      <ProdName14>*</ProdName14> <!-- 상품명14 -->
+      <ProdCode15>*</ProdCode15> <!-- 상품코드15 -->
+      <ProdName15>*</ProdName15> <!-- 상품명15 -->
+      <ProdCode16>*</ProdCode16> <!-- 상품코드16 -->
+      <ProdName16>*</ProdName16> <!-- 상품명16 -->
+      <ProdCode17>*</ProdCode17> <!-- 상품코드17 -->
+      <ProdName17>*</ProdName17> <!-- 상품명17 -->
+      <ProdCode18>*</ProdCode18> <!-- 상품코드18 -->
+      <ProdName18>*</ProdName18> <!-- 상품명18 -->
+      <ProdCode19>*</ProdCode19> <!-- 상품코드19 -->
+      <ProdName19>*</ProdName19> <!-- 상품명19 -->
+      <ProdCode20>*</ProdCode20> <!-- 상품코드20 -->
+      <ProdName20>*</ProdName20> <!-- 상품명20 -->
+      <ProdCode21>*</ProdCode21> <!-- 상품코드21 -->
+      <ProdName21>*</ProdName21> <!-- 상품명21 -->
+      <ProdCode22>*</ProdCode22> <!-- 상품코드22 -->
+      <ProdName22>*</ProdName22> <!-- 상품명22 -->
+      <ProdCode23>*</ProdCode23> <!-- 상품코드23 -->
+      <ProdName23>*</ProdName23> <!-- 상품명23 -->
+      <ProdCode24>*</ProdCode24> <!-- 상품코드24 -->
+      <ProdName24>*</ProdName24> <!-- 상품명24 -->
+      <ProdCode25>*</ProdCode25> <!-- 상품코드25 -->
+      <ProdName25>*</ProdName25> <!-- 상품명25 -->
+      <ProdCode26>*</ProdCode26> <!-- 상품코드26 -->
+      <ProdName26>*</ProdName26> <!-- 상품명26 -->
+      <ProdCode27>*</ProdCode27> <!-- 상품코드27 -->
+      <ProdName27>*</ProdName27> <!-- 상품명27 -->
+      <ProdCode28>*</ProdCode28> <!-- 상품코드28 -->
+      <ProdName28>*</ProdName28> <!-- 상품명28 -->
+      <ProdCode29>*</ProdCode29> <!-- 상품코드29 -->
+      <ProdName29>*</ProdName29> <!-- 상품명29 -->
+      <ProdCode30>*</ProdCode30> <!-- 상품코드30 -->
+      <ProdName30>*</ProdName30> <!-- 상품명30 -->
+      <ProdCode31>*</ProdCode31> <!-- 상품코드31 -->
+      <ProdName31>*</ProdName31> <!-- 상품명31 -->
+      <ProdCode32>*</ProdCode32> <!-- 상품코드32 -->
+      <ProdName32>*</ProdName32> <!-- 상품명32 -->
+      <ProdCode33>*</ProdCode33> <!-- 상품코드33 -->
+      <ProdName33>*</ProdName33> <!-- 상품명33 -->
+      <ProdCode34>*</ProdCode34> <!-- 상품코드34 -->
+      <ProdName34>*</ProdName34> <!-- 상품명34 -->
+      <ProdCode35>*</ProdCode35> <!-- 상품코드35 -->
+      <ProdName35>*</ProdName35> <!-- 상품명35 -->
+      <ProdCode36>*</ProdCode36> <!-- 상품코드36 -->
+      <ProdName36>*</ProdName36> <!-- 상품명36 -->
+      <ProdCode37>*</ProdCode37> <!-- 상품코드37 -->
+      <ProdName37>*</ProdName37> <!-- 상품명37 -->
+      <ProdCode38>*</ProdCode38> <!-- 상품코드38 -->
+      <ProdName38>*</ProdName38> <!-- 상품명38 -->
+      <ProdCode39>*</ProdCode39> <!-- 상품코드39 -->
+      <ProdName39>*</ProdName39> <!-- 상품명39 -->
+      <ProdCode40>*</ProdCode40> <!-- 상품코드4 -->
+      <ProdName40>*</ProdName40> <!-- 상품명40 -->
+    </NW019Response>
+  </soap:Body>
+</soap:Envelope>

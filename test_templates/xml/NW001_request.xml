@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:nstep="http://ipcc.com/nstepw">
+  <soap:Header/>
+  <soap:Body>
+    <nstep:NW001Request>
+      <!-- 부가서비스 요금 내역 -->
+      <TrmsCode>4</TrmsCode> <!-- 서비스구분코드 -->
+      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->
+      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->
+      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->
+    </nstep:NW001Request>
+  </soap:Body>
+</soap:Envelope>

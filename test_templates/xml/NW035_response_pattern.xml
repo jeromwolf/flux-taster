@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW035 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW035Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이  2017-3-13 77->79 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <BanNo>*</BanNo> <!-- KTF 납부자 번호 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <CustRno>*</CustRno> <!-- 고객번호 -->
+      <OptlSvcCode>*</OptlSvcCode> <!-- 부가서비스코드 -->
+      <SvcTypeCode>*</SvcTypeCode> <!-- 서비스구분코드 -->
+      <OperId>*</OperId> <!-- Operator Id -->
+      <AgntCode>*</AgntCode> <!-- 대리점코드 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+    </NW035Response>
+  </soap:Body>
+</soap:Envelope>

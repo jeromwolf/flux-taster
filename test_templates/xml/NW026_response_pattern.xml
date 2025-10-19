@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW026 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW026Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <ResCode>0</ResCode> <!-- Success response -->
+      <TongCallUseYn>*</TongCallUseYn> <!-- 총무료 소진여부 -->
+      <TotFreeVol>*</TotFreeVol> <!-- 총무료량 -->
+      <FreeUsedTot>*</FreeUsedTot> <!-- 퉁가족전체사용무료량 -->
+      <FreeMinUse>*</FreeMinUse> <!-- 퉁 본인사용무료량 -->
+    </NW026Response>
+  </soap:Body>
+</soap:Envelope>

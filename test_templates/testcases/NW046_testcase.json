@@ -1,0 +1,82 @@
+{
+  "name": "NW046 - 미납고객 체크",
+  "description": "SOAP 테스트: 미납고객 체크",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW046"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW046Request>\n      <!-- 미납고객 체크 -->\n      <TrmsCode>O34</TrmsCode> <!-- 서비스구분코드 -->\n      <BirthDate> </BirthDate> <!-- 생년월일 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <ReRegDate> </ReRegDate> <!-- 재정지일 -->\n      <ReRegYn> </ReRegYn> <!-- 재정지여부 -->\n      <PasswdNo> </PasswdNo> <!-- 패스워드 -->\n      <PasswdYn> </PasswdYn> <!-- 패스워드여부 -->\n      <WorkGubun> </WorkGubun> <!-- 업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/ -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW046Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "O34",
+      "size": 3
+    },
+    "BirthDate": {
+      "description": "생년월일",
+      "default": " ",
+      "size": 6
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "ReRegDate": {
+      "description": "재정지일",
+      "default": " ",
+      "size": 8
+    },
+    "ReRegYn": {
+      "description": "재정지여부",
+      "default": " ",
+      "size": 1
+    },
+    "PasswdNo": {
+      "description": "패스워드",
+      "default": " ",
+      "size": 8
+    },
+    "PasswdYn": {
+      "description": "패스워드여부",
+      "default": " ",
+      "size": 1
+    },
+    "WorkGubun": {
+      "description": "업무구분코드     01:일시해제, 02:재정지예약, 03:즉시재정지  /*2015-03-10 add*/",
+      "default": " ",
+      "size": 2
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 8
+    }
+  },
+  "tags": "nstepw,soap,nw046"
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "suite_id": 8,
+    "name": "MA0001 - 문자로하는 ARS 연동 입력전문",
+    "description": "[MARS] 문자로하는 ARS 연동 입력전문 / 문자로하는 ARS 연동 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/MarsService/MarsWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "MA0001"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"mars\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:MA0001Request>\n      <MsgLen>0025</MsgLen>  <!-- 전문길이 -->\n      <TrmsCode>MARS01</TrmsCode>  <!-- 서비스구분코드 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      </web:MA0001Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SmsRecvYn>",
+        "description": "Response should contain SmsRecvYn (문자 수신 고객 여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VipCustCode>",
+        "description": "Response should contain VipCustCode (VIP 고객 여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<PonType>",
+        "description": "Response should contain PonType (아이폰/피처폰/3W)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustCtftCode>",
+        "description": "Response should contain CustCtftCode (고객인증여부(코드))"
+      }
+    ],
+    "metadata": {
+      "system": "mars",
+      "protocol": "MA0001",
+      "package": "com.ipcc.mars.io",
+      "input_fields": 3,
+      "output_fields": 9
+    }
+  }
+]

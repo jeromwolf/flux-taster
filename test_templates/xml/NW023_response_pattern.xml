@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected Response Pattern for NW023 -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <NW023Response>
+      <MsgLen>*</MsgLen> <!-- 메시지 길이 -->
+      <TrmsCode>*</TrmsCode> <!-- 서비스구분코드 -->
+      <TelNum>*</TelNum> <!-- 전화번호 -->
+      <TrmsSeqNo>*</TrmsSeqNo> <!-- 전송일련번호 -->
+      <IvrSysNo>*</IvrSysNo> <!-- IVR시스템번호 -->
+      <InNetDcYn>*</InNetDcYn> <!-- 망내할인여부 -->
+      <InNetDcProdCode>*</InNetDcProdCode> <!-- 망내할인상품코드 -->
+      <InNetDcRato>*</InNetDcRato> <!-- 망내 할인율 or 할인액 -->
+      <InNetDcRatoUnit>*</InNetDcRatoUnit> <!-- 망내할인율 단위 -->
+      <LnkgProdJoinYn>*</LnkgProdJoinYn> <!-- 결합상품가입여부 -->
+      <LnkgProdCode>*</LnkgProdCode> <!-- 결합상품코드 -->
+      <LnkgDcRato>*</LnkgDcRato> <!-- 결합할인율 or 할인액 -->
+      <LnkgDcRatoUnit>*</LnkgDcRatoUnit> <!-- 결합할인율 단위 -->
+      <Mileage>*</Mileage> <!-- 마일리지 -->
+      <CtrtDcJoinYn>*</CtrtDcJoinYn> <!-- 약정할인 가입여부 -->
+      <CtrtMonCnt>*</CtrtMonCnt> <!-- 약정정보개월수 -->
+      <EpttPntl>*</EpttPntl> <!-- 예상위약금 -->
+      <CtrtIstmBal>*</CtrtIstmBal> <!-- 약정정보할부잔액 -->
+      <DcPgmCode1>*</DcPgmCode1> <!-- 할인프로그램 코드1 -->
+      <DcRato1>*</DcRato1> <!-- 할인율 or 할인액1 -->
+      <DcUnit1>*</DcUnit1> <!-- 할인단위 -->
+      <DcPgmCode2>*</DcPgmCode2> <!-- 할인프로그램 코드2 -->
+      <DcRato2>*</DcRato2> <!-- 할인율 or 할인액2 -->
+      <DcUnit2>*</DcUnit2> <!-- 할인단위 2 -->
+      <DcPgmCode3>*</DcPgmCode3> <!-- 할인프로그램 코드3 -->
+      <DcRato3>*</DcRato3> <!-- 할인율 or 할인액3 -->
+      <DcUnit3>*</DcUnit3> <!-- 할인단위 3 -->
+      <RmndInstTmsCnt>*</RmndInstTmsCnt> <!-- 잔여할부개월수 -->
+      <IntmPnltAmnt>*</IntmPnltAmnt> <!-- 단말위약금, 공시지원금+매장지원금  2016-08-05 add by Raymond -->
+      <FeePnltAmnt>*</FeePnltAmnt> <!-- 요금할인반환금, VAT포함 -->
+      <FeeSupotPnltAmnt>*</FeeSupotPnltAmnt> <!-- 요금할인(지원금)반환금, VAT포함 -->
+    </NW023Response>
+  </soap:Body>
+</soap:Envelope>

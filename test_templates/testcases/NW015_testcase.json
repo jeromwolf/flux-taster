@@ -1,0 +1,77 @@
+{
+  "name": "NW015 - 로밍 청구요금 조회",
+  "description": "SOAP 테스트: 로밍 청구요금 조회",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW015"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW015Request>\n      <!-- 로밍 청구요금 조회 -->\n      <TrmsCode>IR5</TrmsCode> <!-- 서비스구분코드 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <BillAcntNo> </BillAcntNo> <!-- 청구계정번호 -->\n      <BillSeqNo> </BillSeqNo> <!-- 청구일련번호 -->\n      <UseYm> </UseYm> <!-- 사용년월 -->\n      <UseStartDate> </UseStartDate> <!-- 사용시작일자 -->\n      <UseEndDate> </UseEndDate> <!-- 사용종료일자 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW015Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "IR5",
+      "size": 3
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "BillAcntNo": {
+      "description": "청구계정번호",
+      "default": " ",
+      "size": 11
+    },
+    "BillSeqNo": {
+      "description": "청구일련번호",
+      "default": " ",
+      "size": 6
+    },
+    "UseYm": {
+      "description": "사용년월",
+      "default": " ",
+      "size": 6
+    },
+    "UseStartDate": {
+      "description": "사용시작일자",
+      "default": " ",
+      "size": 8
+    },
+    "UseEndDate": {
+      "description": "사용종료일자",
+      "default": " ",
+      "size": 8
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 8
+    }
+  },
+  "tags": "nstepw,soap,nw015"
+}

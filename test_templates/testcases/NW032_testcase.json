@@ -1,0 +1,67 @@
+{
+  "name": "NW032 - 보너스 마일리지",
+  "description": "SOAP 테스트: 보너스 마일리지",
+  "protocol": "SOAP",
+  "endpoint_url": "http://localhost:8080/soap/nstepw",
+  "method": "POST",
+  "request_headers": {
+    "Content-Type": "text/xml; charset=utf-8",
+    "SOAPAction": "NW032"
+  },
+  "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n               xmlns:nstep=\"http://ipcc.com/nstepw\">\n  <soap:Header/>\n  <soap:Body>\n    <nstep:NW032Request>\n      <!-- 보너스 마일리지 -->\n      <TrmsCode>R</TrmsCode> <!-- 서비스구분코드 -->\n      <CustRno> </CustRno> <!-- 고객번호 -->\n      <TelNum> </TelNum> <!-- 전화번호 -->\n      <TrmsDate> </TrmsDate> <!-- 전송일자 -->\n      <TrmsTime> </TrmsTime> <!-- 전송시간 -->\n      <TrmsSeqNo> </TrmsSeqNo> <!-- 전송일련번호 -->\n    </nstep:NW032Request>\n  </soap:Body>\n</soap:Envelope>",
+  "timeout": 30,
+  "retry_count": 0,
+  "assertions": [
+    {
+      "field": "status_code",
+      "rule_type": "EXACT_MATCH",
+      "expected_value": "200",
+      "description": "HTTP status should be 200"
+    },
+    {
+      "field": "body",
+      "rule_type": "CONTAINS",
+      "expected_value": "<ResCode>0</ResCode>",
+      "description": "Response code should be 0 (success)"
+    },
+    {
+      "field": "response_time",
+      "rule_type": "LESS_THAN",
+      "expected_value": "5000",
+      "description": "Response time should be under 5 seconds"
+    }
+  ],
+  "variables": {
+    "TrmsCode": {
+      "description": "서비스구분코드",
+      "default": "R",
+      "size": 1
+    },
+    "CustRno": {
+      "description": "고객번호",
+      "default": " ",
+      "size": 13
+    },
+    "TelNum": {
+      "description": "전화번호",
+      "default": " ",
+      "size": 11
+    },
+    "TrmsDate": {
+      "description": "전송일자",
+      "default": " ",
+      "size": 8
+    },
+    "TrmsTime": {
+      "description": "전송시간",
+      "default": " ",
+      "size": 6
+    },
+    "TrmsSeqNo": {
+      "description": "전송일련번호",
+      "default": " ",
+      "size": 10
+    }
+  },
+  "tags": "nstepw,soap,nw032"
+}

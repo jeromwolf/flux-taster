@@ -1,0 +1,924 @@
+[
+  {
+    "suite_id": 9,
+    "name": "DSB3777 - 고객맞춤형 ARS 최근사용 이력 조회",
+    "description": "[GENESIS] 고객맞춤형 ARS 최근사용 이력 조회 / 고객맞춤형 ARS 최근사용 이력 조회",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB3777"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB3777Request>\n      <InterfaceID>LIVR_GCRC_DSB3777</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0025</BodyLen>  <!-- 전문 바디 길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustID>{$CustID}</CustID>  <!-- 고객ID -->\n      <PeriodDate>{$PeriodDate}</PeriodDate>  <!-- 조회범위일 [05], [10] -->\n      </web:DSB3777Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SR_Gubun>",
+        "description": "Response should contain SR_Gubun (최근SR유무 Y:존재, N:없음, F:예외)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Mobile_SVC_GB>",
+        "description": "Response should contain Mobile_SVC_GB (유무선 구분 Y:유선, N:무선)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SR_CODE_1>",
+        "description": "Response should contain SR_CODE_1 (업무유형(대)코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB3777",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 8,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB4337 - 수신거부등록",
+    "description": "[GENESIS] 수신거부등록 / 수신거부등록 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB4337"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB4337Request>\n      <InterfaceID>LIVR_GMKT_DSB4337</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0011</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB4337Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB4337",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6631 - SMS MMS 문자 전송 입력 전문",
+    "description": "[GENESIS] SMS MMS 문자 전송 입력 전문 / SMS MMS 문자 전송 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6631"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6631Request>\n      <InterfaceID>LIPI_GCRC_DSB0006</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>2831</BodyLen>  <!-- 전문 바디 길이 -->\n      <SmsMsgId>{$SmsMsgId}</SmsMsgId>  <!-- 작업 식별 아이디 개발 : 20140516001268 -->\n      <RplUrl>{$RplUrl}</RplUrl>  <!-- 회신URL -->\n      <MsgTitle>{$MsgTitle}</MsgTitle>  <!-- 메세지제목 -->\n      <MsgTrstType>{$MsgTrstType}</MsgTrstType>  <!-- 메시지 Transaction 구분 -->\n      <RplTelNum>{$RplTelNum}</RplTelNum>  <!-- 회신전화번호 -->\n      <SmsRecvTelNum>{$SmsRecvTelNum}</SmsRecvTelNum>  <!-- SMS수신전화번호 -->\n      <MsgRpmtParam01>{$MsgRpmtParam01}</MsgRpmtParam01>  <!-- 메시지 치환 Parameter 01 -->\n      <MsgRpmtParam02>{$MsgRpmtParam02}</MsgRpmtParam02>  <!-- 메시지 치환 Parameter 02 -->\n      <MsgRpmtParam03>{$MsgRpmtParam03}</MsgRpmtParam03>  <!-- 메시지 치환 Parameter 03 -->\n      </web:DSB6631Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6631",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 14,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6616 - 예약 가능여부 조회 입력 전문",
+    "description": "[GENESIS] 예약 가능여부 조회 입력 전문 / 예약 가능여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6616"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6616Request>\n      <InterfaceID>LIPI_GCRC_DSB0002</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0017</BodyLen>  <!-- 전문 바디 길이 -->\n      <SkillGrp>{$SkillGrp}</SkillGrp>  <!-- 하위그룹코드 -->\n      <CntrCode>{$CntrCode}</CntrCode>  <!-- 센터 코드 -->\n      </web:DSB6616Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6616",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 7,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6617 - 예약 가능여부 조회 입력 전문",
+    "description": "[GENESIS] 예약 가능여부 조회 입력 전문 / 예약 가능여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6617"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6617Request>\n      <InterfaceID>LIPI_GCRC_DSB0002</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB6617Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CntrCode>",
+        "description": "Response should contain CntrCode (센터코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6617",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6708 - 직전상담사 사용여부 및 정보조회 입력 전문",
+    "description": "[GENESIS] 직전상담사 사용여부 및 정보조회 입력 전문 / 직전상담사 사용여부 및 정보조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6708"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6708Request>\n      <InterfaceID>LIPI_GCRC_DSB0003</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB6708Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CslrId>",
+        "description": "Response should contain CslrId (상담사ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CntrCode>",
+        "description": "Response should contain CntrCode (센터코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6708",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB3449 - SR 중복호 입력 전문 조회",
+    "description": "[GENESIS] SR 중복호 입력 전문 조회 / SR 중복호 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB3449"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB3449Request>\n      <InterfaceID>LIVR_GCRC_DSB3449</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0023</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      </web:DSB3449Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CountSR1>",
+        "description": "Response should contain CountSR1 (당일 SR)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB3449",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 6,
+      "output_fields": 7
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB4338 - 회선번호기준 고객정보 조회연동",
+    "description": "[GENESIS] 회선번호기준 고객정보 조회연동 / 회선번호기준 고객정보 조회연동 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB4338"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB4338Request>\n      <InterfaceID>LIVR_GMKT_DSB4338</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0013</BodyLen>  <!-- 전문 바디 길이 -->\n      <ASSET_TYPE>{$ASSET_TYPE}</ASSET_TYPE>  <!-- BM회선타입 -->\n      <ASSET_ANTH_NO>{$ASSET_ANTH_NO}</ASSET_ANTH_NO>  <!-- 회선 인증 번호 -->\n      </web:DSB4338Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustType>",
+        "description": "Response should contain CustType (고객타입)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustID>",
+        "description": "Response should contain CustID (고객아이디)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BirthDT>",
+        "description": "Response should contain BirthDT (생년월일)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB4338",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 7,
+      "output_fields": 10
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB1707 - ARS상 법인가치고객을 구분하기 위한 고객정보 연동",
+    "description": "[GENESIS] ARS상 법인가치고객을 구분하기 위한 고객정보 연동 / ARS상 법인가치고객을 구분하기 위한 고객정보 연동",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB1707"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB1707Request>\n      <InterfaceID>LIPI_GMKT_DSB1707</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0030</BodyLen>  <!-- 전문 바디 길이 -->\n      <MsgType>{$MsgType}</MsgType>  <!-- 전문 번호 0001:조회, 0002:퍼미션 업데이트, 0003:조회(마일리지/이벤트용) -->\n      <RegDate>{$RegDate}</RegDate>  <!-- 20170628 -->\n      <RegTime>{$RegTime}</RegTime>  <!-- 174233 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      <SMSRcvFlag>{$SMSRcvFlag}</SMSRcvFlag>  <!-- SMS수신플래그 -->\n      </web:DSB1707Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustTelNum>",
+        "description": "Response should contain CustTelNum (고객전화번호)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SMSRcvFlag>",
+        "description": "Response should contain SMSRcvFlag (SMS수신플래그)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB1707",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 10,
+      "output_fields": 13
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB0011 - 핵심 고객 여부 조회 입력 전문",
+    "description": "[GENESIS] 핵심 고객 여부 조회 입력 전문 / 핵심 고객 여부 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB0011"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB0011Request>\n      <InterfaceID>LIPI_GCRC_DSB0011</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB0011Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<KeymanYN>",
+        "description": "Response should contain KeymanYN (0: 대상아님, 1: 핵심고객)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<AgentId>",
+        "description": "Response should contain AgentId (상담사ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<LOC>",
+        "description": "Response should contain LOC (SkillGrp    (  9, 11, \" \", ReturnT.VAR )  \t// 스킬그룹코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB0011",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 9
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSS7274 - 심플코드 요금제 하향 가능일 조회 입력 전문",
+    "description": "[GENESIS] 심플코드 요금제 하향 가능일 조회 입력 전문 / 추천요금제 조회및 문자 발송 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSS7274"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSS7274Request>\n      <InterfaceID>LIVR_GCRC_DSS7274</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      </web:DSS7274Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Aver_Time_Min>",
+        "description": "Response should contain Aver_Time_Min (변경 가능 날짜)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSS7274",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 6,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSS7273 - 추천 요금제 조회및 문자발송 입력 전문",
+    "description": "[GENESIS] 추천 요금제 조회및 문자발송 입력 전문 / 추천요금제 조회및 문자 발송 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSS7273"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSS7273Request>\n      <InterfaceID>LIVR_GCRC_DSS7273</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0013</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      </web:DSS7273Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Aver_Time_Min>",
+        "description": "Response should contain Aver_Time_Min (평균 시간(분))"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<Aver_Volume_MB>",
+        "description": "Response should contain Aver_Volume_MB (평균 용량(MB))"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSS7273",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 6,
+      "output_fields": 17
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB3778 - 본인사칭 집중인호 별도 상담을 위한 호 분리",
+    "description": "[GENESIS] 본인사칭 집중인호 별도 상담을 위한 호 분리 / 본인사칭 집중인호 별도 상담을 위한 호 분리",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB3778"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB3778Request>\n      <InterfaceID>LIVR_GCRC_DSB3778</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0023</BodyLen>  <!-- 전문 바디 길이 -->\n      <TelNum>{$TelNum}</TelNum>  <!-- 전화번호 -->\n      <CustID>{$CustID}</CustID>  <!-- 고객ID -->\n      </web:DSB3778Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustCntYn>",
+        "description": "Response should contain CustCntYn (고객 3명 이상여부)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<VocCntYn>",
+        "description": "Response should contain VocCntYn (VOC 7건 이상여부)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB3778",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 7,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6593 - 통합고객정보 입력 전문",
+    "description": "[GENESIS] 통합고객정보 입력 전문 / 통합고객정보 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6593"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6593Request>\n      <InterfaceID>LIPI_GCRC_DSB0004</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB6593Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BillCtrtId>",
+        "description": "Response should contain BillCtrtId (청구계약ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<BrmBillCtrtId>",
+        "description": "Response should contain BrmBillCtrtId (BRM 청구계약번호)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6593",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 38
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6605 - 세금계산서, 요금내역서,  수납확인서, 로밍 FAX/이메일  발송 요청 입력 전문",
+    "description": "[GENESIS] 세금계산서, 요금내역서,  수납확인서, 로밍 FAX/이메일  발송 요청 입력 전문 / 세금계산서, 요금내역서,  수납확인서, 로밍 FAX/이메일  발송 요청 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6605"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6605Request>\n      <InterfaceID>LIPI_GCRC_DSB0008</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>2088</BodyLen>  <!-- 전문 바디 길이  2086->2088 2018-4-25 modify by raymond -->\n      <TrmsDocNo>{$TrmsDocNo}</TrmsDocNo>  <!-- 전문번호 -->\n      <DataLen>2088</DataLen>  <!-- 전문길이      2086->2088 2018-4-25 modify by raymond -->\n      <SendRecvFlag>1</SendRecvFlag>  <!-- 송수신Flag(응답코드) -->\n      <MqInxKey>{$MqInxKey}</MqInxKey>  <!-- 자료키 -->\n      <MqReqCode>ktfars</MqReqCode>  <!-- 요청정보 -->\n      <MqReqType>I</MqReqType>  <!-- 요청구분 NA -->\n      <DestSAID>{$DestSAID}</DestSAID>  <!-- 고객 ROWID -->\n      <CustName>ARS</CustName>  <!-- 고객 명 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객번호 전화번호 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 주민번호 -->\n      <CustCtrtNo>{$CustCtrtNo}</CustCtrtNo>  <!-- 고객번호 -CN(Contract Number) -->\n      <CustRnoType>{$CustRnoType}</CustRnoType>  <!-- 고객번호 구분 -->\n      <Rno>{$Rno}</Rno>  <!-- 주민번호 -->\n      <AreaCode>{$AreaCode}</AreaCode>  <!-- 지역코드 -->\n      <CslrStst>Y</CslrStst>  <!-- 상담원상태 -->\n      <CslrExtnNo>{$CslrExtnNo}</CslrExtnNo>  <!-- 상담원 내선번호 -->\n      <CslrDeptName>{$CslrDeptName}</CslrDeptName>  <!-- 상담원부서 2015.03.13 자리수 변경 30->100 -->\n      <CslrDeptCode>{$CslrDeptCode}</CslrDeptCode>  <!-- 상담원부서코드 -->\n      <CslrName>ARS</CslrName>  <!-- 상담원 이름 -->\n      <CustType>{$CustType}</CustType>  <!-- 고객구분 -->\n      <CustBan>{$CustBan}</CustBan>  <!-- 납부계정         9->11 2018-4-25 modify by raymond -->\n      <CustKtfTelNum>{$CustKtfTelNum}</CustKtfTelNum>  <!-- 고객 KTF 번호 -->\n      <CustInqRslt>S</CustInqRslt>  <!-- 고객조회 결과 -->\n      <SchStartYm>{$SchStartYm}</SchStartYm>  <!-- 검색시작년월 -->\n      <SchEndYm>{$SchEndYm}</SchEndYm>  <!-- 검색종료년월 -->\n      <Email>{$Email}</Email>  <!-- 메일주소 -->\n      <EmailType>N</EmailType>  <!-- 메일구분 -->\n      <GuiReqDttm>{$GuiReqDttm}</GuiReqDttm>  <!-- GUI 요청일시 -->\n      <SvcNo>{$SvcNo}</SvcNo>  <!-- 서비스번호(Fax 서비스 코드) -->\n      <MqStartDttm>{$MqStartDttm}</MqStartDttm>  <!-- MQ시작일시 -->\n      <MqEndDttm>{$MqEndDttm}</MqEndDttm>  <!-- MQ종료일시 -->\n      <MqTblName1>{$MqTblName1}</MqTblName1>  <!-- MQ서비스테이블명1 -->\n      <MqTblName2>{$MqTblName2}</MqTblName2>  <!-- MQ서비스테이블명2 -->\n      <MqTblCnt>{$MqTblCnt}</MqTblCnt>  <!-- MQ연동테이블카운트 -->\n      <MqMadeStartDttm>{$MqMadeStartDttm}</MqMadeStartDttm>  <!-- MQ자료변환시작일시 -->\n      <MqMadeEndDttm>{$MqMadeEndDttm}</MqMadeEndDttm>  <!-- MQ자료변환시작일시 -->\n      <MqMadeFailResn>{$MqMadeFailResn}</MqMadeFailResn>  <!-- 변환성공실패사유 -->\n      <MqMadeYn>N</MqMadeYn>  <!-- 변환성공실패- YN -->\n      <KeyData>{$KeyData}</KeyData>  <!-- 키데이터 -->\n      <TempValue>{$TempValue}</TempValue>  <!-- 임시값 -->\n      <UserId>{$UserId}</UserId>  <!-- 사용자 ID -->\n      <PacId>{$PacId}</PacId>  <!-- 상담원 ACID -->\n      <FaxRecvName>ARS</FaxRecvName>  <!-- 수신자명 -->\n      <FaxRecvNum>{$FaxRecvNum}</FaxRecvNum>  <!-- 수신팩스번호 -->\n      <CntrFaxNum>{$CntrFaxNum}</CntrFaxNum>  <!-- 센터팩스번호 -->\n      <AgntCode>CRM8042</AgntCode>  <!-- 딜러코드 -->\n      </web:DSB6605Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6605",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 51,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB7208 - 주민번호/사업자번호 고객정보조회 입력 전문",
+    "description": "[GENESIS] 주민번호/사업자번호 고객정보조회 입력 전문 / 주민번호/사업자번호 고객정보조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB7208"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB7208Request>\n      <InterfaceID>LIPI_GCRC_DSB0005</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0014</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustRno>{$CustRno}</CustRno>  <!-- 고객번호 -->\n      </web:DSB7208Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustId>",
+        "description": "Response should contain CustId (고객ID)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CustType>",
+        "description": "Response should contain CustType (고객타입)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB7208",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 6,
+      "output_fields": 16
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6709 - ",
+    "description": "[GENESIS]  / 해지방어 캠페인용 정보조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6709"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6709Request>\n      <InterfaceID>LIPI_GCRC_DSB0007</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0022</BodyLen>  <!-- 전문 바디 길이  // 0021->0022  법인가치고객여부\t2017/06/12 add by modify -->\n      <CusTRno>{$CusTRno}</CusTRno>  <!-- 고객식별번호 -->\n      <ProdInfo>{$ProdInfo}</ProdInfo>  <!-- 상품정보 -->\n      </web:DSB6709Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UpdBrncGrpInfo>",
+        "description": "Response should contain UpdBrncGrpInfo (수정지사 하위그룹정보)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<UpdBrncAreaCode>",
+        "description": "Response should contain UpdBrncAreaCode (수정지사 센터(지역)코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6709",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 7,
+      "output_fields": 13
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6609 - 분실이력 및 예약호 등록 입력 전문",
+    "description": "[GENESIS] 분실이력 및 예약호 등록 입력 전문 / 분실이력 및 예약호 등록 출력전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6609"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6609Request>\n      <InterfaceID>LIPI_GCRC_DSB0001</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0085</BodyLen>  <!-- 전문 바디 길이 -->\n      <LossTelNum>{$LossTelNum}</LossTelNum>  <!-- 분실된 전화번호/예약호 등록한 번호 -->\n      <LossRsvtType>{$LossRsvtType}</LossRsvtType>  <!-- 분실예역유형 -->\n      <RsvtReqDttm>{$RsvtReqDttm}</RsvtReqDttm>  <!-- 예약요청일시 -->\n      <CntrCode>{$CntrCode}</CntrCode>  <!-- 센터코드 -->\n      <SkillGrp>{$SkillGrp}</SkillGrp>  <!-- 하위그룹코드 -->\n      <RsvtTelNum>{$RsvtTelNum}</RsvtTelNum>  <!-- 예약전화번호 -->\n      <RoutCallKey>{$RoutCallKey}</RoutCallKey>  <!-- 라우트콜키 -->\n      </web:DSB6609Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6609",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 12,
+      "output_fields": 6
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSB6619 - 미처리 예약 조회 입력 전문",
+    "description": "[GENESIS] 미처리 예약 조회 입력 전문 / 미처리 예약 조회 출력 전문",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSB6619"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSB6619Request>\n      <InterfaceID>LIPI_GCRC_DSB0009</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      </web:DSB6619Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<SysRsltCode>",
+        "description": "Response should contain SysRsltCode (시스템 결과코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CntrCode>",
+        "description": "Response should contain CntrCode (센터코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSB6619",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 5,
+      "output_fields": 8
+    }
+  },
+  {
+    "suite_id": 9,
+    "name": "DSN3449 - ARS상 법인가치고객을 구분하기 위한 고객정보 연동",
+    "description": "[GENESIS] ARS상 법인가치고객을 구분하기 위한 고객정보 연동 / ARS상 법인가치고객을 구분하기 위한 고객정보 연동",
+    "protocol": "SOAP",
+    "endpoint_url": "http://localhost:8081/flux-fly/GenesisService/GenesisWeb",
+    "method": "POST",
+    "request_headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "DSN3449"
+    },
+    "request_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:web=\"genesis\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:DSN3449Request>\n      <InterfaceID>LIPI_NCRC_DSB3449</InterfaceID>  <!-- 전문 ID -->\n      <Timestamp>{$Timestamp}</Timestamp>  <!-- 전송시간 -->\n      <CID>{$CID}</CID>  <!-- 고객인입번호 -->\n      <SrcSysInfo>{$SrcSysInfo}</SrcSysInfo>  <!-- 소스시스템 정보 -->\n      <BodyLen>0012</BodyLen>  <!-- 전문 바디 길이 -->\n      <CustTelNum>{$CustTelNum}</CustTelNum>  <!-- 고객전화번호 -->\n      </web:DSN3449Request>\n   </soapenv:Body>\n</soapenv:Envelope>",
+    "timeout": 30,
+    "assertions": [
+      {
+        "field": "status_code",
+        "rule_type": "EXACT_MATCH",
+        "expected_value": "200",
+        "description": "HTTP status should be 200"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<ResCode>",
+        "description": "Response should contain ResCode (응답코드)"
+      },
+      {
+        "field": "body",
+        "rule_type": "CONTAINS",
+        "expected_value": "<CicoCd>",
+        "description": "Response should contain CicoCd (CIC코드)"
+      }
+    ],
+    "metadata": {
+      "system": "genesis",
+      "protocol": "DSN3449",
+      "package": "com.ipcc.genesis.io",
+      "input_fields": 6,
+      "output_fields": 7
+    }
+  }
+]
